@@ -63,6 +63,7 @@ final class VivaceBlockExtension extends Extension
         $loader->load('commands.php');
 
         $this->configureBlockContainers($container, $config);
+        $this->configureTemplateBlock($container, $config);
         $this->configureContext($container, $config);
         $this->configureLoaderChain($container, $config);
         $this->configureForm($container, $config);
@@ -90,6 +91,21 @@ final class VivaceBlockExtension extends Extension
         $container->setParameter('vivace.block.container.types', $config['container']['types']);
 
         $container->getDefinition('vivace.block.form.type.container_template')->replaceArgument(0, $config['container']['templates']);
+    }
+
+    /**
+     * Restricts the templates of the template block to the configured ones, if any.
+     *
+     * @param array<string, mixed> $config
+     */
+    private function configureTemplateBlock(ContainerBuilder $container, array $config): void
+    {
+        $templates = [];
+        foreach ($config['blocks']['vivace.block.service.template']['templates'] ?? [] as $template) {
+            $templates[$template['name']] = $template['template'];
+        }
+
+        $container->getDefinition('vivace.block.service.template')->setArgument(1, $templates);
     }
 
     /**

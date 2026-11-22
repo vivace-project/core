@@ -10,6 +10,10 @@
         <source>vivace.block.rss.invalid_url</source>
         <target>A hírcsatorna URL-jének http:// vagy https:// előtaggal kell kezdődnie.</target>
       </trans-unit>
+      <trans-unit id="vivace.block.template.not_allowed">
+        <source>vivace.block.template.not_allowed</source>
+        <target>Ez a sablon nem érhető el ehhez a blokkhoz.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
