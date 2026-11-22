@@ -39,6 +39,17 @@ final class AdminHelper
      */
     private const FORM_FIELD_DELETE = '_delete';
 
+    /**
+     * The element id is built from form names, real ones are much shorter. Finding the access path for
+     * it gets slower with every part, so longer ids are rejected.
+     */
+    private const MAX_ELEMENT_ID_LENGTH = 1000;
+
+    /**
+     * How many parts of the element id are tried as one property name before giving up.
+     */
+    private const MAX_PROPERTY_NAME_PARTS = 16;
+
     public function __construct(
         private PropertyAccessorInterface $propertyAccessor,
     ) {
@@ -249,12 +260,20 @@ final class AdminHelper
      */
     private function getElementAccessPath(string $elementId, $model): string
     {
+        if (\strlen($elementId) > self::MAX_ELEMENT_ID_LENGTH) {
+            throw new \InvalidArgumentException(\sprintf(
+                'The element id must not be longer than %d characters.',
+                self::MAX_ELEMENT_ID_LENGTH
+            ));
+        }
+
         $idWithoutIdentifier = preg_replace('/^[^_]*_/', '', $elementId) ?? '';
         $initialPath = preg_replace('#(_(\d+)_)#', '[$2]_', $idWithoutIdentifier) ?? '';
 
         $parts = explode('_', $initialPath);
         $totalPath = '';
         $currentPath = '';
+        $currentPathParts = 0;
 
         foreach ($parts as $part) {
             $currentPath .= '' === $currentPath ? $part : '_'.$part;
@@ -263,6 +282,11 @@ final class AdminHelper
             if ($this->propertyAccessor->isReadable($model, $totalPath.$separator.$currentPath)) {
                 $totalPath .= $separator.$currentPath;
                 $currentPath = '';
+                $currentPathParts = 0;
+            } elseif (++$currentPathParts >= self::MAX_PROPERTY_NAME_PARTS) {
+                // Stop instead of trying longer and longer property names, which would fill the
+                // property access cache with names that come from the request.
+                break;
             }
         }
 

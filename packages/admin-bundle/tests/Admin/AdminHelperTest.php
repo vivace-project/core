@@ -28,6 +28,7 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Vivace\AdminBundle\Admin\AdminHelper;
 use Vivace\AdminBundle\Admin\AdminInterface;
 use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
@@ -160,6 +161,48 @@ final class AdminHelperTest extends TestCase
             $path,
             $object
         );
+    }
+
+    public function testItRejectsTooLongElementIds(): void
+    {
+        $this->expectException(\InvalidArgumentException::class);
+        $this->expectExceptionMessage('The element id must not be longer than 1000 characters.');
+
+        $this->getMethodAsPublic('getElementAccessPath')->invoke(
+            $this->helper,
+            'uniquePartOfId_'.str_repeat('a', 986),
+            new \stdClass()
+        );
+    }
+
+    public function testItStopsLookingForAPropertyAfterTooManyParts(): void
+    {
+        $propertyAccessor = $this->createMock(PropertyAccessorInterface::class);
+        $propertyAccessor->expects(static::exactly(16))->method('isReadable')->willReturn(false);
+
+        $this->expectException(\Exception::class);
+        $this->expectExceptionMessage('Could not get element id from');
+
+        $this->getMethodAsPublic('getElementAccessPath')->invoke(
+            new AdminHelper($propertyAccessor),
+            'uniquePartOfId_'.str_repeat('a_', 400).'z',
+            new \stdClass()
+        );
+    }
+
+    public function testItFindsPropertyNamesWithManyUnderscores(): void
+    {
+        $object = new class {
+            public string $a_b_c_d_e_f_g_h_i_j_k_l_m_n_o = 'value';
+        };
+
+        $path = $this->getMethodAsPublic('getElementAccessPath')->invoke(
+            $this->helper,
+            'uniquePartOfId_a_b_c_d_e_f_g_h_i_j_k_l_m_n_o',
+            $object
+        );
+
+        static::assertSame('a_b_c_d_e_f_g_h_i_j_k_l_m_n_o', $path);
     }
 
     public function testAppendFormFieldElement(): void
