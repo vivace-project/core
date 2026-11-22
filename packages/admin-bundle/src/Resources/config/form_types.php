@@ -21,6 +21,7 @@ use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Vivace\AdminBundle\Form\DataTransformer\BooleanToStringTransformer;
 use Vivace\AdminBundle\Form\DataTransformerResolver;
 use Vivace\AdminBundle\Form\Extension\ChoiceTypeExtension;
+use Vivace\AdminBundle\Form\Extension\CollectionTypeExtension;
 use Vivace\AdminBundle\Form\Extension\Field\Type\FormTypeFieldExtension;
 use Vivace\AdminBundle\Form\Extension\Field\Type\MopaCompatibilityTypeFieldExtension;
 use Vivace\AdminBundle\Form\Type\AdminType;
@@ -38,6 +39,7 @@ use Vivace\AdminBundle\Form\Type\ModelHiddenType;
 use Vivace\AdminBundle\Form\Type\ModelListType;
 use Vivace\AdminBundle\Form\Type\ModelReferenceType;
 use Vivace\AdminBundle\Form\Type\ModelType;
+use Vivace\Form\Type\CollectionType as VivaceCollectionType;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->services()
@@ -92,6 +94,11 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             ->tag('form.type_extension', [
                 'alias' => 'choice',
                 'extended_type' => SymfonyChoiceType::class,
+            ])
+
+        ->set('vivace.admin.form.extension.collection', CollectionTypeExtension::class)
+            ->tag('form.type_extension', [
+                'extended_type' => VivaceCollectionType::class,
             ])
 
         // NEXT_MAJOR: Remove this service definition.
