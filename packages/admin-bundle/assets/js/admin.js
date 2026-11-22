@@ -191,8 +191,30 @@ const Admin = {
     });
   },
 
+  /**
+   * Replacement for x-editable's tryParseJson(). The original runs values that look like an array
+   * or an object (data-value, data-source, data-pk) through `new Function()`, so a stored value like
+   * `[alert(1)]` would be executed. This one only accepts JSON and keeps everything else as string.
+   */
+  parse_xeditable_json(value, safe) {
+    if (typeof value !== 'string' || !/^[{[].*[}\]]$/.test(value)) {
+      return value;
+    }
+
+    if (!safe) {
+      return JSON.parse(value);
+    }
+
+    try {
+      return JSON.parse(value);
+    } catch {
+      return value;
+    }
+  },
+
   setup_xeditable(subject) {
     Admin.log('[core|setup_xeditable] configure xeditable on', subject);
+    jQuery.fn.editableutils.tryParseJson = Admin.parse_xeditable_json;
     jQuery('.x-editable', subject).editable({
       emptyclass: 'editable-empty btn btn-sm btn-default',
       emptytext: '<i class="fas fa-pencil-alt"></i>',

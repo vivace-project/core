@@ -839,7 +839,7 @@ final class RenderElementExtensionTest extends TestCase
                             data-title="Data"
                             data-pk="12345"
                             data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
-                            data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]"
+                            data-source="[{&quot;value&quot;:0,&quot;text&quot;:&quot;no&quot;},{&quot;value&quot;:1,&quot;text&quot;:&quot;yes&quot;}]"
                         >
                             <span class="label label-success">yes</span>
                         </span>
@@ -859,7 +859,7 @@ final class RenderElementExtensionTest extends TestCase
                             data-title="Data"
                             data-pk="12345"
                             data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
-                            data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]"
+                            data-source="[{&quot;value&quot;:0,&quot;text&quot;:&quot;no&quot;},{&quot;value&quot;:1,&quot;text&quot;:&quot;yes&quot;}]"
                         >
                         <span class="label label-danger">no</span> </span>
                     </td>
@@ -878,7 +878,7 @@ final class RenderElementExtensionTest extends TestCase
                             data-title="Data"
                             data-pk="12345"
                             data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
-                            data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]" >
+                            data-source="[{&quot;value&quot;:0,&quot;text&quot;:&quot;no&quot;},{&quot;value&quot;:1,&quot;text&quot;:&quot;yes&quot;}]" >
                             <span class="label label-danger">no</span> </span>
                     </td>
                     EOT,
