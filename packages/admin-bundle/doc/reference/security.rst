@@ -354,6 +354,23 @@ decision manager asks its voters:
   has it in the ACL of the admin, and a permission of an object if the user or
   one of their roles has it in the ACL of the object, or owns the object.
 
+.. note::
+
+    The ACL voter needs the object identity of an object, which Symfony builds
+    from its ``getId()`` method, or from ``getObjectIdentifier()`` if the
+    object implements ``DomainObjectInterface``. If it cannot build one, for
+    example because the model has no ``getId()`` method, uses a composite key
+    or is not saved yet, the voter grants the access by default. That also
+    applies to the new rows of an embedded collection. To deny the access to
+    such objects, turn that option of the ACL bundle off:
+
+    .. code-block:: yaml
+
+        # config/packages/acl.yaml
+        acl:
+            voter:
+                allow_if_object_identity_unavailable: false
+
 In templates and code, use ``hasAccess()`` of the admin, which includes the
 super admin role, or Symfony's ``is_granted()``:
 
