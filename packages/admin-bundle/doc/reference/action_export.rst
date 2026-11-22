@@ -82,8 +82,16 @@ Choosing the Exported Fields
 
 By default, the export contains the fields of the model that the storage
 bundle knows; with the Doctrine ORM, these are all mapped fields, without the
-associations. To choose the fields of an admin, override
-``configureExportFields()``::
+associations.
+
+.. warning::
+
+    The default fields include fields the admin shows nowhere, such as
+    password hashes or tokens, and everybody with the ``EXPORT`` permission
+    gets them. Choose the fields explicitly for admins of models with such
+    data.
+
+To choose the fields of an admin, override ``configureExportFields()``::
 
     // src/Admin/CustomerAdmin.php
 
@@ -133,6 +141,18 @@ fields of the admin class::
 
 See :doc:`Extensions </reference/extensions>` for how to register an
 extension.
+
+Exporting Values Entered by Users
+---------------------------------
+
+The writers write the values as they are. If users can enter the exported
+values, keep in mind that spreadsheet applications treat a value that starts
+with ``=``, ``+``, ``-`` or ``@`` in a ``csv`` or ``xls`` file as a formula
+when the file is opened (CSV injection). The ``json``, ``xml`` and ``xlsx``
+formats are not affected. If such values can be exported, limit the formats
+with ``getExportFormats()`` (see above), or neutralize the values, for example
+with a getter in ``configureExportFields()`` that puts a ``'`` in front of
+them.
 
 Customizing the Query of the Export
 -----------------------------------
