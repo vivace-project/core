@@ -107,6 +107,7 @@ class CRUDController extends AbstractController
     public function listAction(Request $request): Response
     {
         $this->assertObjectExists($request);
+        $this->checkParentChain($request, null);
 
         $this->admin->checkAccess('list');
 
@@ -410,6 +411,7 @@ class CRUDController extends AbstractController
         // The parent of a child admin is only applied as filter, which adds no condition for an
         // unknown parent id. So make sure the parent exists, like in the list action.
         $this->assertObjectExists($request);
+        $this->checkParentChain($request, null);
 
         // check the csrf token
         $this->validateCsrfToken($request, 'vivace.batch');
@@ -553,6 +555,7 @@ class CRUDController extends AbstractController
     public function createAction(Request $request): Response
     {
         $this->assertObjectExists($request);
+        $this->checkParentChain($request, null);
 
         $this->admin->checkAccess('create');
 
@@ -859,6 +862,7 @@ class CRUDController extends AbstractController
     {
         // Same as in the batch action: without an existing parent nothing restricts the exported rows.
         $this->assertObjectExists($request);
+        $this->checkParentChain($request, null);
 
         $this->admin->checkAccess('export');
 
@@ -1504,43 +1508,54 @@ class CRUDController extends AbstractController
      */
     final protected function checkParentChildAssociation(Request $request, object $object): void
     {
-        if (!$this->admin->isChild()) {
-            return;
-        }
+        $this->checkParentChain($request, $object);
+    }
 
-        $parentAdmin = $this->admin->getParent();
-        $parentId = BCHelper::getFromRequest($request, $parentAdmin->getIdParameter());
-        \assert(\is_string($parentId) || \is_int($parentId));
+    /**
+     * Checks that the object belongs to the parent in the url and every parent to the next one up. For the
+     * actions without an object, like list and create, only the parents are checked.
+     *
+     * @phpstan-param T|null $object
+     */
+    private function checkParentChain(Request $request, ?object $object): void
+    {
+        $admin = $this->admin;
 
-        $parentAdminObject = $parentAdmin->getObject($parentId);
-        if (null === $parentAdminObject) {
-            throw $this->createNotFoundException(\sprintf(
-                'No object was found in the admin "%s" for the id "%s".',
-                $parentAdmin::class,
-                $parentId
-            ));
-        }
+        // Check every level, otherwise a parent of another grandparent can be used in the url.
+        while ($admin->isChild()) {
+            $parentAdmin = $admin->getParent();
+            $parentId = BCHelper::getFromRequest($request, $parentAdmin->getIdParameter());
+            \assert(\is_string($parentId) || \is_int($parentId));
 
-        $parentAssociationMapping = $this->admin->getParentAssociationMapping();
-        if (null === $parentAssociationMapping) {
-            return;
-        }
+            $parentAdminObject = $parentAdmin->getObject($parentId);
+            if (null === $parentAdminObject) {
+                throw $this->createNotFoundException(\sprintf(
+                    'No object was found in the admin "%s" for the id "%s".',
+                    $parentAdmin::class,
+                    $parentId
+                ));
+            }
 
-        $propertyAccessor = PropertyAccess::createPropertyAccessor();
-        $propertyPath = new PropertyPath($parentAssociationMapping);
-        $objectParent = $propertyAccessor->getValue($object, $propertyPath);
+            $parentAssociationMapping = $admin->getParentAssociationMapping();
+            if (null !== $object && null !== $parentAssociationMapping) {
+                $propertyAccessor = PropertyAccess::createPropertyAccessor();
+                $propertyPath = new PropertyPath($parentAssociationMapping);
+                $objectParent = $propertyAccessor->getValue($object, $propertyPath);
 
-        // $objectParent may be an array or a Collection when the parent association is many to many.
-        $parentObjectMatches = $this->equalsOrContains($objectParent, $parentAdminObject);
+                // $objectParent may be an array or a Collection when the parent association is many to many.
+                if (!$this->equalsOrContains($objectParent, $parentAdminObject)) {
+                    // Answer like for an object that doesn't exist, a server error would tell that the child
+                    // exists under another parent (and log a critical error for every such request).
+                    throw $this->createNotFoundException(\sprintf(
+                        'There is no association between "%s" and "%s"',
+                        $parentAdmin->toString($parentAdminObject),
+                        $admin->toString($object)
+                    ));
+                }
+            }
 
-        // Answer like for an object that doesn't exist, a server error would tell that the child exists
-        // under another parent (and log a critical error for every such request).
-        if (!$parentObjectMatches) {
-            throw $this->createNotFoundException(\sprintf(
-                'There is no association between "%s" and "%s"',
-                $parentAdmin->toString($parentAdminObject),
-                $this->admin->toString($object)
-            ));
+            $admin = $parentAdmin;
+            $object = $parentAdminObject;
         }
     }
 
