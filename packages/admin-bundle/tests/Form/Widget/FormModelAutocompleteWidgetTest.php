@@ -65,6 +65,23 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
         static::assertStringContainsString('<input type="hidden" name="vivace_type_model_autocomplete" value="">', $html);
     }
 
+    public function testMultipleWidgetDoesNotBuildHiddenInputsFromHtmlStrings(): void
+    {
+        $form = $this->factory->create(ModelAutocompleteType::class, null, [
+            'model_manager' => $this->modelManager,
+            'class' => \stdClass::class,
+            'property' => 'name',
+            'multiple' => true,
+        ]);
+
+        $html = $this->cleanHtmlWhitespace($this->renderWidget($form->createView()));
+
+        // The id of the selected object comes from the server and may contain quotes or markup.
+        static::assertStringNotContainsString('value="\'+', $html);
+        static::assertStringContainsString("append($('<input>', { type: 'hidden', name: '", $html);
+        static::assertStringContainsString('value: el.id }));', $html);
+    }
+
     protected function getEnvironment(): Environment
     {
         $environment = parent::getEnvironment();
