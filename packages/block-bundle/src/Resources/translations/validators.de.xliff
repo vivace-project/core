@@ -10,6 +10,10 @@
         <source>vivace.block.rss.invalid_url</source>
         <target>Die Feed-URL muss mit http:// oder https:// beginnen.</target>
       </trans-unit>
+      <trans-unit id="vivace.block.template.not_allowed">
+        <source>vivace.block.template.not_allowed</source>
+        <target>Dieses Template ist für diesen Block nicht verfügbar.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

@@ -43,6 +43,24 @@ final class VivaceBlockExtensionTest extends AbstractExtensionTestCase
         $this->assertContainerBuilderHasService('vivace.block.service.menu');
     }
 
+    public function testTemplateBlockGetsConfiguredTemplates(): void
+    {
+        $this->setParameter('kernel.bundles', []);
+        $this->load(['blocks' => [
+            'vivace.block.service.template' => [
+                'templates' => [
+                    ['name' => 'Teaser', 'template' => '@App/Block/teaser.html.twig'],
+                    ['name' => 'Banner', 'template' => '@App/Block/banner.html.twig'],
+                ],
+            ],
+        ]]);
+
+        $this->assertContainerBuilderHasServiceDefinitionWithArgument('vivace.block.service.template', 1, [
+            'Teaser' => '@App/Block/teaser.html.twig',
+            'Banner' => '@App/Block/banner.html.twig',
+        ]);
+    }
+
     protected function getContainerExtensions(): array
     {
         return [
