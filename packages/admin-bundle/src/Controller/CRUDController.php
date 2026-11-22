@@ -392,7 +392,7 @@ class CRUDController extends AbstractController
     }
 
     /**
-     * @throws NotFoundHttpException If the HTTP method is not POST
+     * @throws NotFoundHttpException If the HTTP method is not POST or the parent object does not exist
      * @throws \RuntimeException     If the batch action is not defined
      */
     public function batchAction(Request $request): Response
@@ -406,6 +406,10 @@ class CRUDController extends AbstractController
                 Request::METHOD_POST
             ));
         }
+
+        // The parent of a child admin is only applied as filter, which adds no condition for an
+        // unknown parent id. So make sure the parent exists, like in the list action.
+        $this->assertObjectExists($request);
 
         // check the csrf token
         $this->validateCsrfToken($request, 'vivace.batch');
@@ -847,11 +851,15 @@ class CRUDController extends AbstractController
     /**
      * Export data to specified format.
      *
+     * @throws NotFoundHttpException If the parent object does not exist
      * @throws AccessDeniedException If access is not granted
      * @throws \RuntimeException     If the export format is invalid
      */
     public function exportAction(Request $request): Response
     {
+        // Same as in the batch action: without an existing parent nothing restricts the exported rows.
+        $this->assertObjectExists($request);
+
         $this->admin->checkAccess('export');
 
         $format = BCHelper::getFromRequest($request, 'format');
