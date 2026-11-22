@@ -1103,7 +1103,8 @@ class CRUDController extends AbstractController
     /**
      * @throws \Exception
      *
-     * @return string|null A custom error message to display in the flag bag instead of the generic one
+     * @return string|null A custom error message to display in the flag bag instead of the generic one.
+     *                     It is rendered as HTML, so escape the values it contains.
      */
     protected function handleModelManagerException(\Exception $exception)
     {
@@ -1136,7 +1137,8 @@ class CRUDController extends AbstractController
      *
      * @throws ModelManagerThrowable
      *
-     * @return string|null A custom error message to display in the flag bag instead of the generic one
+     * @return string|null A custom error message to display in the flag bag instead of the generic one.
+     *                     It is rendered as HTML, so escape the values it contains.
      */
     protected function handleModelManagerThrowable(ModelManagerThrowable $exception)
     {
