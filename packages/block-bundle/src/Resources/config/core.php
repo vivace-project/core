@@ -63,6 +63,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
 
     $services->set('vivace.block.templating.helper', BlockHelper::class)
         ->tag('twig.runtime')
+        ->tag('kernel.reset', ['method' => 'reset'])
         ->args([
             service('vivace.block.renderer'),
             service('vivace.block.context_manager'),
