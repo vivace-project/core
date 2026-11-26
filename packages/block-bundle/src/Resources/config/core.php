@@ -69,6 +69,8 @@ return static function (ContainerConfigurator $containerConfigurator): void {
             service('vivace.block.context_manager'),
             service('event_dispatcher'),
             service('debug.stopwatch')->nullOnInvalid(),
+            service('vivace.block.exception.strategy.manager'),
+            service('logger')->nullOnInvalid(),
         ]);
 
     $services->set('vivace.block.loader.chain', BlockLoaderChain::class)
