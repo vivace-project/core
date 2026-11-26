@@ -20,8 +20,11 @@ use PHPUnit\Framework\TestCase;
 use Symfony\Component\DependencyInjection\Container;
 use Vivace\BlockBundle\Block\BlockServiceManager;
 use Vivace\BlockBundle\Block\Service\BlockServiceInterface;
+use Vivace\BlockBundle\Block\Service\EditableBlockService;
 use Vivace\BlockBundle\Exception\BlockServiceNotFoundException;
+use Vivace\BlockBundle\Model\Block;
 use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Validator\ErrorElement;
 
 final class BlockServiceManagerTest extends TestCase
 {
@@ -108,5 +111,40 @@ final class BlockServiceManagerTest extends TestCase
         $manager->add('foo.bar', $service, ['bar']);
 
         static::assertSame([], $manager->getServicesByContext('fake', false));
+    }
+
+    public function testValidationStillWorksAfterAnError(): void
+    {
+        $failingService = static::createStubForIntersectionOfInterfaces([BlockServiceInterface::class, EditableBlockService::class]);
+        $failingService->method('validate')->willThrowException(new \TypeError('Simulated type error in validate()'));
+
+        $service = $this->createMockForIntersectionOfInterfaces([BlockServiceInterface::class, EditableBlockService::class]);
+        $service->expects(static::exactly(2))->method('validate');
+
+        $manager = new BlockServiceManager(new Container(), []);
+        $manager->add('failing', $failingService);
+        $manager->add('service', $service);
+
+        $errorElement = (new \ReflectionClass(ErrorElement::class))->newInstanceWithoutConstructor();
+
+        $manager->validate($errorElement, self::createBlock('service'));
+
+        try {
+            $manager->validate($errorElement, self::createBlock('failing'));
+            static::fail('The error of the block service should be thrown.');
+        } catch (\TypeError) {
+        }
+
+        // this block must still be validated, even after the error above
+        $manager->validate($errorElement, self::createBlock('service'));
+    }
+
+    private static function createBlock(string $type): Block
+    {
+        $block = new Block();
+        $block->setId(1);
+        $block->setType($type);
+
+        return $block;
     }
 }
