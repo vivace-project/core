@@ -6,6 +6,10 @@
         <source>vivace.block.menu.not_existing</source>
         <target>A kért menü "%name%" nem létezik.</target>
       </trans-unit>
+      <trans-unit id="vivace.block.rss.invalid_url">
+        <source>vivace.block.rss.invalid_url</source>
+        <target>A hírcsatorna URL-jének http:// vagy https:// előtaggal kell kezdődnie.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>

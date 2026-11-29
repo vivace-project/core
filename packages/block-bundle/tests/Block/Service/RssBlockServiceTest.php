@@ -17,8 +17,12 @@ declare(strict_types=1);
 namespace Vivace\BlockBundle\Tests\Block\Service;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
+use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Symfony\Component\Validator\Constraints\Callback;
+use Symfony\Component\Validator\Context\ExecutionContextInterface;
+use Symfony\Component\Validator\Validation;
 use Vivace\BlockBundle\Block\BlockContext;
 use Vivace\BlockBundle\Block\BlockContextInterface;
 use Vivace\BlockBundle\Block\Service\RssBlockService;
@@ -26,10 +30,53 @@ use Vivace\BlockBundle\Form\Mapper\FormMapper;
 use Vivace\BlockBundle\Model\Block;
 use Vivace\BlockBundle\Model\BlockInterface;
 use Vivace\BlockBundle\Test\BlockServiceTestCase;
+use Vivace\Form\Validator\ErrorElement;
 
 #[AllowMockObjectsWithoutExpectations]
 final class RssBlockServiceTest extends BlockServiceTestCase
 {
+    /**
+     * @return iterable<string, array{string}>
+     */
+    public static function provideNonHttpUrls(): iterable
+    {
+        $fixture = \dirname(__DIR__, 2).'/Fixtures/feed.xml';
+
+        yield 'absolute path' => [$fixture];
+        yield 'file wrapper' => ['file://'.$fixture];
+        yield 'php filter wrapper' => ['php://filter/read=string.toupper|string.tolower/resource='.$fixture];
+        yield 'leading whitespace' => [' file://'.$fixture];
+    }
+
+    #[DataProvider('provideNonHttpUrls')]
+    public function testExecuteDoesNotReadNonHttpUrls(string $url): void
+    {
+        $blockContext = static::createStub(BlockContextInterface::class);
+        $blockContext->method('getTemplate')->willReturn('@VivaceBlock/Block/block_core_rss.html.twig');
+        $blockContext->method('getSettings')->willReturn(['title' => 'foo', 'url' => $url]);
+        $blockContext->method('getBlock')->willReturn(static::createStub(BlockInterface::class));
+
+        $this->twig->expects(static::once())->method('render')
+            ->with('@VivaceBlock/Block/block_core_rss.html.twig', static::callback(
+                static fn (array $parameters): bool => false === $parameters['feeds']
+            ))
+            ->willReturn('');
+
+        (new RssBlockService($this->twig))->execute($blockContext);
+    }
+
+    #[DataProvider('provideNonHttpUrls')]
+    public function testValidateRejectsNonHttpUrls(string $url): void
+    {
+        static::assertGreaterThan(0, $this->countUrlViolations($url));
+    }
+
+    public function testValidateAcceptsHttpUrls(): void
+    {
+        static::assertSame(0, $this->countUrlViolations('https://example.org/feed.rss'));
+        static::assertSame(0, $this->countUrlViolations('http://example.org/feed.rss'));
+    }
+
     /**
      * only test if the API is not broken.
      */
@@ -86,5 +133,27 @@ final class RssBlockServiceTest extends BlockServiceTestCase
         $response = $service->execute($blockContext);
 
         static::assertInstanceOf(Response::class, $response);
+    }
+
+    private function countUrlViolations(string $url): int
+    {
+        $block = new Block();
+        $block->setSettings(['url' => $url, 'title' => 'foo']);
+
+        $service = new RssBlockService($this->twig);
+        $violations = Validation::createValidator()->validate($block, new Callback(
+            static function (Block $block, ExecutionContextInterface $context) use ($service): void {
+                $service->validate(new ErrorElement($block, $context, null), $block);
+            }
+        ));
+
+        $count = 0;
+        foreach ($violations as $violation) {
+            if ('settings[url]' === $violation->getPropertyPath()) {
+                ++$count;
+            }
+        }
+
+        return $count;
     }
 }
