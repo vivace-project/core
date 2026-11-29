@@ -61,6 +61,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->args([
             service('twig'),
             '@VivaceBlock/Block/block_exception.html.twig',
+            param('kernel.debug'),
         ]);
 
     $services->set('vivace.block.exception.renderer.inline_debug', InlineDebugRenderer::class)
