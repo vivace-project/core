@@ -23,6 +23,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Symfony\Component\Validator\Constraints\Regex;
 use Vivace\BlockBundle\Block\BlockContextInterface;
 use Vivace\BlockBundle\Form\Mapper\FormMapper;
 use Vivace\BlockBundle\Meta\Metadata;
@@ -36,6 +37,12 @@ use Vivace\Form\Validator\ErrorElement;
  */
 final class RssBlockService extends AbstractBlockService implements EditableBlockService
 {
+    /**
+     * Only plain http(s) URLs are fetched. Any other stream wrapper (local paths, file://, php://, ...)
+     * would let the url setting read local files or other resources of the server.
+     */
+    private const URL_PATTERN = '#^https?://[^/?\#\s]+#i';
+
     public function configureSettings(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
@@ -94,6 +101,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
             ->with('settings[url]')
                 ->addConstraint(new NotNull())
                 ->addConstraint(new NotBlank())
+                ->addConstraint(new Regex(pattern: self::URL_PATTERN, message: 'vivace.block.rss.invalid_url'))
             ->end()
             ->with('settings[title]')
                 ->addConstraint(new NotNull())
@@ -108,7 +116,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
         $settings = $blockContext->getSettings();
 
         $feeds = false;
-        if (\is_string($settings['url'])) {
+        if (\is_string($settings['url']) && 1 === preg_match(self::URL_PATTERN, $settings['url'])) {
             $options = [
                 'http' => [
                     'user_agent' => 'Vivace/RSS Reader',

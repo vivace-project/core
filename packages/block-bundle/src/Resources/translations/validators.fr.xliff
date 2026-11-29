@@ -6,6 +6,10 @@
         <source>vivace.block.menu.not_existing</source>
         <target>Le menu "%name%" n'existe pas.</target>
       </trans-unit>
+      <trans-unit id="vivace.block.rss.invalid_url">
+        <source>vivace.block.rss.invalid_url</source>
+        <target>L'URL du flux doit commencer par http:// ou https://.</target>
+      </trans-unit>
     </body>
   </file>
 </xliff>
