@@ -27,9 +27,14 @@ use Vivace\BlockBundle\Model\BlockInterface;
  */
 final class InlineRenderer implements RendererInterface
 {
+    /**
+     * @param bool $debug Whether the exception message may be shown. Exception messages often contain
+     *                    internal details (SQL, file paths, ...) and should not be shown in production.
+     */
     public function __construct(
         private Environment $twig,
         private string $template,
+        private bool $debug = true,
     ) {
     }
 
@@ -38,6 +43,7 @@ final class InlineRenderer implements RendererInterface
         $parameters = [
             'exception' => $exception,
             'block' => $block,
+            'debug' => $this->debug,
         ];
 
         $content = $this->twig->render($this->template, $parameters);
