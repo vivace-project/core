@@ -50,6 +50,12 @@ final class VivaceBlockExtension extends Extension
         $configuration = $this->getConfiguration($configs, $container);
         $config = $processor->processConfiguration($configuration, $configs);
 
+        // Symfony resolves parameters in the given configs, but not in the default values of the config tree,
+        // so the default "%kernel.debug%" would stay a string and always enable the profiler.
+        if ('%kernel.debug%' === $config['profiler']['enabled'] && $container->hasParameter('kernel.debug')) {
+            $config['profiler']['enabled'] = (bool) $container->getParameter('kernel.debug');
+        }
+
         $loader = new PhpFileLoader($container, new FileLocator(__DIR__.'/../Resources/config'));
         $loader->load('block.php');
 
@@ -164,6 +170,9 @@ final class VivaceBlockExtension extends Extension
         $container->setAlias('vivace.block.renderer', 'vivace.block.renderer.default');
 
         if (false === $config['profiler']['enabled']) {
+            // without the profiler nobody reads the traces, so the helper does not collect them
+            $container->getDefinition('vivace.block.templating.helper')->replaceArgument(3, null);
+
             return;
         }
 

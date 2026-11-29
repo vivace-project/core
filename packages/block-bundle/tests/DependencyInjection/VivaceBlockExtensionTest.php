@@ -17,6 +17,8 @@ declare(strict_types=1);
 namespace Vivace\BlockBundle\Tests\DependencyInjection;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractExtensionTestCase;
+use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\DependencyInjection\Reference;
 use Vivace\BlockBundle\DependencyInjection\VivaceBlockExtension;
 
 final class VivaceBlockExtensionTest extends AbstractExtensionTestCase
@@ -59,6 +61,50 @@ final class VivaceBlockExtensionTest extends AbstractExtensionTestCase
             'Teaser' => '@App/Block/teaser.html.twig',
             'Banner' => '@App/Block/banner.html.twig',
         ]);
+    }
+
+    /**
+     * @return iterable<string, array{bool, array<string, mixed>, bool}>
+     */
+    public static function provideProfilerCases(): iterable
+    {
+        yield 'default without debug' => [false, [], false];
+        yield 'default with debug' => [true, [], true];
+        yield 'explicitly disabled with debug' => [true, ['profiler' => ['enabled' => false]], false];
+        yield 'explicitly enabled without debug' => [false, ['profiler' => ['enabled' => true]], true];
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     */
+    #[DataProvider('provideProfilerCases')]
+    public function testProfiler(bool $debug, array $config, bool $expectDataCollector): void
+    {
+        $this->setParameter('kernel.bundles', []);
+        $this->setParameter('kernel.debug', $debug);
+        $this->load($config);
+
+        static::assertSame($expectDataCollector, $this->container->hasDefinition('vivace.block.data_collector'));
+    }
+
+    /**
+     * @param array<string, mixed> $config
+     */
+    #[DataProvider('provideProfilerCases')]
+    public function testBlockHelperGetsStopwatchOnlyWithProfiler(bool $debug, array $config, bool $profilerEnabled): void
+    {
+        $this->setParameter('kernel.bundles', []);
+        $this->setParameter('kernel.debug', $debug);
+        $this->load($config);
+
+        $stopwatch = $this->container->getDefinition('vivace.block.templating.helper')->getArgument(3);
+
+        if ($profilerEnabled) {
+            static::assertInstanceOf(Reference::class, $stopwatch);
+            static::assertSame('debug.stopwatch', (string) $stopwatch);
+        } else {
+            static::assertNull($stopwatch);
+        }
     }
 
     protected function getContainerExtensions(): array

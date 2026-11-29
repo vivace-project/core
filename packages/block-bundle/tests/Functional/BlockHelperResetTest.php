@@ -31,6 +31,7 @@ final class BlockHelperResetTest extends KernelTestCase
 
         $helper->render(['type' => 'vivace.block.service.text'], ['content' => 'foo']);
         $helper->renderEvent('test.event');
+        static::assertCount(2, $helper->getTraces());
 
         // a worker runtime (FrankenPHP, RoadRunner, ...) resets services between two requests
         $resetter = $container->get('services_resetter');

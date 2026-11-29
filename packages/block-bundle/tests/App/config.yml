@@ -5,6 +5,11 @@ framework:
         utf8: true
     http_method_override: false
 
+vivace_block:
+    profiler:
+        # the block helper only collects traces with the profiler, which is off by default without debug
+        enabled: true
+
 twig:
     strict_variables: true
     paths:
