@@ -18,12 +18,16 @@ namespace Vivace\BlockBundle\Block\Service;
 
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
+use Symfony\Component\HttpClient\HttpClient;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\NotNull;
 use Symfony\Component\Validator\Constraints\Regex;
+use Symfony\Contracts\HttpClient\Exception\ExceptionInterface;
+use Symfony\Contracts\HttpClient\HttpClientInterface;
+use Twig\Environment;
 use Vivace\BlockBundle\Block\BlockContextInterface;
 use Vivace\BlockBundle\Form\Mapper\FormMapper;
 use Vivace\BlockBundle\Meta\Metadata;
@@ -42,6 +46,20 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
      * would let the url setting read local files or other resources of the server.
      */
     private const URL_PATTERN = '#^https?://[^/?\#\s]+#i';
+
+    /**
+     * @param int                      $maxFeedSize      Maximum size of a feed in bytes, bigger feeds are ignored
+     * @param float                    $maxFetchDuration Maximum time in seconds to download a feed, slower feeds are ignored
+     * @param HttpClientInterface|null $httpClient       Client to download the feed with, a new one is created if none is given
+     */
+    public function __construct(
+        Environment $twig,
+        private int $maxFeedSize = 2 * 1024 * 1024,
+        private float $maxFetchDuration = 5.0,
+        private ?HttpClientInterface $httpClient = null,
+    ) {
+        parent::__construct($twig);
+    }
 
     public function configureSettings(OptionsResolver $resolver): void
     {
@@ -117,15 +135,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
 
         $feeds = false;
         if (\is_string($settings['url']) && 1 === preg_match(self::URL_PATTERN, $settings['url'])) {
-            $options = [
-                'http' => [
-                    'user_agent' => 'Vivace/RSS Reader',
-                    'timeout' => 2,
-                ],
-            ];
-
-            // retrieve contents with a specific stream context to avoid php errors
-            $content = @file_get_contents($settings['url'], false, stream_context_create($options));
+            $content = $this->fetch($settings['url']);
 
             if (false !== $content && '' !== $content) {
                 // generate a simple xml element
@@ -152,5 +162,42 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
         return new Metadata('vivace.block.service.rss', null, null, 'VivaceBlockBundle', [
             'class' => 'fa fa-rss-square',
         ]);
+    }
+
+    /**
+     * Downloads the feed, but gives up if it is too big or takes too long.
+     *
+     * "max_duration" limits the whole request, including the connection, redirects and response headers,
+     * and the size is checked while the body arrives, so the download stops as soon as it is too big.
+     */
+    private function fetch(string $url): string|false
+    {
+        $this->httpClient ??= HttpClient::create();
+
+        try {
+            $response = $this->httpClient->request('GET', $url, [
+                'headers' => ['User-Agent' => 'Vivace/RSS Reader'],
+                'timeout' => 2,
+                'max_duration' => $this->maxFetchDuration,
+                'max_redirects' => 5,
+                'buffer' => false,
+            ]);
+
+            // a response with a 3xx, 4xx or 5xx status code throws while it is streamed
+            $content = '';
+            foreach ($this->httpClient->stream($response) as $chunk) {
+                $content .= $chunk->getContent();
+
+                if (\strlen($content) > $this->maxFeedSize) {
+                    $response->cancel();
+
+                    return false;
+                }
+            }
+        } catch (ExceptionInterface) {
+            return false;
+        }
+
+        return $content;
     }
 }

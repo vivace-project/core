@@ -47,7 +47,8 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->tag('vivace.block')
         ->args([
             service('twig'),
-        ]);
+        ])
+        ->arg('$httpClient', service('http_client')->nullOnInvalid());
 
     $services->set('vivace.block.service.template', TemplateBlockService::class)
         ->tag('vivace.block')
