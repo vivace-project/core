@@ -332,6 +332,17 @@ The vocabulary of access control lists:
     user with ``EDIT`` also has ``VIEW``. The ``AdminPermissionMap`` defines
     which masks grant which permission.
 
+.. note::
+
+    Access control lists are not separate per admin. The permissions of an
+    admin are class entries of its ACL, so admins that use the same PHP class
+    share them. The ACL of an object belongs to the model class and the
+    identifier of the object, so it applies in every admin that manages the
+    model: a role that may edit an object in one admin may edit it in the
+    other one too. If two admins of the same model need different
+    permissions, use different model classes, the role handler or a voter of
+    your own (see below).
+
 How Access Is Granted
 ~~~~~~~~~~~~~~~~~~~~~
 
