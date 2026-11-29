@@ -18,6 +18,8 @@ namespace Vivace\BlockBundle\Tests\Block\Service;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
 use PHPUnit\Framework\Attributes\DataProvider;
+use Symfony\Component\HttpClient\MockHttpClient;
+use Symfony\Component\HttpClient\Response\MockResponse;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Callback;
@@ -106,6 +108,9 @@ final class RssBlockServiceTest extends BlockServiceTestCase
 
     public function testExecute(): void
     {
+        // no real network request in tests, the fake server returns an HTML page instead of a feed
+        $httpClient = new MockHttpClient(new MockResponse('<!doctype html><html><body>Not a feed</body></html>'));
+
         $block = static::createStub(BlockInterface::class);
 
         $blockContext = static::createStub(BlockContextInterface::class);
@@ -120,19 +125,17 @@ final class RssBlockServiceTest extends BlockServiceTestCase
             ->willReturn($block);
 
         $this->twig->expects(static::once())->method('render')
-            ->with('@VivaceBlock/Block/block_core_rss.html.twig', [
-                'feeds' => false,
-                'block' => $block,
-                'settings' => [
-                    'title' => 'foo',
-                    'url' => 'http://example.com',
-                ],
-            ]);
+            ->with('@VivaceBlock/Block/block_core_rss.html.twig', static::callback(
+                static fn (array $parameters): bool => false === $parameters['feeds']
+                    && $block === $parameters['block']
+                    && ['title' => 'foo', 'url' => 'http://example.com'] === $parameters['settings']
+            ));
 
-        $service = new RssBlockService($this->twig);
+        $service = new RssBlockService($this->twig, httpClient: $httpClient);
         $response = $service->execute($blockContext);
 
         static::assertInstanceOf(Response::class, $response);
+        static::assertSame(1, $httpClient->getRequestsCount());
     }
 
     private function countUrlViolations(string $url): int
