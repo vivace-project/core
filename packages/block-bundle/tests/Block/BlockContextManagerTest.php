@@ -19,11 +19,13 @@ namespace Vivace\BlockBundle\Tests\Block;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
+use Twig\Environment;
 use Vivace\BlockBundle\Block\BlockContextInterface;
 use Vivace\BlockBundle\Block\BlockContextManager;
 use Vivace\BlockBundle\Block\BlockLoaderInterface;
 use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
 use Vivace\BlockBundle\Block\Service\AbstractBlockService;
+use Vivace\BlockBundle\Block\Service\TextBlockService;
 use Vivace\BlockBundle\Model\Block;
 use Vivace\BlockBundle\Model\BlockInterface;
 use Vivace\BlockBundle\Tests\Fixtures\Block\__CG__\Vivace\BlockBundle\Model\Block as ProxyBlock;
@@ -174,5 +176,49 @@ final class BlockContextManagerTest extends TestCase
         $blockContext = $manager->get($block);
 
         static::assertInstanceOf(BlockContextInterface::class, $blockContext);
+    }
+
+    public function testConfiguredSettingsOverrideDefaultsOfTheBlockService(): void
+    {
+        $manager = $this->createManagerForTextBlock();
+        $manager->addSettingsByType('vivace.block.service.text', ['content' => 'Configured by type'], true);
+
+        static::assertSame('Configured by type', $manager->get($this->createTextBlock())->getSetting('content'));
+    }
+
+    public function testConfiguredClassSettingsOverrideDefaultsOfTheBlockService(): void
+    {
+        $manager = $this->createManagerForTextBlock();
+        $manager->addSettingsByClass(Block::class, ['template' => 'configured.html.twig'], true);
+
+        static::assertSame('configured.html.twig', $manager->get($this->createTextBlock())->getSetting('template'));
+    }
+
+    public function testStoredSettingsOverrideConfiguredSettings(): void
+    {
+        $manager = $this->createManagerForTextBlock();
+        $manager->addSettingsByType('vivace.block.service.text', ['content' => 'Configured by type'], true);
+
+        $block = $this->createTextBlock();
+        $block->setSettings(['content' => 'Stored content']);
+
+        static::assertSame('Stored content', $manager->get($block)->getSetting('content'));
+    }
+
+    private function createManagerForTextBlock(): BlockContextManager
+    {
+        $blockServiceManager = static::createStub(BlockServiceManagerInterface::class);
+        $blockServiceManager->method('get')->willReturn(new TextBlockService(static::createStub(Environment::class)));
+
+        return new BlockContextManager(static::createStub(BlockLoaderInterface::class), $blockServiceManager);
+    }
+
+    private function createTextBlock(): Block
+    {
+        $block = new Block();
+        $block->setId(1);
+        $block->setType('vivace.block.service.text');
+
+        return $block;
     }
 }
