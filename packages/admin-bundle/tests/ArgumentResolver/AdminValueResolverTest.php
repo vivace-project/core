@@ -78,6 +78,16 @@ final class AdminValueResolverTest extends TestCase
             static::createRequest(['_vivace_admin' => 'vivace.admin.post']),
             static::createArgumentMetadata('_vivace_admin', CommentAdmin::class),
         ];
+
+        yield 'Admin code from the query string is not used' => [
+            new Request(['_vivace_admin' => 'vivace.admin.post']),
+            static::createArgumentMetadata('admin', PostAdmin::class),
+        ];
+
+        yield 'Admin code from the request body is not used' => [
+            new Request([], ['_vivace_admin' => 'vivace.admin.post']),
+            static::createArgumentMetadata('admin', PostAdmin::class),
+        ];
     }
 
     public function testResolvesAdminClass(): void
