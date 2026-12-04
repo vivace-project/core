@@ -17,7 +17,6 @@ declare(strict_types=1);
 namespace Vivace\AdminBundle\Tests\App;
 
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
-use Sonata\Doctrine\Bridge\Symfony\SonataDoctrineBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
@@ -49,7 +48,6 @@ final class AppKernel extends Kernel
             new KnpMenuBundle(),
             new StimulusBundle(),
             new VivaceBlockBundle(),
-            new SonataDoctrineBundle(),
             new VivaceAdminBundle(),
             new VivaceTwigBundle(),
             new VivaceFormBundle(),

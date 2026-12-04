@@ -24,7 +24,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\TestCase;
-use Sonata\Doctrine\Adapter\AdapterInterface;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Filesystem\Filesystem;
@@ -1685,7 +1684,7 @@ final class AdminTest extends TestCase
         yield ['azerty'];
         yield ['4f69bbb5f14a13347f000092'];
         yield ['0779ca8d-e2be-11e4-ac58-0242ac11000b'];
-        yield [\sprintf('123%smy_type', AdapterInterface::ID_SEPARATOR)];
+        yield ['123~my_type'];
     }
 
     #[DataProvider('provideGetSubject')]

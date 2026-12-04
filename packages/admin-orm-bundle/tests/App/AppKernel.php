@@ -21,7 +21,6 @@ use Doctrine\Bundle\DoctrineBundle\DependencyInjection\Compiler\CacheCompatibili
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle;
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
-use Sonata\Doctrine\Bridge\Symfony\SonataDoctrineBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
@@ -53,7 +52,6 @@ final class AppKernel extends Kernel
             new VivaceAdminBundle(),
             new VivaceBlockBundle(),
             new VivaceExporterBundle(),
-            new SonataDoctrineBundle(),
             new VivaceAdminORMBundle(),
             new VivaceFormBundle(),
             new VivaceTwigBundle(),
