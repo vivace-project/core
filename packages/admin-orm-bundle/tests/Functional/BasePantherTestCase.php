@@ -25,10 +25,13 @@ abstract class BasePantherTestCase extends PantherTestCase
 
     protected function setUp(): void
     {
+        // The timeouts are options of the manager, the only ones that reach php-webdriver with Firefox. Firefox can
+        // take longer to start on a CI runner than the 30 seconds php-webdriver 1.8 waits by default.
         $this->client = static::createPantherClient([
             'browser' => PantherTestCase::FIREFOX,
+        ], [], [
             'connection_timeout_in_ms' => 5000,
-            'request_timeout_in_ms' => 60000,
+            'request_timeout_in_ms' => 180000,
         ]);
     }
 }
