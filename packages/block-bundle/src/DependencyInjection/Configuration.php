@@ -99,7 +99,7 @@ final class Configuration implements ConfigurationInterface
                         ->arrayNode('types')
                             ->info('container service ids')
                             // add default value to well know users of BlockBundle
-                            ->defaultValue(['vivace.block.service.container', 'sonata.page.block.container', 'sonata.dashboard.block.container', 'cmf.block.container', 'cmf.block.slideshow'])
+                            ->defaultValue(['vivace.block.service.container', 'sonata.page.block.container'])
                             ->prototype('scalar')->end()
                         ->end()
                         ->arrayNode('templates')

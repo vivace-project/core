@@ -132,7 +132,7 @@ final class AdminTest extends TestCase
     public function testConstructor(): void
     {
         $class = Post::class;
-        $baseControllerName = 'Sonata\NewsBundle\Controller\PostAdminController';
+        $baseControllerName = 'App\Controller\PostAdminController';
 
         $admin = new PostAdmin('vivace.post.admin.post', $class, $baseControllerName);
         static::assertInstanceOf(AbstractAdmin::class, $admin);
@@ -345,16 +345,6 @@ final class AdminTest extends TestCase
     {
         // @phpstan-ignore-next-line
         yield [
-            'Application\Sonata\NewsBundle\Entity\Post',
-            '/sonata/news/post',
-        ];
-        // @phpstan-ignore-next-line
-        yield [
-            'Application\Sonata\NewsBundle\Document\Post',
-            '/sonata/news/post',
-        ];
-        // @phpstan-ignore-next-line
-        yield [
             'MyApplication\MyBundle\Entity\Post',
             '/myapplication/my/post',
         ];
@@ -375,13 +365,13 @@ final class AdminTest extends TestCase
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Document\Menu',
-            '/cmf/foo/menu',
+            'Acme\Cms\Bundle\FooBundle\Document\Menu',
+            '/cms/foo/menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\Phpcr\Menu',
-            '/cmf/foo/menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\Phpcr\Menu',
+            '/cms/foo/menu',
         ];
         // @phpstan-ignore-next-line
         yield [
@@ -395,18 +385,18 @@ final class AdminTest extends TestCase
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\Orm\Menu',
-            '/cmf/foo/menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\Orm\Menu',
+            '/cms/foo/menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\MongoDB\Menu',
-            '/cmf/foo/menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\MongoDB\Menu',
+            '/cms/foo/menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\CouchDB\Menu',
-            '/cmf/foo/menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\CouchDB\Menu',
+            '/cms/foo/menu',
         ];
         // @phpstan-ignore-next-line
         yield [
@@ -504,16 +494,6 @@ final class AdminTest extends TestCase
     {
         // @phpstan-ignore-next-line
         yield [
-            'Application\Sonata\NewsBundle\Entity\Post',
-            'admin_sonata_news_post',
-        ];
-        // @phpstan-ignore-next-line
-        yield [
-            'Application\Sonata\NewsBundle\Document\Post',
-            'admin_sonata_news_post',
-        ];
-        // @phpstan-ignore-next-line
-        yield [
             'MyApplication\MyBundle\Entity\Post',
             'admin_myapplication_my_post',
         ];
@@ -534,13 +514,13 @@ final class AdminTest extends TestCase
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Document\Menu',
-            'admin_cmf_foo_menu',
+            'Acme\Cms\Bundle\FooBundle\Document\Menu',
+            'admin_cms_foo_menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\Phpcr\Menu',
-            'admin_cmf_foo_menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\Phpcr\Menu',
+            'admin_cms_foo_menu',
         ];
         // @phpstan-ignore-next-line
         yield [
@@ -554,18 +534,18 @@ final class AdminTest extends TestCase
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\Orm\Menu',
-            'admin_cmf_foo_menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\Orm\Menu',
+            'admin_cms_foo_menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\MongoDB\Menu',
-            'admin_cmf_foo_menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\MongoDB\Menu',
+            'admin_cms_foo_menu',
         ];
         // @phpstan-ignore-next-line
         yield [
-            'Symfony\Cmf\Bundle\FooBundle\Doctrine\CouchDB\Menu',
-            'admin_cmf_foo_menu',
+            'Acme\Cms\Bundle\FooBundle\Doctrine\CouchDB\Menu',
+            'admin_cms_foo_menu',
         ];
         // @phpstan-ignore-next-line
         yield [
@@ -1120,8 +1100,8 @@ final class AdminTest extends TestCase
     {
         $admin = new PostAdmin();
 
-        $admin->setBaseControllerName('Sonata\NewsBundle\Controller\FooAdminController');
-        static::assertSame('Sonata\NewsBundle\Controller\FooAdminController', $admin->getBaseControllerName());
+        $admin->setBaseControllerName('App\Controller\FooAdminController');
+        static::assertSame('App\Controller\FooAdminController', $admin->getBaseControllerName());
     }
 
     public function testGetIdParameter(): void
@@ -1923,7 +1903,7 @@ final class AdminTest extends TestCase
 
         $admin = new PostWithoutBatchRouteAdmin();
         $admin->setModelClass(Post::class);
-        $admin->setBaseControllerName('Sonata\FooBundle\Controller\ModelAdminController');
+        $admin->setBaseControllerName('App\Controller\ModelAdminController');
         $admin->setRouteBuilder($pathInfo);
         $admin->setRouteGenerator($routeGenerator);
         $admin->initialize();
@@ -2026,7 +2006,7 @@ final class AdminTest extends TestCase
 
         $admin = new PostAdmin();
         $admin->setModelClass(Post::class);
-        $admin->setBaseControllerName('Sonata\NewsBundle\Controller\PostAdminController');
+        $admin->setBaseControllerName('App\Controller\PostAdminController');
         $admin->setRouteBuilder($pathInfo);
         $admin->setRouteGenerator($routeGenerator);
         $admin->initialize();

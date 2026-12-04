@@ -72,9 +72,6 @@ final class ConfigurationTest extends TestCase
                 'types' => [
                     0 => 'vivace.block.service.container',
                     1 => 'sonata.page.block.container',
-                    2 => 'sonata.dashboard.block.container',
-                    3 => 'cmf.block.container',
-                    4 => 'cmf.block.slideshow',
                 ],
                 'templates' => $defaultTemplates,
             ],
