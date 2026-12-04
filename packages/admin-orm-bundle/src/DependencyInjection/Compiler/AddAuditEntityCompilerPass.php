@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\DependencyInjection\Compiler;
+namespace Vivace\AdminORMBundle\DependencyInjection\Compiler;
 
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -31,10 +34,10 @@ final class AddAuditEntityCompilerPass implements CompilerPassInterface
 
         $auditedEntities = $container->getParameter('simplethings.entityaudit.audited_entities');
         \assert(\is_array($auditedEntities));
-        $force = $container->getParameter('sonata_doctrine_orm_admin.audit.force');
+        $force = $container->getParameter('vivace_admin_orm.audit.force');
         \assert(\is_bool($force));
 
-        foreach ($container->findTaggedServiceIds('sonata.admin') as $id => $attributes) {
+        foreach ($container->findTaggedServiceIds('vivace.admin') as $id => $attributes) {
             if ('orm' !== $attributes[0]['manager_type']) {
                 continue;
             }
@@ -57,8 +60,8 @@ final class AddAuditEntityCompilerPass implements CompilerPassInterface
 
         $container->setParameter('simplethings.entityaudit.audited_entities', $auditedEntities);
 
-        $auditManager = $container->getDefinition('sonata.admin.audit.manager');
-        $auditManager->addMethodCall('setReader', ['sonata.admin.audit.orm.reader', $auditedEntities]);
+        $auditManager = $container->getDefinition('vivace.admin.audit.manager');
+        $auditManager->addMethodCall('setReader', ['vivace.admin.audit.orm.reader', $auditedEntities]);
     }
 
     private function getModelName(ContainerBuilder $container, string $name): string

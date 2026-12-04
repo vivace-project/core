@@ -1,14 +1,17 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 /**
- * SonataAdminBundle Theme based on SB Admin v2.0
+ * VivaceAdminBundle Theme based on SB Admin v2.0
  * http://startbootstrap.com/templates/sb-admin-v2/
  */
 
@@ -254,7 +257,7 @@ div {
 }
 
 /* breadcrumb */
-.sonata-bc .breadcrumb {
+.vivace-bc .breadcrumb {
   background: inherit;
   float: left;
   margin: 0;
@@ -336,7 +339,7 @@ div {
 }
 
 /* Admin table */
-table.sonata-ba-list {
+table.vivace-ba-list {
   font-size: 14px;
 
   img {
@@ -349,7 +352,7 @@ table.sonata-ba-list {
   }
 }
 
-td.sonata-ba-list-label {
+td.vivace-ba-list-label {
   color: #565656;
   font-weight: bold;
   text-align: right;
@@ -390,11 +393,11 @@ tr.filter.active * {
   font-weight: bold;
 }
 
-form.sonata-filter-form.form-stacked {
+form.vivace-filter-form.form-stacked {
   padding-left: 0;
 }
 
-body.fixed .sonata-list-table {
+body.fixed .vivace-list-table {
   margin-bottom: 5px;
   margin-left: 15px;
   margin-right: 15px;
@@ -408,7 +411,7 @@ body.fixed .sonata-list-table {
 /* Overrides */
 
 /* x-editable */
-td.sonata-ba-list-field {
+td.vivace-ba-list-field {
   .editable {
     cursor: pointer;
   }
@@ -422,7 +425,7 @@ td.sonata-ba-list-field {
   }
 }
 
-.sonata-ba-list tr:hover .editable-empty {
+.vivace-ba-list tr:hover .editable-empty {
   display: inline-block;
 }
 
@@ -456,8 +459,8 @@ td.sonata-ba-list-field {
 /**
  * Undo Bootstrap styling for checkboxes and radio buttons when iCheck is in use.
  */
-body.sonata-icheck .checkbox label,
-body.sonata-icheck .radio label {
+body.vivace-icheck .checkbox label,
+body.vivace-icheck .radio label {
   margin-left: 0;
   padding-left: 0;
 }
@@ -485,8 +488,8 @@ body.sonata-icheck .radio label {
   position: relative;
 }
 
-/* Hide Delete checkbox on sonata_type_collection tables */
-.sonata-ba-field-inline-table td > div.checkbox > label > .control-label__text {
+/* Hide Delete checkbox on vivace_type_collection tables */
+.vivace-ba-field-inline-table td > div.checkbox > label > .control-label__text {
   border: 0;
   clip: rect(0, 0, 0, 0);
   height: 1px;
@@ -520,7 +523,7 @@ td > div.row {
   top: 10px;
 }
 
-div.mosaic-box.sonata-ba-list-row-selected {
+div.mosaic-box.vivace-ba-list-row-selected {
   > div.mosaic-inner-box {
     border: 1px solid #333;
     border-bottom: none;
@@ -536,7 +539,7 @@ div.mosaic-box.sonata-ba-list-row-selected {
   display: none;
 }
 
-div.sonata-filters-box div.form-group {
+div.vivace-filters-box div.form-group {
   div.form-group {
     margin: 0;
   }
@@ -547,19 +550,19 @@ div.sonata-filters-box div.form-group {
   }
 }
 
-.sonata-search-result-hide {
+.vivace-search-result-hide {
   display: none;
 }
 
-.sonata-search-result-fade {
+.vivace-search-result-fade {
   opacity: 0.6;
 }
 
-.sonata-search-result-show {
+.vivace-search-result-show {
   display: block;
 }
 
-.sonata-toggle-filter {
+.vivace-toggle-filter {
   i::before {
     content: '\f0c8'; // fa-square
   }

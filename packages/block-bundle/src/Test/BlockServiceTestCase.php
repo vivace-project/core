@@ -3,26 +3,29 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Test;
+namespace Vivace\BlockBundle\Test;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Block\BlockContextManager;
-use Sonata\BlockBundle\Block\BlockContextManagerInterface;
-use Sonata\BlockBundle\Block\BlockLoaderInterface;
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\BlockServiceInterface;
-use Sonata\BlockBundle\Model\BlockInterface;
 use Twig\Environment;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Block\BlockContextManager;
+use Vivace\BlockBundle\Block\BlockContextManagerInterface;
+use Vivace\BlockBundle\Block\BlockLoaderInterface;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\BlockServiceInterface;
+use Vivace\BlockBundle\Model\BlockInterface;
 
 /**
  * Abstract test class for block service tests.

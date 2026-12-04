@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests\Form\Type;
+namespace Vivace\BlockBundle\Tests\Form\Type;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\BlockServiceInterface;
-use Sonata\BlockBundle\Form\Type\ServiceListType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\BlockServiceInterface;
+use Vivace\BlockBundle\Form\Type\ServiceListType;
 
 final class ServiceListTypeTest extends TestCase
 {
@@ -30,7 +33,7 @@ final class ServiceListTypeTest extends TestCase
             static::createStub(BlockServiceManagerInterface::class)
         );
 
-        static::assertSame('sonata_block_service_choice', $type->getBlockPrefix());
+        static::assertSame('vivace_block_service_choice', $type->getBlockPrefix());
         static::assertSame(ChoiceType::class, $type->getParent());
     }
 

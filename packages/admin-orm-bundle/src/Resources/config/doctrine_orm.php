@@ -3,98 +3,101 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
 use Doctrine\ORM\EntityManager;
-use Sonata\AdminBundle\FieldDescription\TypeGuesserChain;
-use Sonata\DoctrineORMAdminBundle\Builder\DatagridBuilder;
-use Sonata\DoctrineORMAdminBundle\Builder\FormContractor;
-use Sonata\DoctrineORMAdminBundle\Builder\ListBuilder;
-use Sonata\DoctrineORMAdminBundle\Builder\ShowBuilder;
-use Sonata\DoctrineORMAdminBundle\Exporter\DataSource;
-use Sonata\DoctrineORMAdminBundle\FieldDescription\FieldDescriptionFactory;
-use Sonata\DoctrineORMAdminBundle\FieldDescription\FilterTypeGuesser;
-use Sonata\DoctrineORMAdminBundle\FieldDescription\TypeGuesser;
-use Sonata\DoctrineORMAdminBundle\Model\ModelManager;
+use Vivace\AdminBundle\FieldDescription\TypeGuesserChain;
+use Vivace\AdminORMBundle\Builder\DatagridBuilder;
+use Vivace\AdminORMBundle\Builder\FormContractor;
+use Vivace\AdminORMBundle\Builder\ListBuilder;
+use Vivace\AdminORMBundle\Builder\ShowBuilder;
+use Vivace\AdminORMBundle\Exporter\DataSource;
+use Vivace\AdminORMBundle\FieldDescription\FieldDescriptionFactory;
+use Vivace\AdminORMBundle\FieldDescription\FilterTypeGuesser;
+use Vivace\AdminORMBundle\FieldDescription\TypeGuesser;
+use Vivace\AdminORMBundle\Model\ModelManager;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->services()
 
-        ->set('sonata.admin.entity_manager', EntityManager::class)
+        ->set('vivace.admin.entity_manager', EntityManager::class)
             ->args([
-                param('sonata_doctrine_orm_admin.entity_manager'),
+                param('vivace_admin_orm.entity_manager'),
             ])
             ->factory([service('doctrine'), 'getManager'])
 
-        ->set('sonata.admin.manager.orm', ModelManager::class)
+        ->set('vivace.admin.manager.orm', ModelManager::class)
             ->public()
-            ->tag('sonata.admin.manager')
+            ->tag('vivace.admin.manager')
             ->args([
                 service('doctrine'),
                 service('property_accessor'),
             ])
 
-        ->set('sonata.admin.builder.orm_form', FormContractor::class)
+        ->set('vivace.admin.builder.orm_form', FormContractor::class)
             ->args([
                 service('form.factory'),
                 service('form.registry'),
             ])
 
-        ->set('sonata.admin.builder.orm_list', ListBuilder::class)
+        ->set('vivace.admin.builder.orm_list', ListBuilder::class)
             ->args([
-                service('sonata.admin.guesser.orm_list_chain'),
+                service('vivace.admin.guesser.orm_list_chain'),
                 abstract_arg('list type templates'),
             ])
 
-        ->set('sonata.admin.guesser.orm_list', TypeGuesser::class)
-            ->tag('sonata.admin.guesser.orm_list')
+        ->set('vivace.admin.guesser.orm_list', TypeGuesser::class)
+            ->tag('vivace.admin.guesser.orm_list')
 
-        ->set('sonata.admin.guesser.orm_list_chain', TypeGuesserChain::class)
+        ->set('vivace.admin.guesser.orm_list_chain', TypeGuesserChain::class)
             ->args([
                 abstract_arg('guessers'),
             ])
 
-        ->set('sonata.admin.builder.orm_show', ShowBuilder::class)
+        ->set('vivace.admin.builder.orm_show', ShowBuilder::class)
             ->args([
-                service('sonata.admin.guesser.orm_show_chain'),
+                service('vivace.admin.guesser.orm_show_chain'),
                 abstract_arg('show type templates'),
             ])
 
-        ->set('sonata.admin.guesser.orm_show', TypeGuesser::class)
-            ->tag('sonata.admin.guesser.orm_show')
+        ->set('vivace.admin.guesser.orm_show', TypeGuesser::class)
+            ->tag('vivace.admin.guesser.orm_show')
 
-        ->set('sonata.admin.guesser.orm_show_chain', TypeGuesserChain::class)
+        ->set('vivace.admin.guesser.orm_show_chain', TypeGuesserChain::class)
             ->args([
                 abstract_arg('guessers'),
             ])
 
-        ->set('sonata.admin.builder.orm_datagrid', DatagridBuilder::class)
+        ->set('vivace.admin.builder.orm_datagrid', DatagridBuilder::class)
             ->args([
                 service('form.factory'),
-                service('sonata.admin.builder.filter.factory'),
-                service('sonata.admin.guesser.orm_datagrid_chain'),
+                service('vivace.admin.builder.filter.factory'),
+                service('vivace.admin.guesser.orm_datagrid_chain'),
                 param('form.type_extension.csrf.enabled'),
             ])
 
-        ->set('sonata.admin.guesser.orm_datagrid', FilterTypeGuesser::class)
-            ->tag('sonata.admin.guesser.orm_datagrid')
+        ->set('vivace.admin.guesser.orm_datagrid', FilterTypeGuesser::class)
+            ->tag('vivace.admin.guesser.orm_datagrid')
 
-        ->set('sonata.admin.guesser.orm_datagrid_chain', TypeGuesserChain::class)
+        ->set('vivace.admin.guesser.orm_datagrid_chain', TypeGuesserChain::class)
             ->args([
                 abstract_arg('guessers'),
             ])
 
-        ->set('sonata.admin.data_source.orm', DataSource::class)
+        ->set('vivace.admin.data_source.orm', DataSource::class)
 
-        ->set('sonata.admin.field_description_factory.orm', FieldDescriptionFactory::class)
+        ->set('vivace.admin.field_description_factory.orm', FieldDescriptionFactory::class)
             ->args([
                 service('doctrine'),
             ]);

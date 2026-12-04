@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Templating\Helper;
+namespace Vivace\BlockBundle\Templating\Helper;
 
-use Sonata\BlockBundle\Block\BlockContextManagerInterface;
-use Sonata\BlockBundle\Block\BlockRendererInterface;
-use Sonata\BlockBundle\Event\BlockEvent;
-use Sonata\BlockBundle\Model\BlockInterface;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface as EventDispatcherComponentInterface;
 use Symfony\Component\Stopwatch\Stopwatch;
 use Symfony\Component\Stopwatch\StopwatchEvent;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Vivace\BlockBundle\Block\BlockContextManagerInterface;
+use Vivace\BlockBundle\Block\BlockRendererInterface;
+use Vivace\BlockBundle\Event\BlockEvent;
+use Vivace\BlockBundle\Model\BlockInterface;
 
 /**
  * @phpstan-type Trace = array{
@@ -117,7 +120,7 @@ class BlockHelper
      */
     public function renderEvent(string $name, array $options = []): string
     {
-        $eventName = \sprintf('sonata.block.event.%s', $name);
+        $eventName = \sprintf('vivace.block.event.%s', $name);
 
         $event = $this->eventDispatcher->dispatch(new BlockEvent($options), $eventName);
 

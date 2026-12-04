@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Model;
+namespace Vivace\AdminORMBundle\Tests\Model;
 
 use Doctrine\DBAL\Connection;
 use Doctrine\DBAL\ConnectionException;
@@ -31,28 +34,28 @@ use Doctrine\Persistence\ManagerRegistry;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\Exception\ModelManagerException;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\DoctrineORMAdminBundle\Model\ModelManager;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\ProductIdType;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\UuidBinaryType;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\UuidType;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\ValueObjectWithMagicToStringImpl;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\ValueObjectWithToStringImpl;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\AssociatedEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\ContainerEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\Embeddable\EmbeddedEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\ORM\User;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\Product;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\ProductId;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\SimpleEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\UuidBinaryEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\UuidEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\VersionedEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Util\NonIntegerIdentifierTestClass;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\Exception\ModelManagerException;
+use Vivace\AdminORMBundle\Datagrid\ProxyQuery;
+use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminORMBundle\Model\ModelManager;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\ProductIdType;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\UuidBinaryType;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\UuidType;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\ValueObjectWithMagicToStringImpl;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\ValueObjectWithToStringImpl;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\AssociatedEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\ContainerEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\Embeddable\EmbeddedEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\ORM\User;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\Product;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\ProductId;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\SimpleEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\UuidBinaryEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\UuidEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\VersionedEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Util\NonIntegerIdentifierTestClass;
 
 final class ModelManagerTest extends TestCase
 {
@@ -549,21 +552,21 @@ final class ModelManagerTest extends TestCase
     public static function provideFailingBatchDeleteCases(): iterable
     {
         yield [
-            'Failed to delete object "Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\VersionedEntity" (id: 42) while'
+            'Failed to delete object "Vivace\AdminORMBundle\Tests\Fixtures\Entity\VersionedEntity" (id: 42) while'
             .' performing batch deletion (20 objects were successfully deleted before this error)',
             array_fill(0, 21, new VersionedEntity()),
             [null, new ConnectionException()],
         ];
 
         yield [
-            'Failed to delete object "Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\VersionedEntity" (id: 42) while'
+            'Failed to delete object "Vivace\AdminORMBundle\Tests\Fixtures\Entity\VersionedEntity" (id: 42) while'
             .' performing batch deletion',
             [new VersionedEntity(), new VersionedEntity()],
             [new ConnectionException()],
         ];
 
         yield [
-            'Failed to perform batch deletion for "Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\VersionedEntity" objects',
+            'Failed to perform batch deletion for "Vivace\AdminORMBundle\Tests\Fixtures\Entity\VersionedEntity" objects',
             null,
             [null],
         ];
@@ -768,7 +771,7 @@ final class ModelManagerTest extends TestCase
         $datagrid = static::createStub(ProxyQueryInterface::class);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Array passed as argument 3 to "Sonata\DoctrineORMAdminBundle\Model\ModelManager::addIdentifiersToQuery()" must not be empty.');
+        $this->expectExceptionMessage('Array passed as argument 3 to "Vivace\AdminORMBundle\Model\ModelManager::addIdentifiersToQuery()" must not be empty.');
 
         // @phpstan-ignore-next-line
         $this->modelManager->addIdentifiersToQuery(\stdClass::class, $datagrid, []);

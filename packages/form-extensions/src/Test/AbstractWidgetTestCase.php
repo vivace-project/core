@@ -3,17 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Test;
+namespace Vivace\Form\Test;
 
-use Sonata\Form\Fixtures\StubTranslator;
 use Symfony\Bridge\Twig\Extension\FormExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Bridge\Twig\Form\TwigRendererEngine;
@@ -24,6 +26,7 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Vivace\Form\Fixtures\StubTranslator;
 
 /**
  * Base class for tests checking rendering of form widgets.
@@ -98,7 +101,7 @@ abstract class AbstractWidgetTestCase extends TypeTestCase
     }
 
     /**
-     * Renders widget from FormView, in SonataAdmin context, with optional view variables $vars. Returns plain HTML.
+     * Renders widget from FormView, in VivaceAdmin context, with optional view variables $vars. Returns plain HTML.
      *
      * @param array<string, mixed> $vars
      */

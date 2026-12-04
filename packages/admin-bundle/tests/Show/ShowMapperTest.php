@@ -3,29 +3,32 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Show;
+namespace Vivace\AdminBundle\Tests\Show;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\ShowBuilderInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Security\Handler\SecurityHandlerInterface;
-use Sonata\AdminBundle\Show\ShowMapper;
-use Sonata\AdminBundle\Tests\App\Builder\ShowBuilder;
-use Sonata\AdminBundle\Tests\App\FieldDescription\FieldDescription;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\CleanAdmin;
-use Sonata\AdminBundle\Translator\NoopLabelTranslatorStrategy;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\ShowBuilderInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Security\Handler\SecurityHandlerInterface;
+use Vivace\AdminBundle\Show\ShowMapper;
+use Vivace\AdminBundle\Tests\App\Builder\ShowBuilder;
+use Vivace\AdminBundle\Tests\App\FieldDescription\FieldDescription;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\CleanAdmin;
+use Vivace\AdminBundle\Translator\NoopLabelTranslatorStrategy;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -404,7 +407,7 @@ final class ShowMapperTest extends TestCase
                 'name' => 'Group1',
                 'box_class' => 'box box-primary',
                 'empty_message' => 'message_form_group_empty',
-                'empty_message_translation_domain' => 'SonataAdminBundle',
+                'empty_message_translation_domain' => 'VivaceAdminBundle',
                 'fields' => ['fooName1' => 'fooName1', 'fooName2' => 'fooName2', 'fooName3' => 'fooName3', 'fooName4' => 'fooName4'],
             ], ], $this->admin->getShowGroups());
 
@@ -421,7 +424,7 @@ final class ShowMapperTest extends TestCase
                 'name' => 'Group1',
                 'box_class' => 'box box-primary',
                 'empty_message' => 'message_form_group_empty',
-                'empty_message_translation_domain' => 'SonataAdminBundle',
+                'empty_message_translation_domain' => 'VivaceAdminBundle',
                 'fields' => ['fooName3' => 'fooName3', 'fooName2' => 'fooName2', 'fooName1' => 'fooName1', 'fooName4' => 'fooName4'],
             ], ], true), print_r($this->admin->getShowGroups(), true));
     }

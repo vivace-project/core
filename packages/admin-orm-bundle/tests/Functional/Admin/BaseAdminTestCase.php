@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Functional\Admin;
+namespace Vivace\AdminORMBundle\Tests\Functional\Admin;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -71,7 +74,7 @@ abstract class BaseAdminTestCase extends WebTestCase
         $crawler = $client->followRedirect();
 
         if (null !== $rowsAfter) {
-            static::assertCount($rowsAfter, $crawler->filter('.sonata-ba-list tbody tr'));
+            static::assertCount($rowsAfter, $crawler->filter('.vivace-ba-list tbody tr'));
         }
 
         self::assertResponseIsSuccessful();
@@ -92,7 +95,7 @@ abstract class BaseAdminTestCase extends WebTestCase
         ]);
 
         self::assertResponseIsSuccessful();
-        static::assertCount($count, $crawler->filter('.sonata-ba-list tbody tr'));
+        static::assertCount($count, $crawler->filter('.vivace-ba-list tbody tr'));
     }
 
     abstract public function provideAdminBaseUrl(): string;

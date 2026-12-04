@@ -3,24 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Action;
+namespace Vivace\AdminBundle\Action;
 
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Exception\BadRequestParamHttpException;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\DataTransformerResolverInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Twig\RenderElementRuntime;
-use Sonata\AdminBundle\Util\XEditableChoices;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
@@ -30,6 +25,14 @@ use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
 use Symfony\Component\PropertyAccess\PropertyPath;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Twig\Environment;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Exception\BadRequestParamHttpException;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\DataTransformerResolverInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Twig\RenderElementRuntime;
+use Vivace\AdminBundle\Util\XEditableChoices;
 
 final class SetObjectFieldValueAction
 {
@@ -46,7 +49,7 @@ final class SetObjectFieldValueAction
         // NEXT_MAJOR: Remove the deprecation and restrict param constructor to RenderElementRuntime.
         if (null === $renderElementRuntime) {
             @trigger_error(\sprintf(
-                'Passing null as argument 5 of "%s()" is deprecated since sonata-project/admin-bundle 4.7'
+                'Passing null as argument 5 of "%s()" is deprecated since vivace-project/admin-bundle 4.7'
                 .' and will throw an error in 5.0. You MUST pass an instance of %s instead.',
                 __METHOD__,
                 RenderElementRuntime::class

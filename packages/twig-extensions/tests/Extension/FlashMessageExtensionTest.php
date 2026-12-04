@@ -3,19 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\Tests\Extension;
+namespace Vivace\Twig\Tests\Extension;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\Twig\Extension\FlashMessageExtension;
 use Twig\TwigFunction;
+use Vivace\Twig\Extension\FlashMessageExtension;
 
 final class FlashMessageExtensionTest extends TestCase
 {
@@ -31,7 +34,7 @@ final class FlashMessageExtensionTest extends TestCase
         foreach ($this->extension->getFunctions() as $function) {
             static::assertSame(
                 0,
-                strpos($function->getName(), 'sonata_flashmessages_'),
+                strpos($function->getName(), 'vivace_flashmessages_'),
                 'All function names should start with a standard prefix'
             );
         }

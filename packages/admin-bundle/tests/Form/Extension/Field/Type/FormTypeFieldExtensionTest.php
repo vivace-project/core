@@ -3,20 +3,20 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Extension\Field\Type;
+namespace Vivace\AdminBundle\Tests\Form\Extension\Field\Type;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Extension\Field\Type\FormTypeFieldExtension;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Form;
@@ -26,6 +26,9 @@ use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\Form\ResolvedFormType;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Extension\Field\Type\FormTypeFieldExtension;
 
 final class FormTypeFieldExtensionTest extends TestCase
 {
@@ -43,19 +46,19 @@ final class FormTypeFieldExtensionTest extends TestCase
 
         $options = $resolver->resolve();
 
-        static::assertArrayHasKey('sonata_admin', $options);
-        static::assertArrayHasKey('sonata_field_description', $options);
+        static::assertArrayHasKey('vivace_admin', $options);
+        static::assertArrayHasKey('vivace_field_description', $options);
 
-        static::assertNull($options['sonata_admin']);
-        static::assertNull($options['sonata_field_description']);
+        static::assertNull($options['vivace_admin']);
+        static::assertNull($options['vivace_field_description']);
     }
 
-    public function testBuildViewWithNoSonataAdminArray(): void
+    public function testBuildViewWithNoVivaceAdminArray(): void
     {
         $eventDispatcher = static::createStub(EventDispatcherInterface::class);
 
         $parentFormView = new FormView();
-        $parentFormView->vars['sonata_admin_enabled'] = false;
+        $parentFormView->vars['vivace_admin_enabled'] = false;
 
         $formView = new FormView();
         $formView->parent = $parentFormView;
@@ -67,8 +70,8 @@ final class FormTypeFieldExtensionTest extends TestCase
         $extension = new FormTypeFieldExtension([], []);
         $extension->buildView($formView, $form, []);
 
-        static::assertArrayHasKey('sonata_admin', $formView->vars);
-        static::assertNull($formView->vars['sonata_admin']);
+        static::assertArrayHasKey('vivace_admin', $formView->vars);
+        static::assertNull($formView->vars['vivace_admin']);
     }
 
     public function testBuildFormWithFieldDescription(): void
@@ -94,10 +97,10 @@ final class FormTypeFieldExtensionTest extends TestCase
 
         $extension = new FormTypeFieldExtension([], []);
         $extension->buildForm($formBuilder, [
-            'sonata_field_description' => $fieldDescription,
+            'vivace_field_description' => $fieldDescription,
         ]);
 
-        static::assertTrue($formBuilder->getAttribute('sonata_admin_enabled'));
+        static::assertTrue($formBuilder->getAttribute('vivace_admin_enabled'));
         static::assertSame([
             'name' => 'name',
             'admin' => $admin,
@@ -108,10 +111,10 @@ final class FormTypeFieldExtensionTest extends TestCase
             'block_name' => false,
             'options' => [],
             'class' => '',
-        ], $formBuilder->getAttribute('sonata_admin'));
+        ], $formBuilder->getAttribute('vivace_admin'));
     }
 
-    public function testBuildViewWithWithSonataAdmin(): void
+    public function testBuildViewWithWithVivaceAdmin(): void
     {
         $admin = $this->createMock(AdminInterface::class);
         $admin->expects(static::exactly(2))->method('getCode')->willReturn('my.admin.reference');
@@ -121,16 +124,16 @@ final class FormTypeFieldExtensionTest extends TestCase
         $formView = new FormView();
         $options = [];
         $config = new FormConfigBuilder('test', \stdClass::class, $eventDispatcher, $options);
-        $config->setAttribute('sonata_admin', [
+        $config->setAttribute('vivace_admin', [
             'admin' => $admin,
             'name' => 'name',
         ]);
-        $config->setAttribute('sonata_admin_enabled', true);
+        $config->setAttribute('vivace_admin_enabled', true);
 
         $form = new Form($config);
 
         $formView->parent = new FormView();
-        $formView->parent->vars['sonata_admin_enabled'] = false;
+        $formView->parent->vars['vivace_admin_enabled'] = false;
 
         $formView->vars['block_prefixes'] = ['form', 'field', 'text', '_s50b26aa76cb96_username'];
 
@@ -138,8 +141,8 @@ final class FormTypeFieldExtensionTest extends TestCase
         $extension->buildView($formView, $form, []);
 
         static::assertArrayHasKey('block_prefixes', $formView->vars);
-        static::assertArrayHasKey('sonata_admin_enabled', $formView->vars);
-        static::assertArrayHasKey('sonata_admin', $formView->vars);
+        static::assertArrayHasKey('vivace_admin_enabled', $formView->vars);
+        static::assertArrayHasKey('vivace_admin', $formView->vars);
 
         $expected = [
             'form',
@@ -152,7 +155,7 @@ final class FormTypeFieldExtensionTest extends TestCase
         ];
 
         static::assertSame($expected, $formView->vars['block_prefixes']);
-        static::assertTrue($formView->vars['sonata_admin_enabled']);
+        static::assertTrue($formView->vars['vivace_admin_enabled']);
     }
 
     public function testBuildViewWithNestedForm(): void
@@ -164,13 +167,13 @@ final class FormTypeFieldExtensionTest extends TestCase
 
         $options = [];
         $config = new FormConfigBuilder('test', \stdClass::class, $eventDispatcher, $options);
-        $config->setAttribute('sonata_admin', ['admin' => false]);
+        $config->setAttribute('vivace_admin', ['admin' => false]);
 
         $form = new Form($config);
 
         $formView->parent = new FormView();
-        $formView->parent->vars['sonata_admin_enabled'] = true;
-        $formView->parent->vars['sonata_admin_code'] = 'parent_code';
+        $formView->parent->vars['vivace_admin_enabled'] = true;
+        $formView->parent->vars['vivace_admin_code'] = 'parent_code';
         $formView->parent->vars['name'] = 'settings';
 
         $formView->vars['block_prefixes'] = ['form', 'field', 'text', '_s50b26aa76cb96_settings_format'];
@@ -179,8 +182,8 @@ final class FormTypeFieldExtensionTest extends TestCase
         $extension->buildView($formView, $form, []);
 
         static::assertArrayHasKey('block_prefixes', $formView->vars);
-        static::assertArrayHasKey('sonata_admin_enabled', $formView->vars);
-        static::assertArrayHasKey('sonata_admin', $formView->vars);
+        static::assertArrayHasKey('vivace_admin_enabled', $formView->vars);
+        static::assertArrayHasKey('vivace_admin', $formView->vars);
 
         $expected = [
             'value' => null,
@@ -195,8 +198,8 @@ final class FormTypeFieldExtensionTest extends TestCase
                 'parent_code_text_settings_format',
                 'parent_code_text_settings_settings_format',
             ],
-            'sonata_admin_enabled' => true,
-            'sonata_admin' => [
+            'vivace_admin_enabled' => true,
+            'vivace_admin' => [
                 'admin' => false,
                 'field_description' => false,
                 'name' => false,
@@ -206,7 +209,7 @@ final class FormTypeFieldExtensionTest extends TestCase
                 'class' => false,
                 'options' => [],
             ],
-            'sonata_admin_code' => 'parent_code',
+            'vivace_admin_code' => 'parent_code',
         ];
 
         static::assertSame($expected, $formView->vars);
@@ -225,8 +228,8 @@ final class FormTypeFieldExtensionTest extends TestCase
         $extension->buildView($formView, $form, []);
 
         static::assertArrayNotHasKey('block_prefixes', $formView->vars);
-        static::assertArrayHasKey('sonata_admin_enabled', $formView->vars);
-        static::assertArrayHasKey('sonata_admin', $formView->vars);
+        static::assertArrayHasKey('vivace_admin_enabled', $formView->vars);
+        static::assertArrayHasKey('vivace_admin', $formView->vars);
     }
 
     public function testBuildViewCollectionField(): void
@@ -243,8 +246,8 @@ final class FormTypeFieldExtensionTest extends TestCase
             '_parent_collection_entry_field',
         ];
         $formView->vars['unique_block_prefix'] = '_parent_collection_entry_field';
-        $formView->vars['sonata_admin_enabled'] = true;
-        $formView->vars['sonata_admin_code'] = 'admin.parent';
+        $formView->vars['vivace_admin_enabled'] = true;
+        $formView->vars['vivace_admin_code'] = 'admin.parent';
 
         $formView->parent = new FormView();
         $formView->parent->vars['name'] = '0';
@@ -257,24 +260,24 @@ final class FormTypeFieldExtensionTest extends TestCase
             'admin_parent_parent_field_collection__parent_collection_entry',
         ];
         $formView->parent->vars['unique_block_prefix'] = '_parent_collection_entry';
-        $formView->parent->vars['sonata_admin_enabled'] = true;
-        $formView->parent->vars['sonata_admin_code'] = 'admin.parent';
+        $formView->parent->vars['vivace_admin_enabled'] = true;
+        $formView->parent->vars['vivace_admin_code'] = 'admin.parent';
 
         $formView->parent->parent = new FormView();
         $formView->parent->parent->vars['name'] = 'collection';
         $formView->parent->parent->vars['block_prefixes'] = [
             'form',
             'collection',
-            'sonata_type_native_collection',
+            'vivace_type_native_collection',
             '_parent_collection',
-            'admin_parent_sonata_type_native_collection',
-            'admin_parent_collection_sonata_type_native_collection',
-            'admin_parent_collection_sonata_type_native_collection__parent_collection',
+            'admin_parent_vivace_type_native_collection',
+            'admin_parent_collection_vivace_type_native_collection',
+            'admin_parent_collection_vivace_type_native_collection__parent_collection',
             'field_collection',
         ];
         $formView->parent->parent->vars['unique_block_prefix'] = '_parent_collection';
-        $formView->parent->parent->vars['sonata_admin_enabled'] = false;
-        $formView->parent->parent->vars['sonata_admin_code'] = 'admin.parent';
+        $formView->parent->parent->vars['vivace_admin_enabled'] = false;
+        $formView->parent->parent->vars['vivace_admin_code'] = 'admin.parent';
 
         $formView->parent->parent->parent = new FormView();
         $formView->parent->parent->parent->vars['name'] = 'parent';
@@ -283,11 +286,11 @@ final class FormTypeFieldExtensionTest extends TestCase
             '_parent',
         ];
         $formView->parent->parent->parent->vars['unique_block_prefix'] = '_parent';
-        $formView->parent->parent->parent->vars['sonata_admin_enabled'] = false;
+        $formView->parent->parent->parent->vars['vivace_admin_enabled'] = false;
 
         $options = [];
         $config = new FormConfigBuilder('test', \stdClass::class, $eventDispatcher, $options);
-        $config->setAttribute('sonata_admin', ['admin' => false]);
+        $config->setAttribute('vivace_admin', ['admin' => false]);
 
         $form = new Form($config);
 

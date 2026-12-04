@@ -3,21 +3,20 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Maker;
+namespace Vivace\AdminBundle\Tests\Maker;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Controller\CRUDController;
-use Sonata\AdminBundle\Maker\AdminMaker;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\Foo;
 use Symfony\Bundle\MakerBundle\ConsoleStyle;
 use Symfony\Bundle\MakerBundle\FileManager;
 use Symfony\Bundle\MakerBundle\Generator;
@@ -29,6 +28,10 @@ use Symfony\Component\Console\Input\InputDefinition;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\StreamOutput;
 use Symfony\Component\Filesystem\Filesystem;
+use Vivace\AdminBundle\Controller\CRUDController;
+use Vivace\AdminBundle\Maker\AdminMaker;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\Foo;
 
 /**
  * @author Gaurav Singh Faujdar <faujdar@gmail.com>
@@ -56,9 +59,9 @@ final class AdminMakerTest extends TestCase
         $managerOrmProxy->method('getExportFields')->with(Foo::class)
             ->willReturn(['bar', 'baz']);
 
-        $this->modelManagers = ['sonata.admin.manager.orm' => $managerOrmProxy];
+        $this->modelManagers = ['vivace.admin.manager.orm' => $managerOrmProxy];
         $this->servicesFile = \sprintf('%s.yml', uniqid('test_', true));
-        $this->projectDirectory = \sprintf('%s/sonata-admin-bundle/', sys_get_temp_dir());
+        $this->projectDirectory = \sprintf('%s/vivace-admin-bundle/', sys_get_temp_dir());
         $this->filesystem = new Filesystem();
     }
 
@@ -112,7 +115,7 @@ final class AdminMakerTest extends TestCase
 
         $this->generator = new Generator(
             $fileManager,
-            'Sonata\AdminBundle\Tests'
+            'Vivace\AdminBundle\Tests'
         );
         $maker->generate($input, $this->io, $this->generator);
     }

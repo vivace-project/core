@@ -3,34 +3,37 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form;
+namespace Vivace\AdminBundle\Tests\Form;
 
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\FieldDescription\BaseFieldDescription;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Security\Handler\SecurityHandlerInterface;
-use Sonata\AdminBundle\Tests\App\FieldDescription\FieldDescription;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\CleanAdmin;
-use Sonata\AdminBundle\Translator\NoopLabelTranslatorStrategy;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilder;
 use Symfony\Component\Form\FormFactoryInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\FieldDescription\BaseFieldDescription;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Security\Handler\SecurityHandlerInterface;
+use Vivace\AdminBundle\Tests\App\FieldDescription\FieldDescription;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\CleanAdmin;
+use Vivace\AdminBundle\Translator\NoopLabelTranslatorStrategy;
 
 final class FormMapperTest extends TestCase
 {
@@ -112,7 +115,7 @@ final class FormMapperTest extends TestCase
             'name' => 'default',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'auto_created' => true,
             'groups' => ['foobar'],
             'tab' => true,
@@ -127,7 +130,7 @@ final class FormMapperTest extends TestCase
             'name' => 'foobar',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'fields' => [],
         ]], $this->admin->getFormGroups());
     }
@@ -148,7 +151,7 @@ final class FormMapperTest extends TestCase
             'name' => 'foobar',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'fields' => [],
             'role' => self::DEFAULT_GRANTED_ROLE,
         ]], $this->admin->getFormGroups());
@@ -162,7 +165,7 @@ final class FormMapperTest extends TestCase
             'name' => 'default',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'auto_created' => true,
             'groups' => ['foobar'],
             'tab' => true,
@@ -198,7 +201,7 @@ final class FormMapperTest extends TestCase
             'name' => 'default',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'auto_created' => true,
             'groups' => ['foobar'],
             'tab' => true,
@@ -213,7 +216,7 @@ final class FormMapperTest extends TestCase
             'name' => 'foobar',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'fields' => [
                 'foo' => 'foo',
             ],
@@ -248,7 +251,7 @@ final class FormMapperTest extends TestCase
             'name' => 'default',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'auto_created' => true,
             'groups' => ['foobar'],
             'tab' => true,
@@ -263,7 +266,7 @@ final class FormMapperTest extends TestCase
             'name' => 'foobar',
             'box_class' => 'box box-primary',
             'empty_message' => 'message_form_group_empty',
-            'empty_message_translation_domain' => 'SonataAdminBundle',
+            'empty_message_translation_domain' => 'VivaceAdminBundle',
             'fields' => [
                 'foo' => 'foo',
             ],

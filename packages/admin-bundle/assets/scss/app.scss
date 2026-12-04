@@ -1,17 +1,20 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 @import '~bootstrap/dist/css/bootstrap.css';
 
 // Add Font Awesome Free and the v4 compatibility layer
 // this layer should only be removed when we are sure we have replaced
-// all icons to the new naming on all Sonata code
+// all icons to the new naming on all Vivace code
 @import '~@fortawesome/fontawesome-free/css/all.css';
 @import '~@fortawesome/fontawesome-free/css/v4-shims.css';
 
@@ -38,7 +41,7 @@
 // Boostrap 3 styles for the X-editable library
 @import '~x-editable/dist/bootstrap3-editable/css/bootstrap-editable.css';
 
-// SonataAdmin custom styles
+// VivaceAdmin custom styles
 @import './styles';
 @import './layout';
 @import './tree';

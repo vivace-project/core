@@ -3,35 +3,38 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\FieldDescription;
+namespace Vivace\AdminORMBundle\Tests\FieldDescription;
 
 use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Type\Operator\EqualOperatorType;
-use Sonata\DoctrineORMAdminBundle\FieldDescription\FilterTypeGuesser;
-use Sonata\DoctrineORMAdminBundle\Filter\BooleanFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\ChoiceFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\DateFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\DateTimeFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\NumberFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\StringFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\TimeFilter;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\Enum\Suit;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\EnumType;
 use Symfony\Component\Form\Extension\Core\Type\IntegerType;
 use Symfony\Component\Form\Guess\Guess;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Type\Operator\EqualOperatorType;
+use Vivace\AdminORMBundle\FieldDescription\FilterTypeGuesser;
+use Vivace\AdminORMBundle\Filter\BooleanFilter;
+use Vivace\AdminORMBundle\Filter\ChoiceFilter;
+use Vivace\AdminORMBundle\Filter\DateFilter;
+use Vivace\AdminORMBundle\Filter\DateTimeFilter;
+use Vivace\AdminORMBundle\Filter\ModelFilter;
+use Vivace\AdminORMBundle\Filter\NumberFilter;
+use Vivace\AdminORMBundle\Filter\StringFilter;
+use Vivace\AdminORMBundle\Filter\TimeFilter;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\Enum\Suit;
 
 final class FilterTypeGuesserTest extends TestCase
 {

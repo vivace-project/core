@@ -1,11 +1,14 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
@@ -21,9 +24,9 @@ file that was distributed with this source code.
 {% set _actions = block('actions') is defined ? block('actions')|trim : null %}
 {% set _navbar_title = block('navbar_title') is defined ? block('navbar_title')|trim : null %}
 {% set _list_filters_actions = block('list_filters_actions') is defined ? block('list_filters_actions')|trim : null -%}
-{% set _skin = sonata_config.getOption('skin') %}
-{% set _use_select2 = sonata_config.getOption('use_select2') %}
-{% set _use_icheck = sonata_config.getOption('use_icheck') %}
+{% set _skin = vivace_config.getOption('skin') %}
+{% set _use_select2 = vivace_config.getOption('use_select2') %}
+{% set _use_icheck = vivace_config.getOption('use_icheck') %}
 
 <!DOCTYPE html>
 <html {% block html_attributes %}class="no-js"{% endblock %}>
@@ -34,48 +37,48 @@ file that was distributed with this source code.
             <meta content='width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no' name='viewport'>
         {% endblock %}
 
-        <meta name="sonata-config" content='{{ {
+        <meta name="vivace-config" content='{{ {
             SKIN: _skin,
-            CONFIRM_EXIT: sonata_config.getOption('confirm_exit'),
+            CONFIRM_EXIT: vivace_config.getOption('confirm_exit'),
             USE_SELECT2: _use_select2,
             USE_ICHECK: _use_icheck,
-            USE_STICKYFORMS: sonata_config.getOption('use_stickyforms'),
-            DEBUG: sonata_config.getOption('js_debug'),
+            USE_STICKYFORMS: vivace_config.getOption('use_stickyforms'),
+            DEBUG: vivace_config.getOption('js_debug'),
         }|json_encode()|raw }}'
         >
-        <meta name="sonata-translations" content='{{ {
-            CONFIRM_EXIT: 'confirm_exit'|trans({}, 'SonataAdminBundle'),
+        <meta name="vivace-translations" content='{{ {
+            CONFIRM_EXIT: 'confirm_exit'|trans({}, 'VivaceAdminBundle'),
         }|json_encode()|raw }}'
         >
 
         {% block stylesheets %}
-            {% for stylesheet in sonata_config.getOption('stylesheets', []) %}
+            {% for stylesheet in vivace_config.getOption('stylesheets', []) %}
                 <link rel="stylesheet" href="{{ asset(stylesheet.path, stylesheet.package_name) }}">
             {% endfor %}
         {% endblock %}
 
         {% block javascripts %}
-            {% block sonata_javascript_config %}
+            {% block vivace_javascript_config %}
             {% endblock %}
 
-            {% block sonata_javascript_pool %}
-                {% for javascript in sonata_config.getOption('javascripts', []) %}
+            {% block vivace_javascript_pool %}
+                {% for javascript in vivace_config.getOption('javascripts', []) %}
                     <script src="{{ asset(javascript.path, javascript.package_name) }}"></script>
                 {% endfor %}
             {% endblock %}
 
             {# localize select2 #}
-            {% if sonata_config.getOption('use_select2') %}
+            {% if vivace_config.getOption('use_select2') %}
                 {% set localeForSelect2 = canonicalize_locale_for_select2() %}
                 {% if localeForSelect2 %}
-                    <script src="{{ asset('bundles/sonataadmin/select2-locale/' ~ localeForSelect2 ~ '.js', 'sonata_admin') }}"></script>
+                    <script src="{{ asset('bundles/vivaceadmin/select2-locale/' ~ localeForSelect2 ~ '.js', 'vivace_admin') }}"></script>
                 {% endif %}
             {% endif %}
         {% endblock %}
 
         <title>
-        {% block sonata_head_title %}
-            {{ 'Admin'|trans({}, 'SonataAdminBundle') }}
+        {% block vivace_head_title %}
+            {{ 'Admin'|trans({}, 'VivaceAdminBundle') }}
 
             {% if _title is not empty %}
                 {{ _title|striptags|raw }}
@@ -90,46 +93,46 @@ file that was distributed with this source code.
     </head>
     <body
             {% block body_attributes -%}
-                class="sonata-bc {% block admin_lte_skin_class %}{{ _skin }}{% endblock %} fixed
-                {% if _use_select2 %}sonata-select2{% endif %}
-                {% if _use_icheck %}sonata-icheck{% endif %}
-                {% if app.request.cookies.get('sonata_sidebar_hide') -%}
+                class="vivace-bc {% block admin_lte_skin_class %}{{ _skin }}{% endblock %} fixed
+                {% if _use_select2 %}vivace-select2{% endif %}
+                {% if _use_icheck %}vivace-icheck{% endif %}
+                {% if app.request.cookies.get('vivace_sidebar_hide') -%}
                     sidebar-collapse
                 {%- endif -%}"
-                {{ stimulus_controller('sonata-sticky') }}
+                {{ stimulus_controller('vivace-sticky') }}
             {%- endblock -%}
     >
 
     <div class="wrapper">
 
-        {% block sonata_header %}
+        {% block vivace_header %}
             <header class="main-header">
-                {% block sonata_header_noscript_warning %}
+                {% block vivace_header_noscript_warning %}
                     <noscript>
                         <div class="noscript-warning">
-                            {{ 'noscript_warning'|trans({}, 'SonataAdminBundle') }}
+                            {{ 'noscript_warning'|trans({}, 'VivaceAdminBundle') }}
                         </div>
                     </noscript>
                 {% endblock %}
                 {% block logo %}
-                    <a class="logo" href="{{ path('sonata_admin_dashboard') }}">
-                        {% if 'icon' == sonata_config.getOption('logo_content') or 'all' == sonata_config.getOption('logo_content') %}
-                            <img src="{{ asset(sonata_config.logo) }}" alt="{{ sonata_config.title }}">
+                    <a class="logo" href="{{ path('vivace_admin_dashboard') }}">
+                        {% if 'icon' == vivace_config.getOption('logo_content') or 'all' == vivace_config.getOption('logo_content') %}
+                            <img src="{{ asset(vivace_config.logo) }}" alt="{{ vivace_config.title }}">
                         {% endif %}
-                        {% if 'text' == sonata_config.getOption('logo_content') or 'all' == sonata_config.getOption('logo_content') %}
-                            <span>{{ sonata_config.title }}</span>
+                        {% if 'text' == vivace_config.getOption('logo_content') or 'all' == vivace_config.getOption('logo_content') %}
+                            <span>{{ vivace_config.title }}</span>
                         {% endif %}
                     </a>
                 {% endblock %}
-                {% block sonata_nav %}
-                    <nav class="navbar navbar-static-top" {{ stimulus_target('sonata-sticky', 'topNavbar') }}>
+                {% block vivace_nav %}
+                    <nav class="navbar navbar-static-top" {{ stimulus_target('vivace-sticky', 'topNavbar') }}>
                         <a href="#" class="sidebar-toggle fa5" data-toggle="push-menu"
-                           role="button" title="{{ 'toggle_navigation'|trans({}, 'SonataAdminBundle') }}">
-                            <span class="sr-only">{{ 'toggle_navigation'|trans({}, 'SonataAdminBundle') }}</span>
+                           role="button" title="{{ 'toggle_navigation'|trans({}, 'VivaceAdminBundle') }}">
+                            <span class="sr-only">{{ 'toggle_navigation'|trans({}, 'VivaceAdminBundle') }}</span>
                         </a>
 
                         <div class="navbar-left">
-                            {% block sonata_breadcrumb %}
+                            {% block vivace_breadcrumb %}
                                 <div class="hidden-xs">
                                     {% if _breadcrumb is not empty or action is defined %}
                                         <ol class="nav navbar-top-links breadcrumb">
@@ -143,13 +146,13 @@ file that was distributed with this source code.
                                         </ol>
                                     {% endif %}
                                 </div>
-                            {% endblock sonata_breadcrumb %}
+                            {% endblock vivace_breadcrumb %}
                         </div>
 
-                        {% block sonata_top_nav_menu %}
+                        {% block vivace_top_nav_menu %}
                             <div class="navbar-custom-menu">
                                 <ul class="nav navbar-nav">
-                                    {% block sonata_top_nav_menu_add_block %}
+                                    {% block vivace_top_nav_menu_add_block %}
                                         {% set addBlock = include(get_global_template('add_block')) %}
                                         {% if addBlock|trim is not empty %}
                                             <li class="dropdown">
@@ -161,7 +164,7 @@ file that was distributed with this source code.
                                         {% endif %}
                                     {% endblock %}
                                     {% if app.user %}
-                                        {% block sonata_top_nav_menu_user_block %}
+                                        {% block vivace_top_nav_menu_user_block %}
                                             {% set userBlock = include(get_global_template('user_block')) %}
                                             {% if userBlock|trim is not empty %}
                                                 <li class="dropdown user-menu">
@@ -179,20 +182,20 @@ file that was distributed with this source code.
                             </div>
                         {% endblock %}
                     </nav>
-                {% endblock sonata_nav %}
+                {% endblock vivace_nav %}
             </header>
-        {% endblock sonata_header %}
+        {% endblock vivace_header %}
 
-        {% block sonata_wrapper %}
-            {% block sonata_left_side %}
+        {% block vivace_wrapper %}
+            {% block vivace_left_side %}
                 <aside class="main-sidebar">
                     <section class="sidebar">
-                        {% block sonata_side_nav %}
-                            {% block sonata_sidebar_search %}
-                                {% if sonata_config.getOption('search') %}
-                                    <form action="{{ path('sonata_admin_search') }}" method="GET" class="sidebar-form" role="search">
+                        {% block vivace_side_nav %}
+                            {% block vivace_sidebar_search %}
+                                {% if vivace_config.getOption('search') %}
+                                    <form action="{{ path('vivace_admin_search') }}" method="GET" class="sidebar-form" role="search">
                                         <div class="input-group custom-search-form">
-                                            <input type="text" name="q" value="{{ app.request.attributes.get('q', app.request.query.get('q', app.request.request.get('q'))) }}" class="form-control" placeholder="{{ 'search_placeholder'|trans({}, 'SonataAdminBundle') }}">
+                                            <input type="text" name="q" value="{{ app.request.attributes.get('q', app.request.query.get('q', app.request.request.get('q'))) }}" class="form-control" placeholder="{{ 'search_placeholder'|trans({}, 'VivaceAdminBundle') }}">
                                             <span class="input-group-btn">
                                                 <button class="btn btn-flat" type="submit">
                                                     <i class="fas fa-search" aria-hidden="true"></i>
@@ -201,11 +204,11 @@ file that was distributed with this source code.
                                         </div>
                                     </form>
                                 {% endif %}
-                            {% endblock sonata_sidebar_search %}
+                            {% endblock vivace_sidebar_search %}
 
                             {% block side_bar_before_nav %} {% endblock %}
                             {% block side_bar_nav %}
-                                {{ knp_menu_render('sonata_admin_sidebar', {template: get_global_template('knp_menu_template')}) }}
+                                {{ knp_menu_render('vivace_admin_sidebar', {template: get_global_template('knp_menu_template')}) }}
                             {% endblock side_bar_nav %}
                             {% block side_bar_after_nav %}
                                 <p class="text-center small" style="border-top: 1px solid #444444; padding-top: 10px">
@@ -213,23 +216,23 @@ file that was distributed with this source code.
                                     {% endblock %}
                                 </p>
                             {% endblock %}
-                        {% endblock sonata_side_nav %}
+                        {% endblock vivace_side_nav %}
                     </section>
                 </aside>
-            {% endblock sonata_left_side %}
+            {% endblock vivace_left_side %}
 
             <div class="content-wrapper">
-                {% block sonata_page_content %}
+                {% block vivace_page_content %}
                     <section class="content-header">
 
-                        {% block sonata_page_content_header %}
-                            {% block sonata_page_content_nav %}
+                        {% block vivace_page_content_header %}
+                            {% block vivace_page_content_nav %}
                                 {% if _navbar_title is not empty
                                   or _tab_menu is not empty
                                   or _actions is not empty
                                   or _list_filters_actions is not empty
                                  %}
-                                    <nav class="navbar navbar-default" role="navigation" {{ stimulus_target('sonata-sticky', 'navbar') }}>
+                                    <nav class="navbar navbar-default" role="navigation" {{ stimulus_target('vivace-sticky', 'navbar') }}>
                                         <div class="container-fluid">
                                             {% block tab_menu_navbar_header %}
                                                 {% if _navbar_title is not empty %}
@@ -252,7 +255,7 @@ file that was distributed with this source code.
                                                             <a href="{{ admin.generateUrl('list', app.request.query.all|merge({_list_mode: mode})) }}" class="btn btn-default navbar-btn btn-sm{% if admin.getListMode() == mode %} active{% endif %}">
                                                                 {# NEXT_MAJOR: Remove the if and keep the else part #}
                                                                 {% if settings.icon is not defined and settings.class is defined %}
-                                                                    {% deprecated 'Relying on the "class" setting is deprecated since sonata-project/admin-bundle 4.9, use the "icon" setting instead' %}
+                                                                    {% deprecated 'Relying on the "class" setting is deprecated since vivace-project/admin-bundle 4.9, use the "icon" setting instead' %}
                                                                     <i class="{{ settings.class }}" aria-hidden="true"></i>
                                                                 {% else %}
                                                                     {{ settings.icon|default('')|parse_icon }}
@@ -262,12 +265,12 @@ file that was distributed with this source code.
                                                     </div>
                                                 {% endif %}
 
-                                                {% block sonata_admin_content_actions_wrappers %}
+                                                {% block vivace_admin_content_actions_wrappers %}
                                                     {% if _actions|replace({ '<li>': '', '</li>': '' })|trim is not empty %}
                                                         <ul class="nav navbar-nav navbar-right">
                                                         {% if _actions|split('</a>')|length > 2 %}
-                                                            <li class="dropdown sonata-actions">
-                                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">{{ 'link_actions'|trans({}, 'SonataAdminBundle') }} <b class="caret"></b></a>
+                                                            <li class="dropdown vivace-actions">
+                                                                <a href="#" class="dropdown-toggle" data-toggle="dropdown">{{ 'link_actions'|trans({}, 'VivaceAdminBundle') }} <b class="caret"></b></a>
                                                                 <ul class="dropdown-menu" role="menu">
                                                                     {{ _actions|raw }}
                                                                 </ul>
@@ -277,7 +280,7 @@ file that was distributed with this source code.
                                                         {% endif %}
                                                         </ul>
                                                     {% endif %}
-                                                {% endblock sonata_admin_content_actions_wrappers %}
+                                                {% endblock vivace_admin_content_actions_wrappers %}
 
                                                 {% if _list_filters_actions is not empty %}
                                                     {{ _list_filters_actions|raw }}
@@ -286,31 +289,31 @@ file that was distributed with this source code.
                                         </div>
                                     </nav>
                                 {% endif %}
-                            {% endblock sonata_page_content_nav %}
-                        {% endblock sonata_page_content_header %}
+                            {% endblock vivace_page_content_nav %}
+                        {% endblock vivace_page_content_header %}
                     </section>
 
                     <section class="content">
-                        {% block sonata_admin_content %}
+                        {% block vivace_admin_content %}
 
                             {% block notice %}
-                                {% include '@SonataTwig/FlashMessage/render.html.twig' %}
+                                {% include '@VivaceTwig/FlashMessage/render.html.twig' %}
                             {% endblock notice %}
 
                             {% if _preview is not empty %}
-                                <div class="sonata-ba-preview">{{ _preview|raw }}</div>
+                                <div class="vivace-ba-preview">{{ _preview|raw }}</div>
                             {% endif %}
 
                             {% if _content is not empty %}
-                                <div class="sonata-ba-content">{{ _content|raw }}</div>
+                                <div class="vivace-ba-content">{{ _content|raw }}</div>
                             {% endif %}
 
                             {% if _show is not empty %}
-                                <div class="sonata-ba-show">{{ _show|raw }}</div>
+                                <div class="vivace-ba-show">{{ _show|raw }}</div>
                             {% endif %}
 
                             {% if _form is not empty %}
-                                <div class="sonata-ba-form">{{ _form|raw }}</div>
+                                <div class="vivace-ba-form">{{ _form|raw }}</div>
                             {% endif %}
 
                             {% if _list_filters is not empty %}
@@ -324,14 +327,14 @@ file that was distributed with this source code.
                                     {{ _list_table|raw }}
                                 </div>
                             {% endif %}
-                        {% endblock sonata_admin_content %}
+                        {% endblock vivace_admin_content %}
                     </section>
-                {% endblock sonata_page_content %}
+                {% endblock vivace_page_content %}
             </div>
-        {% endblock sonata_wrapper %}
+        {% endblock vivace_wrapper %}
     </div>
 
-    {% if sonata_config.getOption('use_bootlint') %}
+    {% if vivace_config.getOption('use_bootlint') %}
         {% block bootlint %}
             {# Bootlint - https://github.com/twbs/bootlint#in-the-browser #}
             <script type="text/javascript">

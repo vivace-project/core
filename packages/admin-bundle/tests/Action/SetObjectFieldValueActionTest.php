@@ -3,29 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Action;
+namespace Vivace\AdminBundle\Tests\Action;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Action\SetObjectFieldValueAction;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\DataTransformerResolver;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistryInterface;
-use Sonata\AdminBundle\Twig\RenderElementRuntime;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
@@ -35,6 +29,15 @@ use Symfony\Component\Validator\ConstraintViolationList;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
+use Vivace\AdminBundle\Action\SetObjectFieldValueAction;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\DataTransformerResolver;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistryInterface;
+use Vivace\AdminBundle\Twig\RenderElementRuntime;
 
 final class SetObjectFieldValueActionTest extends TestCase
 {
@@ -102,7 +105,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new Foo();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'enabled',
             'value' => 1,
@@ -112,7 +115,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('enabled')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('enabled')->willReturn($fieldDescription);
@@ -155,7 +158,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     ): void {
         $object = new Bafoo();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'dateProp',
             'value' => '2020-12-12',
@@ -165,7 +168,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('dateProp')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('dateProp')->willReturn($fieldDescription);
@@ -202,7 +205,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $object = new Baz();
         $associationObject = new Bar();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'bar',
             'value' => 1,
@@ -212,7 +215,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('bar')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('bar')->willReturn($fieldDescription);
@@ -245,7 +248,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $object = new Baz();
         $object->setBar($bar);
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'bar.enabled',
             'value' => 1,
@@ -278,7 +281,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new Foo();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'enabled',
             'value' => 1,
@@ -311,7 +314,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $object = new Baz();
         $object->setBar($bar);
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'bar.enabled',
             'value' => 1,
@@ -350,7 +353,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new StatusMultiple();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'status',
             'value' => $value,
@@ -412,7 +415,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new StatusMultiple();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'status',
             'value' => [1, 2],
@@ -422,7 +425,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('status')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('status')->willReturn($fieldDescription);
@@ -450,7 +453,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new Foo();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'enabled',
             'value' => 'yes',
@@ -465,7 +468,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('enabled')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('enabled')->willReturn($fieldDescription);
@@ -492,7 +495,7 @@ final class SetObjectFieldValueActionTest extends TestCase
     {
         $object = new Foo();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'field' => 'enabled',
             'value' => 'yes',
@@ -512,7 +515,7 @@ final class SetObjectFieldValueActionTest extends TestCase
         $fieldDescription = static::createStub(FieldDescriptionInterface::class);
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('hasAccess')->with('edit', $object)->willReturn(true);
         $this->admin->method('hasListFieldDescription')->with('enabled')->willReturn(true);
         $this->admin->method('getListFieldDescription')->with('enabled')->willReturn($fieldDescription);

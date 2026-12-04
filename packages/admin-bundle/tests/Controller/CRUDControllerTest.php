@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Controller;
+namespace Vivace\AdminBundle\Tests\Controller;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
@@ -19,32 +22,6 @@ use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Bridge\Exporter\AdminExporter;
-use Sonata\AdminBundle\Controller\CRUDController;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\Exception\ModelManagerException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\Model\AuditManagerInterface;
-use Sonata\AdminBundle\Model\AuditReaderInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistryInterface;
-use Sonata\AdminBundle\Tests\App\Controller\CustomModelManagerExceptionMessageController;
-use Sonata\AdminBundle\Tests\App\Controller\CustomModelManagerThrowableMessageController;
-use Sonata\AdminBundle\Tests\Fixtures\Controller\BatchAdminController;
-use Sonata\AdminBundle\Tests\Fixtures\Controller\BatchOtherController;
-use Sonata\AdminBundle\Tests\Fixtures\Controller\PreCRUDController;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\Entity;
-use Sonata\AdminBundle\Tests\Fixtures\Util\DummyDomainObject;
-use Sonata\AdminBundle\Util\AdminObjectAclManipulator;
-use Sonata\Exporter\Exporter;
-use Sonata\Exporter\Writer\JsonWriter;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\DependencyInjection\ParameterBag\ParameterBag;
@@ -79,6 +56,32 @@ use Symfony\Component\Validator\ConstraintViolation;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Bridge\Exporter\AdminExporter;
+use Vivace\AdminBundle\Controller\CRUDController;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\Exception\ModelManagerException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\Model\AuditManagerInterface;
+use Vivace\AdminBundle\Model\AuditReaderInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistryInterface;
+use Vivace\AdminBundle\Tests\App\Controller\CustomModelManagerExceptionMessageController;
+use Vivace\AdminBundle\Tests\App\Controller\CustomModelManagerThrowableMessageController;
+use Vivace\AdminBundle\Tests\Fixtures\Controller\BatchAdminController;
+use Vivace\AdminBundle\Tests\Fixtures\Controller\BatchOtherController;
+use Vivace\AdminBundle\Tests\Fixtures\Controller\PreCRUDController;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\Entity;
+use Vivace\AdminBundle\Tests\Fixtures\Util\DummyDomainObject;
+use Vivace\AdminBundle\Util\AdminObjectAclManipulator;
+use Vivace\Exporter\Exporter;
+use Vivace\Exporter\Writer\JsonWriter;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -178,7 +181,7 @@ final class CRUDControllerTest extends TestCase
             ->method('getRuntime')
             ->willReturn(static::createStub(FormRenderer::class));
 
-        $exporter = new Exporter([new JsonWriter(sys_get_temp_dir().'/sonataadmin/export.json')]);
+        $exporter = new Exporter([new JsonWriter(sys_get_temp_dir().'/vivaceadmin/export.json')]);
 
         $adminExporter = new AdminExporter($exporter);
 
@@ -210,19 +213,19 @@ final class CRUDControllerTest extends TestCase
         $this->parameterBag = new ParameterBag();
 
         $this->request->setSession($this->session);
-        $this->container->set('sonata.admin.pool', $this->pool);
+        $this->container->set('vivace.admin.pool', $this->pool);
         $this->container->set('request_stack', $requestStack);
         $this->container->set('foo.admin', $this->admin);
         $this->container->set('twig', $this->twig);
         $this->container->set('session', $this->session);
-        $this->container->set('sonata.exporter.exporter', $exporter);
-        $this->container->set('sonata.admin.admin_exporter', $adminExporter);
-        $this->container->set('sonata.admin.audit.manager', $this->auditManager);
-        $this->container->set('sonata.admin.object.manipulator.acl.admin', $this->adminObjectAclManipulator);
+        $this->container->set('vivace.exporter.exporter', $exporter);
+        $this->container->set('vivace.admin.admin_exporter', $adminExporter);
+        $this->container->set('vivace.admin.audit.manager', $this->auditManager);
+        $this->container->set('vivace.admin.object.manipulator.acl.admin', $this->adminObjectAclManipulator);
         $this->container->set('security.csrf.token_manager', $this->csrfProvider);
         $this->container->set('logger', $this->logger);
         $this->container->set('translator', $this->translator);
-        $this->container->set('sonata.admin.request.fetcher', $this->adminFetcher);
+        $this->container->set('vivace.admin.request.fetcher', $this->adminFetcher);
         $this->container->set('parameter_bag', $this->parameterBag);
         $this->container->set('http_kernel', $this->httpKernel);
         $this->container->set('serializer', new Serializer([
@@ -234,25 +237,25 @@ final class CRUDControllerTest extends TestCase
 
         $this->parameterBag->set(
             'security.role_hierarchy.roles',
-            ['ROLE_SUPER_ADMIN' => ['ROLE_USER', 'ROLE_SONATA_ADMIN', 'ROLE_ADMIN']]
+            ['ROLE_SUPER_ADMIN' => ['ROLE_USER', 'ROLE_VIVACE_ADMIN', 'ROLE_ADMIN']]
         );
         $this->parameterBag->set('kernel.debug', false);
 
         $this->templateRegistry->method('getTemplate')->willReturnMap([
-            ['ajax', '@SonataAdmin/ajax_layout.html.twig'],
-            ['layout', '@SonataAdmin/standard_layout.html.twig'],
-            ['show', '@SonataAdmin/CRUD/show.html.twig'],
-            ['show_compare', '@SonataAdmin/CRUD/show_compare.html.twig'],
-            ['edit', '@SonataAdmin/CRUD/edit.html.twig'],
-            ['dashboard', '@SonataAdmin/Core/dashboard.html.twig'],
-            ['search', '@SonataAdmin/Core/search.html.twig'],
-            ['list', '@SonataAdmin/CRUD/list.html.twig'],
-            ['preview', '@SonataAdmin/CRUD/preview.html.twig'],
-            ['history', '@SonataAdmin/CRUD/history.html.twig'],
-            ['acl', '@SonataAdmin/CRUD/acl.html.twig'],
-            ['delete', '@SonataAdmin/CRUD/delete.html.twig'],
-            ['batch', '@SonataAdmin/CRUD/list__batch.html.twig'],
-            ['batch_confirmation', '@SonataAdmin/CRUD/batch_confirmation.html.twig'],
+            ['ajax', '@VivaceAdmin/ajax_layout.html.twig'],
+            ['layout', '@VivaceAdmin/standard_layout.html.twig'],
+            ['show', '@VivaceAdmin/CRUD/show.html.twig'],
+            ['show_compare', '@VivaceAdmin/CRUD/show_compare.html.twig'],
+            ['edit', '@VivaceAdmin/CRUD/edit.html.twig'],
+            ['dashboard', '@VivaceAdmin/Core/dashboard.html.twig'],
+            ['search', '@VivaceAdmin/Core/search.html.twig'],
+            ['list', '@VivaceAdmin/CRUD/list.html.twig'],
+            ['preview', '@VivaceAdmin/CRUD/preview.html.twig'],
+            ['history', '@VivaceAdmin/CRUD/history.html.twig'],
+            ['acl', '@VivaceAdmin/CRUD/acl.html.twig'],
+            ['delete', '@VivaceAdmin/CRUD/delete.html.twig'],
+            ['batch', '@VivaceAdmin/CRUD/list__batch.html.twig'],
+            ['batch_confirmation', '@VivaceAdmin/CRUD/batch_confirmation.html.twig'],
         ]);
 
         $this->admin->method('getIdParameter')->willReturn('id');
@@ -375,7 +378,7 @@ final class CRUDControllerTest extends TestCase
             ->willReturn($admin);
 
         $container = new Container();
-        $container->set('sonata.admin.request.fetcher', $adminFetcher);
+        $container->set('vivace.admin.request.fetcher', $adminFetcher);
 
         $controller->setContainer($container);
 
@@ -396,7 +399,7 @@ final class CRUDControllerTest extends TestCase
 
         $globals = $twig->getGlobals();
         static::assertSame($this->admin, $globals['admin']);
-        static::assertSame('@SonataAdmin/standard_layout.html.twig', $globals['base_template']);
+        static::assertSame('@VivaceAdmin/standard_layout.html.twig', $globals['base_template']);
     }
 
     public function testSetTwigGlobalsWithAjaxRequest(): void
@@ -410,31 +413,31 @@ final class CRUDControllerTest extends TestCase
 
         $globals = $twig->getGlobals();
         static::assertSame($this->admin, $globals['admin']);
-        static::assertSame('@SonataAdmin/ajax_layout.html.twig', $globals['base_template']);
+        static::assertSame('@VivaceAdmin/ajax_layout.html.twig', $globals['base_template']);
     }
 
     public function testGetBaseTemplate(): void
     {
         static::assertSame(
-            '@SonataAdmin/standard_layout.html.twig',
+            '@VivaceAdmin/standard_layout.html.twig',
             $this->protectedTestedMethods['getBaseTemplate']->invoke($this->controller)
         );
 
         $this->request->headers->set('X-Requested-With', 'XMLHttpRequest');
         static::assertSame(
-            '@SonataAdmin/ajax_layout.html.twig',
+            '@VivaceAdmin/ajax_layout.html.twig',
             $this->protectedTestedMethods['getBaseTemplate']->invoke($this->controller)
         );
 
         $this->request->headers->remove('X-Requested-With');
         static::assertSame(
-            '@SonataAdmin/standard_layout.html.twig',
+            '@VivaceAdmin/standard_layout.html.twig',
             $this->protectedTestedMethods['getBaseTemplate']->invoke($this->controller)
         );
 
         $this->request->request->set('_xml_http_request', true);
         static::assertSame(
-            '@SonataAdmin/ajax_layout.html.twig',
+            '@VivaceAdmin/ajax_layout.html.twig',
             $this->protectedTestedMethods['getBaseTemplate']->invoke($this->controller)
         );
     }
@@ -446,7 +449,7 @@ final class CRUDControllerTest extends TestCase
             ->method('render')
             ->with('@FooAdmin/foo.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
             ]);
 
         static::assertInstanceOf(
@@ -467,7 +470,7 @@ final class CRUDControllerTest extends TestCase
             ->method('render')
             ->with('@FooAdmin/foo.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
             ]);
 
         $response = new Response();
@@ -490,7 +493,7 @@ final class CRUDControllerTest extends TestCase
             ->method('render')
             ->with('@FooAdmin/foo.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'foo' => 'bar',
             ]);
 
@@ -512,7 +515,7 @@ final class CRUDControllerTest extends TestCase
             ->method('render')
             ->with('@FooAdmin/foo.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/ajax_layout.html.twig',
+                'base_template' => '@VivaceAdmin/ajax_layout.html.twig',
                 'foo' => 'bar',
             ]);
 
@@ -593,11 +596,11 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/list.html.twig', [
+            ->with('@VivaceAdmin/CRUD/list.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'list',
-                'csrf_token' => 'csrf-token-123_sonata.batch',
+                'csrf_token' => 'csrf-token-123_vivace.batch',
                 'export_formats' => ['json'],
                 'form' => $formView,
                 'datagrid' => $datagrid,
@@ -635,12 +638,12 @@ final class CRUDControllerTest extends TestCase
             ->method('getFilterParameters')
             ->willReturn(['foo' => 'bar']);
 
-        $this->expectTranslate('flash_batch_delete_success', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_batch_delete_success', [], 'VivaceAdminBundle');
 
         $result = $this->controller->batchActionDelete(static::createStub(ProxyQueryInterface::class));
 
         static::assertInstanceOf(RedirectResponse::class, $result);
-        static::assertSame(['flash_batch_delete_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_batch_delete_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('list?filter%5Bfoo%5D=bar', $result->getTargetUrl());
     }
 
@@ -657,12 +660,12 @@ final class CRUDControllerTest extends TestCase
             ->method('getFilterParameters')
             ->willReturn(['foo' => 'bar']);
 
-        $this->expectTranslate('flash_batch_delete_error', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_batch_delete_error', [], 'VivaceAdminBundle');
 
         $result = $this->controller->batchActionDelete(static::createStub(ProxyQueryInterface::class));
 
         static::assertInstanceOf(RedirectResponse::class, $result);
-        static::assertSame(['flash_batch_delete_error'], $this->session->getFlashBag()->get('sonata_flash_error'));
+        static::assertSame(['flash_batch_delete_error'], $this->session->getFlashBag()->get('vivace_flash_error'));
         static::assertSame('list?filter%5Bfoo%5D=bar', $result->getTargetUrl());
     }
 
@@ -719,7 +722,7 @@ final class CRUDControllerTest extends TestCase
         static::assertInstanceOf(RedirectResponse::class, $result);
         static::assertSame(
             [CustomModelManagerExceptionMessageController::ERROR_MESSAGE],
-            $this->session->getFlashBag()->get('sonata_flash_error')
+            $this->session->getFlashBag()->get('vivace_flash_error')
         );
         static::assertSame('list?filter%5Bfoo%5D=bar', $result->getTargetUrl());
     }
@@ -759,7 +762,7 @@ final class CRUDControllerTest extends TestCase
         static::assertInstanceOf(RedirectResponse::class, $result);
         static::assertSame(
             [CustomModelManagerThrowableMessageController::ERROR_MESSAGE],
-            $this->session->getFlashBag()->get('sonata_flash_error')
+            $this->session->getFlashBag()->get('vivace_flash_error')
         );
         static::assertSame('list?filter%5Bfoo%5D=bar', $result->getTargetUrl());
     }
@@ -841,9 +844,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/show.html.twig', [
+            ->with('@VivaceAdmin/CRUD/show.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'show',
                 'object' => $object,
                 'elements' => $show,
@@ -1050,12 +1053,12 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/delete.html.twig', [
+            ->with('@VivaceAdmin/CRUD/delete.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'delete',
                 'object' => $object,
-                'csrf_token' => 'csrf-token-123_sonata.delete',
+                'csrf_token' => 'csrf-token-123_vivace.delete',
             ]);
 
         static::assertInstanceOf(Response::class, $this->controller->deleteAction($this->request));
@@ -1132,9 +1135,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/delete.html.twig', [
+            ->with('@VivaceAdmin/CRUD/delete.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'delete',
                 'object' => $object,
                 'csrf_token' => null,
@@ -1161,7 +1164,7 @@ final class CRUDControllerTest extends TestCase
         $this->request->setMethod(Request::METHOD_DELETE);
 
         $this->request->headers->set('X-Requested-With', 'XMLHttpRequest');
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $response = $this->controller->deleteAction($this->request);
 
@@ -1185,7 +1188,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo('delete'));
 
         $this->request->setMethod(Request::METHOD_POST);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $this->request->headers->set('X-Requested-With', 'XMLHttpRequest');
 
@@ -1218,7 +1221,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->request->setMethod(Request::METHOD_DELETE);
 
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
         $this->request->headers->set('X-Requested-With', 'XMLHttpRequest');
 
         $response = $this->controller->deleteAction($this->request);
@@ -1251,7 +1254,7 @@ final class CRUDControllerTest extends TestCase
         $this->parameterBag->set('kernel.debug', true);
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $this->expectException(ModelManagerException::class);
 
@@ -1274,7 +1277,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->admin->expects(static::once())
             ->method('checkAccess')
@@ -1282,12 +1285,12 @@ final class CRUDControllerTest extends TestCase
 
         $this->request->setMethod(Request::METHOD_DELETE);
 
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $response = $this->controller->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1311,16 +1314,16 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $response = $this->controller->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1346,14 +1349,14 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_delete_success', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
         $response = $this->controller->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_delete_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1374,12 +1377,12 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/delete.html.twig', [
+            ->with('@VivaceAdmin/CRUD/delete.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'delete',
                 'object' => $object,
-                'csrf_token' => 'csrf-token-123_sonata.delete',
+                'csrf_token' => 'csrf-token-123_vivace.delete',
             ]);
 
         static::assertInstanceOf(Response::class, $this->controller->deleteAction($this->request));
@@ -1408,17 +1411,17 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_delete_error', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_delete_error', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         self::assertLoggerLogsModelManagerException($this->admin, 'delete');
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $response = $this->controller->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_delete_error'], $this->session->getFlashBag()->get('sonata_flash_error'));
+        static::assertSame(['flash_delete_error'], $this->session->getFlashBag()->get('vivace_flash_error'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1445,15 +1448,15 @@ final class CRUDControllerTest extends TestCase
         $this->parameterBag->set('kernel.debug', true);
         $this->logger->expects(static::never())->method('error');
 
-        $this->expectTranslate('flash_delete_error', ['%name%' => 'foo'], 'SonataAdminBundle');
+        $this->expectTranslate('flash_delete_error', ['%name%' => 'foo'], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $response = $this->controller->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_delete_error'], $this->session->getFlashBag()->get('sonata_flash_error'));
+        static::assertSame(['flash_delete_error'], $this->session->getFlashBag()->get('vivace_flash_error'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1470,7 +1473,7 @@ final class CRUDControllerTest extends TestCase
             ->willThrowException(new LockException());
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
         $this->request->headers->set('X-Requested-With', 'XMLHttpRequest');
 
         $response = $this->controller->deleteAction($this->request);
@@ -1503,7 +1506,7 @@ final class CRUDControllerTest extends TestCase
             });
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $customController = new CustomModelManagerExceptionMessageController();
         $customController->setContainer($this->container);
@@ -1512,7 +1515,7 @@ final class CRUDControllerTest extends TestCase
         $response = $customController->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame([CustomModelManagerExceptionMessageController::ERROR_MESSAGE], $this->session->getFlashBag()->get('sonata_flash_error'));
+        static::assertSame([CustomModelManagerExceptionMessageController::ERROR_MESSAGE], $this->session->getFlashBag()->get('vivace_flash_error'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1540,7 +1543,7 @@ final class CRUDControllerTest extends TestCase
             });
 
         $this->request->setMethod(Request::METHOD_DELETE);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.delete');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.delete');
 
         $customController = new CustomModelManagerThrowableMessageController();
         $customController->setContainer($this->container);
@@ -1549,7 +1552,7 @@ final class CRUDControllerTest extends TestCase
         $response = $customController->deleteAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame([CustomModelManagerThrowableMessageController::ERROR_MESSAGE], $this->session->getFlashBag()->get('sonata_flash_error'));
+        static::assertSame([CustomModelManagerThrowableMessageController::ERROR_MESSAGE], $this->session->getFlashBag()->get('vivace_flash_error'));
         static::assertSame('list', $response->getTargetUrl());
     }
 
@@ -1568,7 +1571,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo('delete'));
 
         $this->request->setMethod(Request::METHOD_POST);
-        $this->request->request->set('_sonata_csrf_token', 'CSRF-INVALID');
+        $this->request->request->set('_vivace_csrf_token', 'CSRF-INVALID');
 
         try {
             $this->controller->deleteAction($this->request);
@@ -1704,9 +1707,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -1774,14 +1777,14 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_edit_success', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_edit_success', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
         $response = $this->controller->editAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_edit_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_edit_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('stdClass_edit', $response->getTargetUrl());
     }
 
@@ -1824,7 +1827,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_edit_error', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_edit_error', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
@@ -1837,9 +1840,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -1848,7 +1851,7 @@ final class CRUDControllerTest extends TestCase
 
         static::assertInstanceOf(Response::class, $this->controller->editAction($this->request));
 
-        static::assertSame(['sonata_flash_error' => ['flash_edit_error']], $this->session->getFlashBag()->all());
+        static::assertSame(['vivace_flash_error' => ['flash_edit_error']], $this->session->getFlashBag()->all());
     }
 
     public function testEditActionWithModelManagerExceptionAndCustomError(): void
@@ -1901,9 +1904,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -1931,7 +1934,7 @@ final class CRUDControllerTest extends TestCase
         static::assertInstanceOf(Response::class, $response);
 
         static::assertSame(
-            ['sonata_flash_error' => [CustomModelManagerExceptionMessageController::ERROR_MESSAGE]],
+            ['vivace_flash_error' => [CustomModelManagerExceptionMessageController::ERROR_MESSAGE]],
             $this->session->getFlashBag()->all()
         );
     }
@@ -1986,9 +1989,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -2016,7 +2019,7 @@ final class CRUDControllerTest extends TestCase
         static::assertInstanceOf(Response::class, $response);
 
         static::assertSame(
-            ['sonata_flash_error' => [CustomModelManagerThrowableMessageController::ERROR_MESSAGE]],
+            ['vivace_flash_error' => [CustomModelManagerThrowableMessageController::ERROR_MESSAGE]],
             $this->session->getFlashBag()->all()
         );
     }
@@ -2226,7 +2229,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_edit_error', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_edit_error', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $form->expects(static::once())
             ->method('isSubmitted')
@@ -2244,9 +2247,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -2254,7 +2257,7 @@ final class CRUDControllerTest extends TestCase
             ]);
 
         static::assertInstanceOf(Response::class, $this->controller->editAction($this->request));
-        static::assertSame(['sonata_flash_error' => ['flash_edit_error']], $this->session->getFlashBag()->all());
+        static::assertSame(['vivace_flash_error' => ['flash_edit_error']], $this->session->getFlashBag()->all());
     }
 
     public function testEditActionWithPreview(): void
@@ -2308,9 +2311,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/preview.html.twig', [
+            ->with('@VivaceAdmin/CRUD/preview.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'edit',
                 'form' => $formView,
                 'object' => $object,
@@ -2383,7 +2386,7 @@ final class CRUDControllerTest extends TestCase
             '%name%' => $class,
             '%link_start%' => '<a href="stdClass_edit">',
             '%link_end%' => '</a>',
-        ], 'SonataAdminBundle');
+        ], 'VivaceAdminBundle');
 
         static::assertInstanceOf(Response::class, $this->controller->editAction($this->request));
     }
@@ -2456,9 +2459,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -2539,14 +2542,14 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_create_success', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_create_success', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
         $response = $this->controller->createAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $response);
-        static::assertSame(['flash_create_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_create_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame('stdClass_edit', $response->getTargetUrl());
     }
 
@@ -2586,7 +2589,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_create_error', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_create_error', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
@@ -2599,9 +2602,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -2609,7 +2612,7 @@ final class CRUDControllerTest extends TestCase
             ]);
 
         static::assertInstanceOf(Response::class, $this->controller->createAction($this->request));
-        static::assertSame(['sonata_flash_error' => ['flash_create_error']], $this->session->getFlashBag()->all());
+        static::assertSame(['vivace_flash_error' => ['flash_create_error']], $this->session->getFlashBag()->all());
     }
 
     #[DataProvider('getToStringValues')]
@@ -2644,7 +2647,7 @@ final class CRUDControllerTest extends TestCase
             ->with(static::equalTo($object))
             ->willReturn($toStringValue);
 
-        $this->expectTranslate('flash_create_error', ['%name%' => $expectedToStringValue], 'SonataAdminBundle');
+        $this->expectTranslate('flash_create_error', ['%name%' => $expectedToStringValue], 'VivaceAdminBundle');
 
         $form->expects(static::once())
             ->method('isSubmitted')
@@ -2667,9 +2670,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -2677,7 +2680,7 @@ final class CRUDControllerTest extends TestCase
             ]);
 
         static::assertInstanceOf(Response::class, $this->controller->createAction($this->request));
-        static::assertSame(['sonata_flash_error' => ['flash_create_error']], $this->session->getFlashBag()->all());
+        static::assertSame(['vivace_flash_error' => ['flash_create_error']], $this->session->getFlashBag()->all());
     }
 
     public function testCreateActionWithModelManagerExceptionAndCustomError(): void
@@ -2727,9 +2730,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -2756,7 +2759,7 @@ final class CRUDControllerTest extends TestCase
 
         static::assertInstanceOf(Response::class, $response);
         static::assertSame(
-            ['sonata_flash_error' => [CustomModelManagerExceptionMessageController::ERROR_MESSAGE]],
+            ['vivace_flash_error' => [CustomModelManagerExceptionMessageController::ERROR_MESSAGE]],
             $this->session->getFlashBag()->all()
         );
     }
@@ -2808,9 +2811,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/edit.html.twig', [
+            ->with('@VivaceAdmin/CRUD/edit.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -2837,7 +2840,7 @@ final class CRUDControllerTest extends TestCase
 
         static::assertInstanceOf(Response::class, $response);
         static::assertSame(
-            ['sonata_flash_error' => [CustomModelManagerThrowableMessageController::ERROR_MESSAGE]],
+            ['vivace_flash_error' => [CustomModelManagerThrowableMessageController::ERROR_MESSAGE]],
             $this->session->getFlashBag()->all()
         );
     }
@@ -3061,9 +3064,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/preview.html.twig', [
+            ->with('@VivaceAdmin/CRUD/preview.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'create',
                 'form' => $formView,
                 'object' => $object,
@@ -3285,9 +3288,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/history.html.twig', [
+            ->with('@VivaceAdmin/CRUD/history.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'history',
                 'revisions' => [],
                 'object' => $object,
@@ -3416,14 +3419,14 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/acl.html.twig', [
+            ->with('@VivaceAdmin/CRUD/acl.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'acl',
                 'permissions' => [],
                 'object' => $object,
                 'users' => new \ArrayIterator(),
-                'roles' => new \ArrayIterator(['ROLE_SUPER_ADMIN', 'ROLE_USER', 'ROLE_SONATA_ADMIN', 'ROLE_ADMIN']),
+                'roles' => new \ArrayIterator(['ROLE_SUPER_ADMIN', 'ROLE_USER', 'ROLE_VIVACE_ADMIN', 'ROLE_ADMIN']),
                 'aclUsersForm' => $aclUsersFormView,
                 'aclRolesForm' => $aclRolesFormView,
             ]);
@@ -3505,14 +3508,14 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/acl.html.twig', [
+            ->with('@VivaceAdmin/CRUD/acl.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'acl',
                 'permissions' => [],
                 'object' => $object,
                 'users' => new \ArrayIterator(),
-                'roles' => new \ArrayIterator(['ROLE_SUPER_ADMIN', 'ROLE_USER', 'ROLE_SONATA_ADMIN', 'ROLE_ADMIN']),
+                'roles' => new \ArrayIterator(['ROLE_SUPER_ADMIN', 'ROLE_USER', 'ROLE_VIVACE_ADMIN', 'ROLE_ADMIN']),
                 'aclUsersForm' => $aclUsersFormView,
                 'aclRolesForm' => $aclRolesFormView,
             ]);
@@ -3589,7 +3592,7 @@ final class CRUDControllerTest extends TestCase
             ->method('getSecurityHandler')
             ->willReturn($aclSecurityHandler);
 
-        $this->expectTranslate('flash_acl_edit_success', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_acl_edit_success', [], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
 
@@ -3597,7 +3600,7 @@ final class CRUDControllerTest extends TestCase
 
         static::assertInstanceOf(RedirectResponse::class, $response);
 
-        static::assertSame(['flash_acl_edit_success'], $this->session->getFlashBag()->get('sonata_flash_success'));
+        static::assertSame(['flash_acl_edit_success'], $this->session->getFlashBag()->get('vivace_flash_success'));
         static::assertSame(\sprintf('%s_acl', DummyDomainObject::class), $response->getTargetUrl());
     }
 
@@ -3774,9 +3777,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/show.html.twig', [
+            ->with('@VivaceAdmin/CRUD/show.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'show',
                 'object' => $objectRevision,
                 'elements' => $fieldDescriptionCollection,
@@ -4017,9 +4020,9 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/show_compare.html.twig', [
+            ->with('@VivaceAdmin/CRUD/show_compare.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'show',
                 'object' => $objectRevision,
                 'object_compare' => $compareObjectRevision,
@@ -4041,7 +4044,7 @@ final class CRUDControllerTest extends TestCase
     public function testBatchActionActionNotDefined(): void
     {
         $this->expectException(\RuntimeException::class);
-        $this->expectExceptionMessage('A `sonata.admin.controller.crud::batchActionFoo` method must be callable or create a `controller` configuration for your batch action.');
+        $this->expectExceptionMessage('A `vivace.admin.controller.crud::batchActionFoo` method must be callable or create a `controller` configuration for your batch action.');
 
         $batchActions = [];
 
@@ -4051,11 +4054,11 @@ final class CRUDControllerTest extends TestCase
 
         $this->admin->expects(static::once())
             ->method('getBaseControllerName')
-            ->willReturn('sonata.admin.controller.crud');
+            ->willReturn('vivace.admin.controller.crud');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'foo', 'idx' => ['123', '456'], 'all_elements' => false]));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $this->controller->batchAction($this->request);
     }
@@ -4064,7 +4067,7 @@ final class CRUDControllerTest extends TestCase
     {
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'foo', 'idx' => ['123', '456'], 'all_elements' => false]));
-        $this->request->request->set('_sonata_csrf_token', 'CSRF-INVALID');
+        $this->request->request->set('_vivace_csrf_token', 'CSRF-INVALID');
 
         try {
             $this->controller->batchAction($this->request);
@@ -4086,15 +4089,15 @@ final class CRUDControllerTest extends TestCase
 
         $this->admin->expects(static::any())
             ->method('getBaseControllerName')
-            ->willReturn('sonata.admin.controller.crud');
+            ->willReturn('vivace.admin.controller.crud');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'foo', 'idx' => ['123', '456'], 'all_elements' => false]));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $this->expectException(\RuntimeException::class);
         $this->expectExceptionMessage(
-            'A `sonata.admin.controller.crud::batchActionFoo` method must be callable or create a `controller` configuration for your batch action.'
+            'A `vivace.admin.controller.crud::batchActionFoo` method must be callable or create a `controller` configuration for your batch action.'
         );
 
         $this->controller->batchAction($this->request);
@@ -4110,7 +4113,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->admin->expects(static::any())
             ->method('getBaseControllerName')
-            ->willReturn($baseControllerName = 'sonata.admin.controller.crud');
+            ->willReturn($baseControllerName = 'vivace.admin.controller.crud');
 
         $this->expectGetController($baseControllerName.'::batchActionDelete');
 
@@ -4161,7 +4164,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'delete', 'idx' => ['123', '456'], 'all_elements' => false]));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         static::assertNull(BCHelper::getFromRequest($this->request, 'idx'));
 
@@ -4181,7 +4184,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->admin->expects(static::any())
             ->method('getBaseControllerName')
-            ->willReturn($baseControllerName = 'sonata.admin.controller.crud');
+            ->willReturn($baseControllerName = 'vivace.admin.controller.crud');
 
         $this->expectGetController($baseControllerName.'::batchActionDelete');
 
@@ -4233,7 +4236,7 @@ final class CRUDControllerTest extends TestCase
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('action', 'delete');
         $this->request->request->set('idx', ['123', '456']);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $this->controller->batchAction($this->request);
 
@@ -4266,13 +4269,13 @@ final class CRUDControllerTest extends TestCase
 
         $this->admin->expects(static::any())
             ->method('getBaseControllerName')
-            ->willReturn($baseControllerName = 'sonata.admin.controller.crud');
+            ->willReturn($baseControllerName = 'vivace.admin.controller.crud');
 
         $this->expectGetController($baseControllerName.'::batchActionDelete');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode($data, \JSON_THROW_ON_ERROR));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $datagrid = $this->createMock(DatagridInterface::class);
 
@@ -4295,13 +4298,13 @@ final class CRUDControllerTest extends TestCase
         $this->twig
             ->expects(static::once())
             ->method('render')
-            ->with('@SonataAdmin/CRUD/batch_confirmation.html.twig', [
+            ->with('@VivaceAdmin/CRUD/batch_confirmation.html.twig', [
                 'admin' => $this->admin,
-                'base_template' => '@SonataAdmin/standard_layout.html.twig',
+                'base_template' => '@VivaceAdmin/standard_layout.html.twig',
                 'action' => 'list',
                 'datagrid' => $datagrid,
                 'form' => $formView,
-                'csrf_token' => 'csrf-token-123_sonata.batch',
+                'csrf_token' => 'csrf-token-123_vivace.batch',
                 'action_label' => 'Foo Bar',
                 'data' => $data,
                 'batch_translation_domain' => 'FooBarBaz',
@@ -4336,12 +4339,12 @@ final class CRUDControllerTest extends TestCase
             ->method('getDatagrid')
             ->willReturn($datagrid);
 
-        $this->expectTranslate('flash_batch_empty', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_batch_empty', [], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('action', $actionName);
         $this->request->request->set('idx', ['789']);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         static::assertNull(BCHelper::getFromRequest($this->request, 'all_elements'));
 
@@ -4349,7 +4352,7 @@ final class CRUDControllerTest extends TestCase
 
         static::assertNull(BCHelper::getFromRequest($this->request, 'all_elements'), 'Ensure original request is not modified by calling `CRUDController::batchAction()`.');
         static::assertInstanceOf(RedirectResponse::class, $result);
-        static::assertSame(['flash_batch_empty'], $this->session->getFlashBag()->get('sonata_flash_info'));
+        static::assertSame(['flash_batch_empty'], $this->session->getFlashBag()->get('vivace_flash_info'));
         static::assertSame('list', $result->getTargetUrl());
     }
 
@@ -4378,7 +4381,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode($data));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $datagrid = $this->createMock(DatagridInterface::class);
 
@@ -4425,17 +4428,17 @@ final class CRUDControllerTest extends TestCase
             ->method('getDatagrid')
             ->willReturn($datagrid);
 
-        $this->expectTranslate('flash_foo_error', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_foo_error', [], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('action', 'foo');
         $this->request->request->set('idx', ['999']);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $controller->batchAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $result);
-        static::assertSame(['flash_foo_error'], $this->session->getFlashBag()->get('sonata_flash_info'));
+        static::assertSame(['flash_foo_error'], $this->session->getFlashBag()->get('vivace_flash_info'));
         static::assertSame('list', $result->getTargetUrl());
     }
 
@@ -4455,17 +4458,17 @@ final class CRUDControllerTest extends TestCase
             ->method('getDatagrid')
             ->willReturn($datagrid);
 
-        $this->expectTranslate('flash_batch_empty', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_batch_empty', [], 'VivaceAdminBundle');
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('action', 'delete');
         $this->request->request->set('idx', []);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $this->controller->batchAction($this->request);
 
         static::assertInstanceOf(RedirectResponse::class, $result);
-        static::assertSame(['flash_batch_empty'], $this->session->getFlashBag()->get('sonata_flash_info'));
+        static::assertSame(['flash_batch_empty'], $this->session->getFlashBag()->get('vivace_flash_info'));
         static::assertSame('list', $result->getTargetUrl());
     }
 
@@ -4508,9 +4511,9 @@ final class CRUDControllerTest extends TestCase
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('action', 'bar');
         $this->request->request->set('idx', []);
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
-        $this->expectTranslate('flash_batch_no_elements_processed', [], 'SonataAdminBundle');
+        $this->expectTranslate('flash_batch_no_elements_processed', [], 'VivaceAdminBundle');
         $result = $controller->batchAction($this->request);
 
         static::assertInstanceOf(Response::class, $result);
@@ -4562,7 +4565,7 @@ final class CRUDControllerTest extends TestCase
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'delete', 'idx' => ['123', '456'], 'all_elements' => false]));
         $this->request->request->set('foo', 'bar');
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $this->controller->batchAction($this->request);
 
@@ -4610,7 +4613,7 @@ final class CRUDControllerTest extends TestCase
 
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'delete', 'idx' => ['123', '456'], 'all_elements' => true]));
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $this->controller->batchAction($this->request);
 
@@ -4676,7 +4679,7 @@ final class CRUDControllerTest extends TestCase
         $this->request->setMethod(Request::METHOD_POST);
         $this->request->request->set('data', json_encode(['action' => 'foo', 'idx' => ['123', '456'], 'all_elements' => false]));
         $this->request->request->set('foo', 'bar');
-        $this->request->request->set('_sonata_csrf_token', 'csrf-token-123_sonata.batch');
+        $this->request->request->set('_vivace_csrf_token', 'csrf-token-123_vivace.batch');
 
         $result = $this->controller->batchAction($this->request);
 

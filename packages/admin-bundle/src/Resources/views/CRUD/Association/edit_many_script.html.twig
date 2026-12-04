@@ -1,11 +1,14 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
@@ -18,7 +21,7 @@ This code manages the many-to-[one|many] association field popup
 
 {% autoescape false %}
 
-{% set associationadmin = sonata_admin.field_description.associationadmin %}
+{% set associationadmin = vivace_admin.field_description.associationadmin %}
 
 <!-- edit many association -->
 
@@ -44,7 +47,7 @@ This code manages the many-to-[one|many] association field popup
 
         Admin.log('[{{ id }}|field_dialog_form_list_link] handle link click in a list');
 
-        var element = jQuery(this).parents('#field_dialog_{{ id }} .sonata-ba-list-field');
+        var element = jQuery(this).parents('#field_dialog_{{ id }} .vivace-ba-list-field');
 
         // the user does not click on a row column
         if (element.length == 0) {
@@ -267,7 +270,7 @@ This code manages the many-to-[one|many] association field popup
             return;
         }
 
-        if (element.hasClass('sonata-ba-action')) {
+        if (element.hasClass('vivace-ba-action')) {
             Admin.log('[{{ id }}|field_dialog_form_action] reserved action stop catch all events');
             return;
         }
@@ -302,7 +305,7 @@ This code manages the many-to-[one|many] association field popup
                 if (typeof data != 'string' && data.result == 'ok') {
                     field_dialog_{{ id }}.modal('hide');
 
-                    {% if sonata_admin.edit == 'list' %}
+                    {% if vivace_admin.edit == 'list' %}
                         {#
                            in this case we update the hidden input, and call the change event to
                            retrieve the post information
@@ -314,15 +317,15 @@ This code manages the many-to-[one|many] association field popup
 
                         // reload the form element
                         jQuery('#field_widget_{{ id }}').closest('form').ajaxSubmit({
-                            url: '{{ path('sonata_admin_retrieve_form_element', {
-                                '_sonata_admin': sonata_admin.admin.root.baseCodeRoute,
+                            url: '{{ path('vivace_admin_retrieve_form_element', {
+                                '_vivace_admin': vivace_admin.admin.root.baseCodeRoute,
                                 'elementId': id,
-                                'subclass': sonata_admin.admin.hasActiveSubClass() ? sonata_admin.admin.getActiveSubclassCode() : null,
-                                'objectId': sonata_admin.admin.root.id(sonata_admin.admin.root.subject),
-                                'uniqid': sonata_admin.admin.root.uniqid,
+                                'subclass': vivace_admin.admin.hasActiveSubClass() ? vivace_admin.admin.getActiveSubclassCode() : null,
+                                'objectId': vivace_admin.admin.root.id(vivace_admin.admin.root.subject),
+                                'uniqid': vivace_admin.admin.root.uniqid,
                             } + (
-                                sonata_admin.admin.root.hasRequest()
-                                ? sonata_admin.admin.root.request.attributes.get('_route_params', {})
+                                vivace_admin.admin.root.hasRequest()
+                                ? vivace_admin.admin.root.request.attributes.get('_route_params', {})
                                 : {}
                             ) + app.request.query.all|default({})
                             ) }}',
@@ -357,7 +360,7 @@ This code manages the many-to-[one|many] association field popup
                                     }
                                 }
 
-                                jQuery('#field_container_{{ id }}').trigger('sonata-admin-append-form-element');
+                                jQuery('#field_container_{{ id }}').trigger('vivace-admin-append-form-element');
                             }
                         });
 
@@ -391,7 +394,7 @@ This code manages the many-to-[one|many] association field popup
                         return;
                     }
 
-                    event.currentTarget.querySelectorAll('.help-block.sonata-ba-field-error-messages').forEach((element) => {
+                    event.currentTarget.querySelectorAll('.help-block.vivace-ba-field-error-messages').forEach((element) => {
                         element.remove();
                     });
 
@@ -418,13 +421,13 @@ This code manages the many-to-[one|many] association field popup
                         const formGroup = field.closest('.form-group');
 
                         let errorList = formGroup.querySelector(
-                            '.help-block.sonata-ba-field-error-messages .list-unstyled'
+                            '.help-block.vivace-ba-field-error-messages .list-unstyled'
                         );
 
                         if (!errorList) {
                             const errorWrapper = document.createElement('div');
                             errorWrapper.classList.add('help-block');
-                            errorWrapper.classList.add('sonata-ba-field-error-messages');
+                            errorWrapper.classList.add('vivace-ba-field-error-messages');
 
                             errorList = document.createElement('ul');
                             errorList.classList.add('list-unstyled');
@@ -519,7 +522,7 @@ This code manages the many-to-[one|many] association field popup
         Admin.shared_setup(field_dialog_{{ id }});
     }
 
-    {% if sonata_admin.edit == 'list' %}
+    {% if vivace_admin.edit == 'list' %}
         {#
             This code is used to defined the "list" popup
         #}
@@ -577,7 +580,7 @@ This code manages the many-to-[one|many] association field popup
 
             // Skip short object information call if object is missing.
             if (undefined === objectId || null === objectId || '' === objectId) {
-                jQuery('#field_widget_{{ id }}').html('{{ 'short_object_description_placeholder'|trans({}, 'SonataAdminBundle') }}');
+                jQuery('#field_widget_{{ id }}').html('{{ 'short_object_description_placeholder'|trans({}, 'VivaceAdminBundle') }}');
 
                 {% if associationadmin.hasroute('edit') and associationadmin.hasAccess('edit') and btn_edit %}
                     jQuery('#field_actions_{{ id }} a.btn-warning').addClass('hidden');
@@ -586,14 +589,14 @@ This code manages the many-to-[one|many] association field popup
                 return;
             }
 
-            jQuery('#field_widget_{{ id }}').html("<span><img src=\"{{ asset('bundles/sonataadmin/images/ajax-loader.gif') }}\" style=\"vertical-align: middle; margin-right: 10px\"/>{{ 'loading_information'|trans([], 'SonataAdminBundle') }}</span>");
+            jQuery('#field_widget_{{ id }}').html("<span><img src=\"{{ asset('bundles/vivaceadmin/images/ajax-loader.gif') }}\" style=\"vertical-align: middle; margin-right: 10px\"/>{{ 'loading_information'|trans([], 'VivaceAdminBundle') }}</span>");
             jQuery.ajax({
                 type: 'GET',
-                url: '{{ path('sonata_admin_short_object_information',{
-                    '_sonata_admin': associationadmin.baseCodeRoute,
+                url: '{{ path('vivace_admin_short_object_information',{
+                    '_vivace_admin': associationadmin.baseCodeRoute,
                     'objectId': 'OBJECT_ID',
                     'uniqid': associationadmin.uniqid,
-                    'linkParameters': sonata_admin.field_description.option('link_parameters', {})
+                    'linkParameters': vivace_admin.field_description.option('link_parameters', {})
                 } + (
                     associationadmin.hasRequest()
                     ? associationadmin.request.attributes.get('_route_params', {})

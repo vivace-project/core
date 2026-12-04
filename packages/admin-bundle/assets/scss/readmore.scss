@@ -1,8 +1,8 @@
-.sonata-readmore {
+.vivace-readmore {
   display: block;
 }
 
-.sonata-readmore-content {
+.vivace-readmore-content {
   overflow: hidden;
 
   &.expanded {
@@ -14,13 +14,13 @@
   }
 }
 
-.sonata-readmore-btn {
+.vivace-readmore-btn {
   padding: 0;
 }
 
-.sonata-readmore-content:not(.truncated, .expanded) {
-  + .sonata-readmore-btn,
-  > .sonata-readmore-btn {
+.vivace-readmore-content:not(.truncated, .expanded) {
+  + .vivace-readmore-btn,
+  > .vivace-readmore-btn {
     display: none;
   }
 }

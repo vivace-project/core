@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin;
+namespace Vivace\AdminBundle\Admin;
 
 use Knp\Menu\ItemInterface;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionRegistryInterface;
-use Sonata\AdminBundle\Object\MetadataInterface;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\HttpFoundation\Request;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionRegistryInterface;
+use Vivace\AdminBundle\Object\MetadataInterface;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -177,7 +180,7 @@ interface AdminInterface extends TaggedAdminInterface, AccessRegistryInterface, 
      */
     public function addExtension(AdminExtensionInterface $extension): void;
 
-    // NEXT_MAJOR: Uncomment this for Sonata 5
+    // NEXT_MAJOR: Uncomment this for Vivace 2
     /**
      * @phpstan-param AdminExtensionInterface<T> $extension
      */
@@ -282,11 +285,11 @@ interface AdminInterface extends TaggedAdminInterface, AccessRegistryInterface, 
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use showInDashboard instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use showInDashboard instead
      */
     public function showIn(string $context): bool;
 
-    // NEXT_MAJOR: Uncomment this for Sonata 5
+    // NEXT_MAJOR: Uncomment this for Vivace 2
     // public function showInDashboard(): bool;
 
     /**

@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Tests\Type;
+namespace Vivace\Form\Tests\Type;
 
-use Sonata\Form\Date\JavaScriptFormatConverter;
-use Sonata\Form\Type\DatePickerType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
 use Symfony\Component\Form\Extension\Core\Type\DateType;
 use Symfony\Component\Form\FormExtensionInterface;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\Form\Test\TypeTestCase;
+use Vivace\Form\Date\JavaScriptFormatConverter;
+use Vivace\Form\Type\DatePickerType;
 
 /**
  * @author Hugo Briand <briand@ekino.com>
@@ -48,7 +51,7 @@ final class DatePickerTypeTest extends TypeTestCase
             'en',
         );
 
-        static::assertSame('sonata_type_datetime_picker', $type->getBlockPrefix());
+        static::assertSame('vivace_type_datetime_picker', $type->getBlockPrefix());
     }
 
     public function testSubmitValidData(): void

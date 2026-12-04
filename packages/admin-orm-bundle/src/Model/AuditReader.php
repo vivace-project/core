@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Model;
+namespace Vivace\AdminORMBundle\Model;
 
 use SimpleThings\EntityAudit\AuditReader as SimpleThingsAuditReader;
 use SimpleThings\EntityAudit\Revision as EntityAuditRevision;
-use Sonata\AdminBundle\Model\AuditReaderInterface;
-use Sonata\AdminBundle\Model\Revision;
+use Vivace\AdminBundle\Model\AuditReaderInterface;
+use Vivace\AdminBundle\Model\Revision;
 
 /**
  * @phpstan-template T of object
@@ -53,7 +56,7 @@ final class AuditReader implements AuditReaderInterface
         if (null === $offset) {
             @trigger_error(
                 'Using a null offset when retrieving the revision history is deprecated'
-                .'since sonata-project/doctrine-orm-admin-bundle 4.9 and will throw an error in 5.0.',
+                .'since vivace-project/admin-orm-bundle 4.9 and will throw an error in 5.0.',
                 \E_USER_DEPRECATED
             );
             $offset = 0;

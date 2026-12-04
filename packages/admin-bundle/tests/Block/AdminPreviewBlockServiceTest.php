@@ -3,25 +3,28 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Block;
+namespace Vivace\AdminBundle\Tests\Block;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Block\AdminPreviewBlockService;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\BlockBundle\Test\BlockServiceTestCase;
 use Symfony\Component\DependencyInjection\Container;
 use Twig\Environment;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Block\AdminPreviewBlockService;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\BlockBundle\Test\BlockServiceTestCase;
 
 /**
  * @author Javier Spagnoletti <phansys@gmail.com>
@@ -48,7 +51,7 @@ final class AdminPreviewBlockServiceTest extends BlockServiceTestCase
             'icon' => false,
             'limit' => 10,
             'code' => false,
-            'template' => '@SonataAdmin/Block/block_admin_preview.html.twig',
+            'template' => '@VivaceAdmin/Block/block_admin_preview.html.twig',
             'remove_list_fields' => [ListMapper::NAME_ACTIONS],
         ], $blockContext);
     }

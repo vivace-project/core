@@ -3,34 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Twig\Extension;
+namespace Vivace\AdminBundle\Tests\Twig\Extension;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\SonataConfiguration;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistryInterface;
-use Sonata\AdminBundle\Templating\TemplateRegistryInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\FooToString;
-use Sonata\AdminBundle\Tests\Fixtures\Enum\Suit;
-use Sonata\AdminBundle\Tests\Fixtures\Enum\TranslatableSuit;
-use Sonata\AdminBundle\Tests\Fixtures\StubFilesystemLoader;
-use Sonata\AdminBundle\Twig\Extension\RenderElementExtension;
-use Sonata\AdminBundle\Twig\Extension\XEditableExtension;
-use Sonata\AdminBundle\Twig\IconRuntime;
-use Sonata\AdminBundle\Twig\RenderElementRuntime;
-use Sonata\AdminBundle\Twig\XEditableRuntime;
 use Symfony\Bridge\Twig\Extension\RoutingExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Symfony\Component\Config\FileLocator;
@@ -47,6 +36,20 @@ use Symfony\UX\StimulusBundle\Twig\StimulusTwigExtension;
 use Twig\Environment;
 use Twig\Extra\String\StringExtension;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistryInterface;
+use Vivace\AdminBundle\Templating\TemplateRegistryInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\FooToString;
+use Vivace\AdminBundle\Tests\Fixtures\Enum\Suit;
+use Vivace\AdminBundle\Tests\Fixtures\Enum\TranslatableSuit;
+use Vivace\AdminBundle\Tests\Fixtures\StubFilesystemLoader;
+use Vivace\AdminBundle\Twig\Extension\RenderElementExtension;
+use Vivace\AdminBundle\Twig\Extension\XEditableExtension;
+use Vivace\AdminBundle\Twig\IconRuntime;
+use Vivace\AdminBundle\Twig\RenderElementRuntime;
+use Vivace\AdminBundle\Twig\XEditableRuntime;
+use Vivace\AdminBundle\VivaceConfiguration;
 
 /**
  * NEXT_MAJOR: Remove this test.
@@ -87,9 +90,9 @@ final class RenderElementExtensionTest extends TestCase
         $translator->addLoader('yaml', new YamlFileLoader());
         $translator->addResource(
             'xlf',
-            \sprintf('%s/../../../src/Resources/translations/SonataAdminBundle.en.xliff', __DIR__),
+            \sprintf('%s/../../../src/Resources/translations/VivaceAdminBundle.en.xliff', __DIR__),
             'en',
-            'SonataAdminBundle'
+            'VivaceAdminBundle'
         );
         $translator->addResource(
             'yaml',
@@ -107,7 +110,7 @@ final class RenderElementExtensionTest extends TestCase
             __DIR__.'/../../../src/Resources/views/CRUD',
             __DIR__.'/../../Fixtures/Resources/views/CRUD',
         ]);
-        $loader->addPath(__DIR__.'/../../../src/Resources/views/', 'SonataAdmin');
+        $loader->addPath(__DIR__.'/../../../src/Resources/views/', 'VivaceAdmin');
         $loader->addPath(__DIR__.'/../../Fixtures/Resources/views/', 'App');
 
         $this->environment = new Environment($loader, [
@@ -117,12 +120,12 @@ final class RenderElementExtensionTest extends TestCase
             'optimizations' => 0,
         ]);
         $this->environment->addExtension(new StimulusTwigExtension(new StimulusHelper(null)));
-        $this->environment->addGlobal('sonata_config', new SonataConfiguration('title', '/path/to/logo.png', [
+        $this->environment->addGlobal('vivace_config', new VivaceConfiguration('title', '/path/to/logo.png', [
             'confirm_exit' => true,
             'default_admin_route' => 'show',
             'default_group' => 'default',
             'default_icon' => '<i class="fas fa-folder"></i>',
-            'default_translation_domain' => 'SonataAdminBundle',
+            'default_translation_domain' => 'VivaceAdminBundle',
             'dropdown_number_groups_per_colums' => 2,
             'form_type' => 'standard',
             'html5_validate' => true,
@@ -132,9 +135,9 @@ final class RenderElementExtensionTest extends TestCase
             'list_action_button_content' => 'all',
             'lock_protection' => false,
             'logo_content' => 'text',
-            'mosaic_background' => 'bundles/sonataadmin/images/default_mosaic_image.png',
+            'mosaic_background' => 'bundles/vivaceadmin/images/default_mosaic_image.png',
             'pager_links' => null,
-            'role_admin' => 'ROLE_SONATA_ADMIN',
+            'role_admin' => 'ROLE_VIVACE_ADMIN',
             'role_super_admin' => 'ROLE_SUPER_ADMIN',
             'search' => true,
             'skin' => 'skin-black',
@@ -162,7 +165,7 @@ final class RenderElementExtensionTest extends TestCase
 
         $this->admin
             ->method('getBaseCodeRoute')
-            ->willReturn('sonata_admin_foo_service');
+            ->willReturn('vivace_admin_foo_service');
 
         $this->admin
             ->method('id')
@@ -210,7 +213,7 @@ final class RenderElementExtensionTest extends TestCase
             ->willReturn(true);
 
         $this->templateRegistry->method('getTemplate')->with('base_list_field')
-            ->willReturn('@SonataAdmin/CRUD/base_list_field.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/base_list_field.html.twig');
 
         $this->fieldDescription
             ->method('getValue')
@@ -245,14 +248,14 @@ final class RenderElementExtensionTest extends TestCase
     public function testRenderListElementWithAdditionalValuesInArray(): void
     {
         $this->templateRegistry->method('getTemplate')->with('base_list_field')
-            ->willReturn('@SonataAdmin/CRUD/base_list_field.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/base_list_field.html.twig');
 
         $this->fieldDescription
             ->method('getTemplate')
-            ->willReturn('@SonataAdmin/CRUD/list_string.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/list_string.html.twig');
 
         static::assertSame(
-            static::removeExtraWhitespace('<td class="sonata-ba-list-field sonata-ba-list-field-" objectId="12345"> Extra value </td>'),
+            static::removeExtraWhitespace('<td class="vivace-ba-list-field vivace-ba-list-field-" objectId="12345"> Extra value </td>'),
             static::removeExtraWhitespace($this->twigExtension->renderListElement(
                 $this->environment,
                 [$this->object, 'fd_name' => 'Extra value'],
@@ -265,7 +268,7 @@ final class RenderElementExtensionTest extends TestCase
     {
         $this->fieldDescription
             ->method('getTemplate')
-            ->willReturn('@SonataAdmin/CRUD/base_list_field.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/base_list_field.html.twig');
 
         $this->fieldDescription
             ->method('getFieldName')
@@ -289,10 +292,10 @@ final class RenderElementExtensionTest extends TestCase
                 <<<'EOT'
                     <!-- START
                         fieldName: fd_name
-                        template: @SonataAdmin/CRUD/base_list_field.html.twig
-                        compiled template: @SonataAdmin/CRUD/base_list_field.html.twig
+                        template: @VivaceAdmin/CRUD/base_list_field.html.twig
+                        compiled template: @VivaceAdmin/CRUD/base_list_field.html.twig
                     -->
-                        <td class="sonata-ba-list-field sonata-ba-list-field-" objectId="12345"> foo </td>
+                        <td class="vivace-ba-list-field vivace-ba-list-field-" objectId="12345"> foo </td>
                     <!-- END - fieldName: fd_name -->
                     EOT
             ),
@@ -377,7 +380,7 @@ final class RenderElementExtensionTest extends TestCase
                 return TemplateRegistryInterface::SHOW_TEMPLATES[$type] ?? null;
             });
 
-        $this->object->name = 'SonataAdmin';
+        $this->object->name = 'VivaceAdmin';
 
         $comparedObject = clone $this->object;
 
@@ -507,43 +510,43 @@ final class RenderElementExtensionTest extends TestCase
     {
         $elements = [
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345"> Example </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345"> Example </td>',
                 FieldDescriptionInterface::TYPE_STRING,
                 'Example',
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_STRING,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345"> Example </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345"> Example </td>',
                 FieldDescriptionInterface::TYPE_STRING,
                 'Example',
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_STRING,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-textarea" objectId="12345"> Example </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-textarea" objectId="12345"> Example </td>',
                 FieldDescriptionInterface::TYPE_TEXTAREA,
                 'Example',
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-textarea" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-textarea" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_TEXTAREA,
                 null,
                 [],
             ],
             'datetime field' => [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345">
                     <time datetime="2013-12-24T10:11:12+00:00" title="2013-12-24T10:11:12+00:00">
                         December 24, 2013 10:11
                     </time>
@@ -553,7 +556,7 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345">
                     <time datetime="2013-12-24T10:11:12+00:00" title="2013-12-24T10:11:12+00:00">
                         December 24, 2013 18:11
                     </time>
@@ -563,13 +566,13 @@ final class RenderElementExtensionTest extends TestCase
                 ['timezone' => 'Asia/Hong_Kong'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_DATETIME,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345">
                     <time datetime="2013-12-24T10:11:12+00:00" title="2013-12-24T10:11:12+00:00">
                         24.12.2013 10:11:12
                     </time>
@@ -579,13 +582,13 @@ final class RenderElementExtensionTest extends TestCase
                 ['format' => 'd.m.Y H:i:s'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_DATETIME,
                 null,
                 ['format' => 'd.m.Y H:i:s'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345">
                     <time datetime="2013-12-24T10:11:12+00:00" title="2013-12-24T10:11:12+00:00">
                         24.12.2013 18:11:12
                     </time>
@@ -595,13 +598,13 @@ final class RenderElementExtensionTest extends TestCase
                 ['format' => 'd.m.Y H:i:s', 'timezone' => 'Asia/Hong_Kong'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-datetime" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_DATETIME,
                 null,
                 ['format' => 'd.m.Y H:i:s', 'timezone' => 'Asia/Hong_Kong'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-date" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-date" objectId="12345">
                     <time datetime="2013-12-24" title="2013-12-24">
                         December 24, 2013
                     </time>
@@ -611,13 +614,13 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-date" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-date" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_DATE,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-date" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-date" objectId="12345">
                     <time datetime="2013-12-24" title="2013-12-24">
                         24.12.2013
                     </time>
@@ -627,13 +630,13 @@ final class RenderElementExtensionTest extends TestCase
                 ['format' => 'd.m.Y'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-date" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-date" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_DATE,
                 null,
                 ['format' => 'd.m.Y'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-time" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-time" objectId="12345">
                     <time datetime="10:11:12+00:00" title="10:11:12+00:00">
                         10:11:12
                     </time>
@@ -643,7 +646,7 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-time" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-time" objectId="12345">
                     <time datetime="10:11:12+00:00" title="10:11:12+00:00">
                         18:11:12
                     </time>
@@ -653,143 +656,143 @@ final class RenderElementExtensionTest extends TestCase
                 ['timezone' => 'Asia/Hong_Kong'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-time" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-time" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_TIME,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-float" objectId="12345"> 10.746135 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-float" objectId="12345"> 10.746135 </td>',
                 FieldDescriptionInterface::TYPE_FLOAT,
                 10.746135,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-float" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-float" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_FLOAT,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-integer" objectId="12345"> 5678 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-integer" objectId="12345"> 5678 </td>',
                 FieldDescriptionInterface::TYPE_INTEGER,
                 5678,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-integer" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-integer" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_INTEGER,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-percent" objectId="12345"> 1074.6135 % </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-percent" objectId="12345"> 1074.6135 % </td>',
                 FieldDescriptionInterface::TYPE_PERCENT,
                 10.746135,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-percent" objectId="12345"> 0 % </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-percent" objectId="12345"> 0 % </td>',
                 FieldDescriptionInterface::TYPE_PERCENT,
                 0,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-percent" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-percent" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_PERCENT,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-currency" objectId="12345"> EUR 10.746135 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-currency" objectId="12345"> EUR 10.746135 </td>',
                 FieldDescriptionInterface::TYPE_CURRENCY,
                 10.746135,
                 ['currency' => 'EUR'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-currency" objectId="12345"> EUR 0 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-currency" objectId="12345"> EUR 0 </td>',
                 FieldDescriptionInterface::TYPE_CURRENCY,
                 0,
                 ['currency' => 'EUR'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-currency" objectId="12345"> GBP 51.23456 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-currency" objectId="12345"> GBP 51.23456 </td>',
                 FieldDescriptionInterface::TYPE_CURRENCY,
                 51.23456,
                 ['currency' => 'GBP'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-currency" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-currency" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_CURRENCY,
                 null,
                 ['currency' => 'GBP'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> <a href="mailto:admin@admin.com">admin@admin.com</a> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> <a href="mailto:admin@admin.com">admin@admin.com</a> </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345">
                     <a href="mailto:admin@admin.com">admin@admin.com</a> </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['as_string' => false],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['as_string' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345">
                     <a href="mailto:admin@admin.com?'.static::buildTwigLikeUrl(['subject' => 'Main Theme', 'body' => 'Message Body']).'">admin@admin.com</a>  </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['subject' => 'Main Theme', 'body' => 'Message Body'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345">
                     <a href="mailto:admin@admin.com?'.static::buildTwigLikeUrl(['subject' => 'Main Theme']).'">admin@admin.com</a>  </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['subject' => 'Main Theme'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345">
                     <a href="mailto:admin@admin.com?'.static::buildTwigLikeUrl(['body' => 'Message Body']).'">admin@admin.com</a>  </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['body' => 'Message Body'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['as_string' => true, 'subject' => 'Main Theme', 'body' => 'Message Body'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['as_string' => true, 'body' => 'Message Body'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-email" objectId="12345"> admin@admin.com </td>',
                 FieldDescriptionInterface::TYPE_EMAIL,
                 'admin@admin.com',
                 ['as_string' => true, 'subject' => 'Main Theme'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-array" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-array" objectId="12345">
                     [1&nbsp;=>&nbsp;First, 2&nbsp;=>&nbsp;Second]
                 </td>',
                 FieldDescriptionInterface::TYPE_ARRAY,
@@ -797,13 +800,13 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-array" objectId="12345"> [] </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-array" objectId="12345"> [] </td>',
                 FieldDescriptionInterface::TYPE_ARRAY,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                     <span class="label label-success">yes</span>
                 </td>',
                 FieldDescriptionInterface::TYPE_BOOLEAN,
@@ -811,7 +814,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['editable' => false],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                     <span class="label label-danger">no</span>
                 </td>',
                 FieldDescriptionInterface::TYPE_BOOLEAN,
@@ -819,7 +822,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['editable' => false],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                     <span class="label label-danger">no</span>
                 </td>',
                 FieldDescriptionInterface::TYPE_BOOLEAN,
@@ -828,14 +831,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="1"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]"
                         >
                             <span class="label label-success">yes</span>
@@ -848,14 +851,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="0"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]"
                         >
                         <span class="label label-danger">no</span> </span>
@@ -867,14 +870,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-boolean" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-boolean" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="0"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{value: 0, text: 'no'},{value: 1, text: 'yes'}]" >
                             <span class="label label-danger">no</span> </span>
                     </td>
@@ -884,25 +887,25 @@ final class RenderElementExtensionTest extends TestCase
                 ['editable' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-trans" objectId="12345"> Delete </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-trans" objectId="12345"> Delete </td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 'action_delete',
-                ['catalogue' => 'SonataAdminBundle'],
+                ['catalogue' => 'VivaceAdminBundle'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-trans" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-trans" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 null,
-                ['catalogue' => 'SonataAdminBundle'],
+                ['catalogue' => 'VivaceAdminBundle'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-trans" objectId="12345"> Delete </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-trans" objectId="12345"> Delete </td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 'action_delete',
-                ['format' => '%s', 'catalogue' => 'SonataAdminBundle'],
+                ['format' => '%s', 'catalogue' => 'VivaceAdminBundle'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-trans" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-trans" objectId="12345">
                 action.action_delete
                 </td>',
                 FieldDescriptionInterface::TYPE_TRANS,
@@ -910,39 +913,39 @@ final class RenderElementExtensionTest extends TestCase
                 ['format' => 'action.%s'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-trans" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-trans" objectId="12345">
                 action.action_delete
                 </td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 'action_delete',
-                ['format' => 'action.%s', 'catalogue' => 'SonataAdminBundle'],
+                ['format' => 'action.%s', 'catalogue' => 'VivaceAdminBundle'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Status1 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Status1 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 'Status1',
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Status1 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Status1 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 ['Status1'],
                 ['choices' => [], 'multiple' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Alias1 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Alias1 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 'Status1',
                 ['choices' => ['Status1' => 'Alias1', 'Status2' => 'Alias2', 'Status3' => 'Alias3']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 null,
                 ['choices' => ['Status1' => 'Alias1', 'Status2' => 'Alias2', 'Status3' => 'Alias3']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                 NoValidKeyInChoices
                 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
@@ -950,17 +953,17 @@ final class RenderElementExtensionTest extends TestCase
                 ['choices' => ['Status1' => 'Alias1', 'Status2' => 'Alias2', 'Status3' => 'Alias3']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Delete </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Delete </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 'Foo',
-                ['catalogue' => 'SonataAdminBundle', 'choices' => [
+                ['catalogue' => 'VivaceAdminBundle', 'choices' => [
                     'Foo' => 'action_delete',
                     'Status2' => 'Alias2',
                     'Status3' => 'Alias3',
                 ]],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Alias1, Alias3 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Alias1, Alias3 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 ['Status1', 'Status3'],
                 ['choices' => [
@@ -969,7 +972,7 @@ final class RenderElementExtensionTest extends TestCase
                     'Status3' => 'Alias3',
                 ], 'multiple' => true], ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Alias1 | Alias3 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Alias1 | Alias3 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 ['Status1', 'Status3'],
                 ['choices' => [
@@ -978,7 +981,7 @@ final class RenderElementExtensionTest extends TestCase
                     'Status3' => 'Alias3',
                 ], 'multiple' => true, 'delimiter' => ' | '], ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 null,
                 ['choices' => [
@@ -988,7 +991,7 @@ final class RenderElementExtensionTest extends TestCase
                 ], 'multiple' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                 NoValidKeyInChoices
                 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
@@ -1000,7 +1003,7 @@ final class RenderElementExtensionTest extends TestCase
                 ], 'multiple' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                 NoValidKeyInChoices, Alias2
                 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
@@ -1012,17 +1015,17 @@ final class RenderElementExtensionTest extends TestCase
                 ], 'multiple' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345"> Delete, Alias3 </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345"> Delete, Alias3 </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 ['Foo', 'Status3'],
-                ['catalogue' => 'SonataAdminBundle', 'choices' => [
+                ['catalogue' => 'VivaceAdminBundle', 'choices' => [
                     'Foo' => 'action_delete',
                     'Status2' => 'Alias2',
                     'Status3' => 'Alias3',
                 ], 'multiple' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                 &lt;b&gt;Alias1&lt;/b&gt;, &lt;b&gt;Alias3&lt;/b&gt;
             </td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
@@ -1034,14 +1037,14 @@ final class RenderElementExtensionTest extends TestCase
                 ], 'multiple' => true], ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="Status1"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[]"
                         >
                             Status1
@@ -1054,14 +1057,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="Status1"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{&quot;value&quot;:&quot;Status1&quot;,&quot;text&quot;:&quot;Alias1&quot;},{&quot;value&quot;:&quot;Status2&quot;,&quot;text&quot;:&quot;Alias2&quot;},{&quot;value&quot;:&quot;Status3&quot;,&quot;text&quot;:&quot;Alias3&quot;}]" >
                             Alias1 </span>
                     </td>
@@ -1079,14 +1082,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value=""
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{&quot;value&quot;:&quot;Status1&quot;,&quot;text&quot;:&quot;Alias1&quot;},{&quot;value&quot;:&quot;Status2&quot;,&quot;text&quot;:&quot;Alias2&quot;},{&quot;value&quot;:&quot;Status3&quot;,&quot;text&quot;:&quot;Alias3&quot;}]" >
 
                         </span>
@@ -1105,13 +1108,13 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="NoValidKeyInChoices"
                             data-title="Data" data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{&quot;value&quot;:&quot;Status1&quot;,&quot;text&quot;:&quot;Alias1&quot;},{&quot;value&quot;:&quot;Status2&quot;,&quot;text&quot;:&quot;Alias2&quot;},{&quot;value&quot;:&quot;Status3&quot;,&quot;text&quot;:&quot;Alias3&quot;}]" >
                             NoValidKeyInChoices
                         </span>
@@ -1130,14 +1133,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="select"
                             data-value="Foo"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{&quot;value&quot;:&quot;Foo&quot;,&quot;text&quot;:&quot;Delete&quot;},{&quot;value&quot;:&quot;Status2&quot;,&quot;text&quot;:&quot;Alias2&quot;},{&quot;value&quot;:&quot;Status3&quot;,&quot;text&quot;:&quot;Alias3&quot;}]" >
                              Delete
                         </span>
@@ -1147,7 +1150,7 @@ final class RenderElementExtensionTest extends TestCase
                 'Foo',
                 [
                     'editable' => true,
-                    'catalogue' => 'SonataAdminBundle',
+                    'catalogue' => 'VivaceAdminBundle',
                     'choices' => [
                         'Foo' => 'action_delete',
                         'Status2' => 'Alias2',
@@ -1156,25 +1159,25 @@ final class RenderElementExtensionTest extends TestCase
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 null,
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 null,
                 ['url' => 'http://example.com'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345"> &nbsp; </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345"> &nbsp; </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 null,
-                ['route' => ['name' => 'sonata_admin_foo']],
+                ['route' => ['name' => 'vivace_admin_foo']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://example.com">http://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1182,7 +1185,7 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com">https://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1190,7 +1193,7 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com" target="_blank">https://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1198,7 +1201,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['attributes' => ['target' => '_blank']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com" target="_blank" class="fooLink">https://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1206,7 +1209,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['attributes' => ['target' => '_blank', 'class' => 'fooLink']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://example.com">example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1214,7 +1217,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['hide_protocol' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com">example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1222,7 +1225,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['hide_protocol' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://example.com">http://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1230,7 +1233,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['hide_protocol' => false],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com">https://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1238,7 +1241,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['hide_protocol' => false],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://example.com">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1246,7 +1249,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['url' => 'http://example.com'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://example.com">&lt;b&gt;Foo&lt;/b&gt;</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1254,15 +1257,15 @@ final class RenderElementExtensionTest extends TestCase
                 ['url' => 'http://example.com'],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="/foo">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
-                ['route' => ['name' => 'sonata_admin_foo']],
+                ['route' => ['name' => 'vivace_admin_foo']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="https://example.com">https://example.com</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
@@ -1270,81 +1273,81 @@ final class RenderElementExtensionTest extends TestCase
                 ['route' => ['name' => 'show']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://localhost/foo">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
-                ['route' => ['name' => 'sonata_admin_foo', 'absolute' => true]],
+                ['route' => ['name' => 'vivace_admin_foo', 'absolute' => true]],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="/foo">foo/bar?a=b&amp;c=123456789</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'http://foo/bar?a=b&c=123456789',
-                ['route' => ['name' => 'sonata_admin_foo'],
+                ['route' => ['name' => 'vivace_admin_foo'],
                     'hide_protocol' => true, ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://localhost/foo">foo/bar?a=b&amp;c=123456789</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'http://foo/bar?a=b&c=123456789',
                 [
-                    'route' => ['name' => 'sonata_admin_foo', 'absolute' => true],
+                    'route' => ['name' => 'vivace_admin_foo', 'absolute' => true],
                     'hide_protocol' => true,
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="/foo/abcd/efgh?param3=ijkl">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 [
-                    'route' => ['name' => 'sonata_admin_foo_param',
+                    'route' => ['name' => 'vivace_admin_foo_param',
                         'parameters' => ['param1' => 'abcd', 'param2' => 'efgh', 'param3' => 'ijkl'], ],
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://localhost/foo/abcd/efgh?param3=ijkl">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 [
                     'route' => [
-                        'name' => 'sonata_admin_foo_param',
+                        'name' => 'vivace_admin_foo_param',
                         'absolute' => true,
                         'parameters' => ['param1' => 'abcd', 'param2' => 'efgh', 'param3' => 'ijkl'],
                     ],
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="/foo/obj/abcd/12345/efgh?param3=ijkl">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 [
                     'route' => [
-                        'name' => 'sonata_admin_foo_object',
+                        'name' => 'vivace_admin_foo_object',
                         'parameters' => ['param1' => 'abcd', 'param2' => 'efgh', 'param3' => 'ijkl'],
                         'identifier_parameter_name' => 'barId',
                     ],
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-url" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-url" objectId="12345">
                 <a href="http://localhost/foo/obj/abcd/12345/efgh?param3=ijkl">Foo</a>
                 </td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 [
                     'route' => [
-                        'name' => 'sonata_admin_foo_object',
+                        'name' => 'vivace_admin_foo_object',
                         'absolute' => true,
                         'parameters' => ['param1' => 'abcd', 'param2' => 'efgh', 'param3' => 'ijkl'],
                         'identifier_parameter_name' => 'barId',
@@ -1352,7 +1355,7 @@ final class RenderElementExtensionTest extends TestCase
                 ],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 <p><strong>Creating a Template for the Field</strong> and form</p>
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1360,7 +1363,7 @@ final class RenderElementExtensionTest extends TestCase
                 [],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 Creating a Template for the Field and form
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1368,7 +1371,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['strip' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 Creating a Template for the...
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1376,13 +1379,13 @@ final class RenderElementExtensionTest extends TestCase
                 ['truncate' => true],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345"> Creatin... </td>',
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345"> Creatin... </td>',
                 FieldDescriptionInterface::TYPE_HTML,
                 '<p><strong>Creating a Template for the Field</strong> and form</p>',
                 ['truncate' => ['length' => 10]],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 Creating a Template for the Field...
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1390,7 +1393,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['truncate' => ['cut' => false]],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 Creating a Template for t etc.
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1398,7 +1401,7 @@ final class RenderElementExtensionTest extends TestCase
                 ['truncate' => ['ellipsis' => ' etc.']],
             ],
             [
-                '<td class="sonata-ba-list-field sonata-ba-list-field-html" objectId="12345">
+                '<td class="vivace-ba-list-field vivace-ba-list-field-html" objectId="12345">
                 Creating a Template[...]
                 </td>',
                 FieldDescriptionInterface::TYPE_HTML,
@@ -1414,17 +1417,17 @@ final class RenderElementExtensionTest extends TestCase
 
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345">
-                        <div class="sonata-readmore"
-                             data-controller="sonata-readmore"
-                             data-sonata-readmore-collapsed-height-value="40"
-                             data-sonata-readmore-more-text-value="Read more"
-                             data-sonata-readmore-less-text-value="Close">
-                            <div class="sonata-readmore-content" data-sonata-readmore-target="content">A very long string</div>
+                    <td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345">
+                        <div class="vivace-readmore"
+                             data-controller="vivace-readmore"
+                             data-vivace-readmore-collapsed-height-value="40"
+                             data-vivace-readmore-more-text-value="Read more"
+                             data-vivace-readmore-less-text-value="Close">
+                            <div class="vivace-readmore-content" data-vivace-readmore-target="content">A very long string</div>
                             <button type="button"
-                                    class="sonata-readmore-btn btn-link"
-                                    data-sonata-readmore-target="button"
-                                    data-action="click->sonata-readmore#toggle"></button>
+                                    class="vivace-readmore-btn btn-link"
+                                    data-vivace-readmore-target="button"
+                                    data-action="click->vivace-readmore#toggle"></button>
                         </div>
                     </td>
                     EOT,
@@ -1436,17 +1439,17 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-string" objectId="12345">
-                        <div class="sonata-readmore"
-                             data-controller="sonata-readmore"
-                             data-sonata-readmore-collapsed-height-value="10"
-                             data-sonata-readmore-more-text-value="More"
-                             data-sonata-readmore-less-text-value="Less">
-                            <div class="sonata-readmore-content" data-sonata-readmore-target="content">A very long string</div>
+                    <td class="vivace-ba-list-field vivace-ba-list-field-string" objectId="12345">
+                        <div class="vivace-readmore"
+                             data-controller="vivace-readmore"
+                             data-vivace-readmore-collapsed-height-value="10"
+                             data-vivace-readmore-more-text-value="More"
+                             data-vivace-readmore-less-text-value="Less">
+                            <div class="vivace-readmore-content" data-vivace-readmore-target="content">A very long string</div>
                             <button type="button"
-                                    class="sonata-readmore-btn btn-link"
-                                    data-sonata-readmore-target="button"
-                                    data-action="click->sonata-readmore#toggle"></button>
+                                    class="vivace-readmore-btn btn-link"
+                                    data-vivace-readmore-target="button"
+                                    data-action="click->vivace-readmore#toggle"></button>
                         </div>
                     </td>
                     EOT,
@@ -1462,14 +1465,14 @@ final class RenderElementExtensionTest extends TestCase
             ],
             [
                 <<<'EOT'
-                    <td class="sonata-ba-list-field sonata-ba-list-field-choice" objectId="12345">
+                    <td class="vivace-ba-list-field vivace-ba-list-field-choice" objectId="12345">
                         <span
                             class="x-editable"
                             data-type="checklist"
                             data-value="[&quot;Status1&quot;,&quot;Status2&quot;]"
                             data-title="Data"
                             data-pk="12345"
-                            data-url="/core/set-object-field-value?_sonata_admin=sonata_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
+                            data-url="/core/set-object-field-value?_vivace_admin=vivace_admin_foo_service&amp;context=list&amp;field=fd_name&amp;objectId=12345"
                             data-source="[{&quot;value&quot;:&quot;Status1&quot;,&quot;text&quot;:&quot;Delete&quot;},{&quot;value&quot;:&quot;Status2&quot;,&quot;text&quot;:&quot;Alias2&quot;},{&quot;value&quot;:&quot;Status3&quot;,&quot;text&quot;:&quot;Alias3&quot;}]" >
                              Delete, Alias2
                         </span>
@@ -1483,7 +1486,7 @@ final class RenderElementExtensionTest extends TestCase
                 [
                     'editable' => true,
                     'multiple' => true,
-                    'catalogue' => 'SonataAdminBundle',
+                    'catalogue' => 'VivaceAdminBundle',
                     'choices' => [
                         'Status1' => 'action_delete',
                         'Status2' => 'Alias2',
@@ -1494,21 +1497,21 @@ final class RenderElementExtensionTest extends TestCase
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> &nbsp; </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> &nbsp; </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             null,
             [],
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> Hearts </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> Hearts </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             Suit::Hearts,
             [],
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> Clubs </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> Clubs </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             Suit::Clubs,
             [
@@ -1517,7 +1520,7 @@ final class RenderElementExtensionTest extends TestCase
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> C </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> C </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             Suit::Clubs,
             [
@@ -1526,7 +1529,7 @@ final class RenderElementExtensionTest extends TestCase
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> [trans]Diamonds[/trans] </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> [trans]Diamonds[/trans] </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             Suit::Diamonds,
             [
@@ -1536,7 +1539,7 @@ final class RenderElementExtensionTest extends TestCase
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> [trans]D[/trans] </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> [trans]D[/trans] </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             Suit::Diamonds,
             [
@@ -1546,14 +1549,14 @@ final class RenderElementExtensionTest extends TestCase
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> [trans]enum.suit.hearts[/trans] </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> [trans]enum.suit.hearts[/trans] </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             TranslatableSuit::Hearts,
             [],
         ];
 
         $elements[] = [
-            '<td class="sonata-ba-list-field sonata-ba-list-field-enum" objectId="12345"> [trans]enum.suit.spades[/trans] </td>',
+            '<td class="vivace-ba-list-field vivace-ba-list-field-enum" objectId="12345"> [trans]enum.suit.spades[/trans] </td>',
             FieldDescriptionInterface::TYPE_ENUM,
             TranslatableSuit::Spades,
             [
@@ -1658,13 +1661,13 @@ final class RenderElementExtensionTest extends TestCase
                 '<th>Data</th> <td>Delete</td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 'action_delete',
-                ['safe' => false, 'catalogue' => 'SonataAdminBundle'],
+                ['safe' => false, 'catalogue' => 'VivaceAdminBundle'],
             ],
             [
                 '<th>Data</th> <td>Delete</td>',
                 FieldDescriptionInterface::TYPE_TRANS,
                 'delete',
-                ['safe' => false, 'catalogue' => 'SonataAdminBundle', 'format' => 'action_%s'],
+                ['safe' => false, 'catalogue' => 'VivaceAdminBundle', 'format' => 'action_%s'],
             ],
             ['<th>Data</th> <td>Status1</td>', FieldDescriptionInterface::TYPE_CHOICE, 'Status1', ['safe' => false]],
             [
@@ -1691,7 +1694,7 @@ final class RenderElementExtensionTest extends TestCase
                 '<th>Data</th> <td>Delete</td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 'Foo',
-                ['safe' => false, 'catalogue' => 'SonataAdminBundle', 'choices' => [
+                ['safe' => false, 'catalogue' => 'VivaceAdminBundle', 'choices' => [
                     'Foo' => 'action_delete',
                     'Status2' => 'Alias2',
                     'Status3' => 'Alias3',
@@ -1740,7 +1743,7 @@ final class RenderElementExtensionTest extends TestCase
                 '<th>Data</th> <td>Delete, Alias3</td>',
                 FieldDescriptionInterface::TYPE_CHOICE,
                 ['Foo', 'Status3'],
-                ['safe' => false, 'catalogue' => 'SonataAdminBundle', 'choices' => [
+                ['safe' => false, 'catalogue' => 'VivaceAdminBundle', 'choices' => [
                     'Foo' => 'action_delete',
                     'Status2' => 'Alias2',
                     'Status3' => 'Alias3',
@@ -1836,14 +1839,14 @@ final class RenderElementExtensionTest extends TestCase
                 '<th>Data</th> <td><a href="/foo">Foo</a></td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
-                ['safe' => false, 'route' => ['name' => 'sonata_admin_foo']],
+                ['safe' => false, 'route' => ['name' => 'vivace_admin_foo']],
             ],
             [
                 '<th>Data</th> <td><a href="http://localhost/foo">Foo</a></td>',
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo',
+                    'name' => 'vivace_admin_foo',
                     'absolute' => true,
                 ]],
             ],
@@ -1853,7 +1856,7 @@ final class RenderElementExtensionTest extends TestCase
                 'http://foo/bar?a=b&c=123456789',
                 [
                     'safe' => false,
-                    'route' => ['name' => 'sonata_admin_foo'],
+                    'route' => ['name' => 'vivace_admin_foo'],
                     'hide_protocol' => true,
                 ],
             ],
@@ -1862,7 +1865,7 @@ final class RenderElementExtensionTest extends TestCase
                 FieldDescriptionInterface::TYPE_URL,
                 'http://foo/bar?a=b&c=123456789',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo',
+                    'name' => 'vivace_admin_foo',
                     'absolute' => true,
                 ], 'hide_protocol' => true],
             ],
@@ -1871,7 +1874,7 @@ final class RenderElementExtensionTest extends TestCase
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo_param',
+                    'name' => 'vivace_admin_foo_param',
                     'parameters' => ['param1' => 'abcd', 'param2' => 'efgh', 'param3' => 'ijkl'],
                 ]],
             ],
@@ -1880,7 +1883,7 @@ final class RenderElementExtensionTest extends TestCase
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo_param',
+                    'name' => 'vivace_admin_foo_param',
                     'absolute' => true,
                     'parameters' => [
                         'param1' => 'abcd',
@@ -1894,7 +1897,7 @@ final class RenderElementExtensionTest extends TestCase
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo_object',
+                    'name' => 'vivace_admin_foo_object',
                     'parameters' => [
                         'param1' => 'abcd',
                         'param2' => 'efgh',
@@ -1908,7 +1911,7 @@ final class RenderElementExtensionTest extends TestCase
                 FieldDescriptionInterface::TYPE_URL,
                 'Foo',
                 ['safe' => false, 'route' => [
-                    'name' => 'sonata_admin_foo_object',
+                    'name' => 'vivace_admin_foo_object',
                     'absolute' => true,
                     'parameters' => [
                         'param1' => 'abcd',
@@ -2029,16 +2032,16 @@ final class RenderElementExtensionTest extends TestCase
             [
                 <<<'EOT'
                     <th>Data</th> <td>
-                        <div class="sonata-readmore"
-                             data-controller="sonata-readmore"
-                             data-sonata-readmore-collapsed-height-value="40"
-                             data-sonata-readmore-more-text-value="Read more"
-                             data-sonata-readmore-less-text-value="Close">
-                            <div class="sonata-readmore-content" data-sonata-readmore-target="content"> A very long string </div>
+                        <div class="vivace-readmore"
+                             data-controller="vivace-readmore"
+                             data-vivace-readmore-collapsed-height-value="40"
+                             data-vivace-readmore-more-text-value="Read more"
+                             data-vivace-readmore-less-text-value="Close">
+                            <div class="vivace-readmore-content" data-vivace-readmore-target="content"> A very long string </div>
                             <button type="button"
-                                    class="sonata-readmore-btn btn-link"
-                                    data-sonata-readmore-target="button"
-                                    data-action="click->sonata-readmore#toggle"></button>
+                                    class="vivace-readmore-btn btn-link"
+                                    data-vivace-readmore-target="button"
+                                    data-action="click->vivace-readmore#toggle"></button>
                         </div>
                     </td>
                     EOT,
@@ -2052,16 +2055,16 @@ final class RenderElementExtensionTest extends TestCase
             [
                 <<<'EOT'
                     <th>Data</th> <td>
-                        <div class="sonata-readmore"
-                             data-controller="sonata-readmore"
-                             data-sonata-readmore-collapsed-height-value="10"
-                             data-sonata-readmore-more-text-value="More"
-                             data-sonata-readmore-less-text-value="Less">
-                            <div class="sonata-readmore-content" data-sonata-readmore-target="content"> A very long string </div>
+                        <div class="vivace-readmore"
+                             data-controller="vivace-readmore"
+                             data-vivace-readmore-collapsed-height-value="10"
+                             data-vivace-readmore-more-text-value="More"
+                             data-vivace-readmore-less-text-value="Less">
+                            <div class="vivace-readmore-content" data-vivace-readmore-target="content"> A very long string </div>
                             <button type="button"
-                                    class="sonata-readmore-btn btn-link"
-                                    data-sonata-readmore-target="button"
-                                    data-action="click->sonata-readmore#toggle"></button>
+                                    class="vivace-readmore-btn btn-link"
+                                    data-vivace-readmore-target="button"
+                                    data-action="click->vivace-readmore#toggle"></button>
                         </div>
                     </td>
                     EOT,
@@ -2096,8 +2099,8 @@ final class RenderElementExtensionTest extends TestCase
         yield ['<th>Data</th> <td>Example</td><td>Example</td>', FieldDescriptionInterface::TYPE_STRING, 'Example', ['safe' => false], null];
         yield ['<th>Data</th> <td>Example</td><td>Example</td>', FieldDescriptionInterface::TYPE_STRING, 'Example', ['safe' => false], null];
         yield ['<th>Data</th> <td>Example</td><td>Example</td>', FieldDescriptionInterface::TYPE_TEXTAREA, 'Example', ['safe' => false], null];
-        yield ['<th>Data</th> <td>SonataAdmin<br/>Example</td><td>SonataAdmin<br/>Example</td>', 'virtual_field', 'Example', ['template' => 'custom_show_field.html.twig', 'safe' => false], 'SonataAdmin'];
-        yield ['<th class="diff">Data</th> <td>SonataAdmin<br/>Example</td><td>sonata-project/admin-bundle<br/>Example</td>', 'virtual_field', 'Example', ['template' => 'custom_show_field.html.twig', 'safe' => false], 'sonata-project/admin-bundle'];
+        yield ['<th>Data</th> <td>VivaceAdmin<br/>Example</td><td>VivaceAdmin<br/>Example</td>', 'virtual_field', 'Example', ['template' => 'custom_show_field.html.twig', 'safe' => false], 'VivaceAdmin'];
+        yield ['<th class="diff">Data</th> <td>VivaceAdmin<br/>Example</td><td>vivace-project/admin-bundle<br/>Example</td>', 'virtual_field', 'Example', ['template' => 'custom_show_field.html.twig', 'safe' => false], 'vivace-project/admin-bundle'];
         yield [
             '<th>Data</th> <td><time datetime="2020-05-27T09:11:12+00:00" title="2020-05-27T09:11:12+00:00"> May 27, 2020 10:11 </time></td>'
             .'<td><time datetime="2020-05-27T09:11:12+00:00" title="2020-05-27T09:11:12+00:00"> May 27, 2020 10:11 </time></td>',
@@ -2167,7 +2170,7 @@ final class RenderElementExtensionTest extends TestCase
         $phpFileLoader = new PhpFileLoader(new FileLocator([
             \sprintf('%s/../../../src/Resources/config/routing', __DIR__),
         ]));
-        $routeCollection = $phpFileLoader->load('sonata_admin.php');
+        $routeCollection = $phpFileLoader->load('vivace_admin.php');
 
         $phpFileLoader = new PhpFileLoader(new FileLocator([
             \sprintf('%s/../../Fixtures/Resources/config/routing', __DIR__),

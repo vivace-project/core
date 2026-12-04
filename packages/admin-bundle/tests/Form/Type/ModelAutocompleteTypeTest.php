@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Type;
+namespace Vivace\AdminBundle\Tests\Form\Type;
 
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
 
 final class ModelAutocompleteTypeTest extends TypeTestCase
 {
@@ -57,7 +60,7 @@ final class ModelAutocompleteTypeTest extends TypeTestCase
         static::assertFalse($options['dropdown_auto_width']);
 
         static::assertSame('', $options['url']);
-        static::assertSame(['name' => 'sonata_admin_retrieve_autocomplete_items', 'parameters' => []], $options['route']);
+        static::assertSame(['name' => 'vivace_admin_retrieve_autocomplete_items', 'parameters' => []], $options['route']);
         static::assertSame([], $options['req_params']);
         static::assertSame('q', $options['req_param_name_search']);
         static::assertSame(DatagridInterface::PAGE, $options['req_param_name_page_number']);
@@ -70,17 +73,17 @@ final class ModelAutocompleteTypeTest extends TypeTestCase
         static::assertSame('', $options['dropdown_css_class']);
         static::assertSame('', $options['dropdown_item_css_class']);
 
-        static::assertSame('@SonataAdmin/Form/Type/sonata_type_model_autocomplete.html.twig', $options['template']);
+        static::assertSame('@VivaceAdmin/Form/Type/vivace_type_model_autocomplete.html.twig', $options['template']);
 
         static::assertSame('', $options['context']);
 
         static::assertSame('link_add', $options['btn_add']);
-        static::assertSame('SonataAdminBundle', $options['btn_catalogue']);
-        static::assertSame('SonataAdminBundle', $options['btn_translation_domain']);
+        static::assertSame('VivaceAdminBundle', $options['btn_catalogue']);
+        static::assertSame('VivaceAdminBundle', $options['btn_translation_domain']);
     }
 
     public function testGetBlockPrefix(): void
     {
-        static::assertSame('sonata_type_model_autocomplete', $this->type->getBlockPrefix());
+        static::assertSame('vivace_type_model_autocomplete', $this->type->getBlockPrefix());
     }
 }

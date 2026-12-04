@@ -3,18 +3,20 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Tests\EventListener;
+namespace Vivace\Form\Tests\EventListener;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\Form\EventListener\ResizeFormListener;
 use Symfony\Component\EventDispatcher\EventDispatcher;
 use Symfony\Component\Form\Exception\UnexpectedTypeException;
 use Symfony\Component\Form\Extension\Core\DataMapper\DataMapper;
@@ -26,6 +28,7 @@ use Symfony\Component\Form\FormEvents;
 use Symfony\Component\Form\FormFactoryBuilder;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormInterface;
+use Vivace\Form\EventListener\ResizeFormListener;
 
 /**
  * @author Ahmet Akbana <ahmetakbana@gmail.com>

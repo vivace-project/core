@@ -1,17 +1,20 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 import { Controller } from '@hotwired/stimulus';
 
 export default class extends Controller {
   static targets = ['counter', 'field'];
-  static outlets = ['sonata-filter'];
+  static outlets = ['vivace-filter'];
   static classes = ['active'];
 
   connect() {
@@ -35,7 +38,7 @@ export default class extends Controller {
     const state = field.classList.contains(this.activeClass);
     field.classList.toggle(this.activeClass, !state);
 
-    this.sonataFilterOutlet.toggleFilter(field.dataset.filter, !state);
+    this.vivaceFilterOutlet.toggleFilter(field.dataset.filter, !state);
     this.updateCounter();
   }
 

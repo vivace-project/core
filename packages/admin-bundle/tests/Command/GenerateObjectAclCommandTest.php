@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Command;
+namespace Vivace\AdminBundle\Tests\Command;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Command\GenerateObjectAclCommand;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\Foo;
-use Sonata\AdminBundle\Util\ObjectAclManipulatorInterface;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Output\StreamOutput;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Security\Acl\Domain\UserSecurityIdentity;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Command\GenerateObjectAclCommand;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\Foo;
+use Vivace\AdminBundle\Util\ObjectAclManipulatorInterface;
 
 /**
  * @author Javier Spagnoletti <phansys@gmail.com>
@@ -48,7 +51,7 @@ final class GenerateObjectAclCommandTest extends TestCase
         $application = new Application();
         CommandHelper::addCommandToApplication($application, $command);
 
-        $command = $application->find('sonata:admin:generate-object-acl');
+        $command = $application->find('vivace:admin:generate-object-acl');
         $commandTester = new CommandTester($command);
         $commandTester->execute(['command' => $command->getName()]);
 
@@ -64,7 +67,7 @@ final class GenerateObjectAclCommandTest extends TestCase
         $application = new Application();
         CommandHelper::addCommandToApplication($application, $command);
 
-        $command = $application->find('sonata:admin:generate-object-acl');
+        $command = $application->find('vivace:admin:generate-object-acl');
         $commandTester = new CommandTester($command);
         $commandTester->execute(['command' => $command->getName()]);
 
@@ -89,7 +92,7 @@ final class GenerateObjectAclCommandTest extends TestCase
         $application = new Application();
         CommandHelper::addCommandToApplication($application, $command);
 
-        $command = $application->find('sonata:admin:generate-object-acl');
+        $command = $application->find('vivace:admin:generate-object-acl');
         $commandTester = new CommandTester($command);
         $commandTester->execute(['command' => $command->getName()]);
 
@@ -110,7 +113,7 @@ final class GenerateObjectAclCommandTest extends TestCase
             ->with(static::isInstanceOf(StreamOutput::class), $admin, null);
 
         $aclObjectManipulators = [
-            'sonata.admin.manipulator.acl.object.bar' => $manipulator,
+            'vivace.admin.manipulator.acl.object.bar' => $manipulator,
         ];
 
         $command = new GenerateObjectAclCommand($pool, $aclObjectManipulators);
@@ -118,7 +121,7 @@ final class GenerateObjectAclCommandTest extends TestCase
         $application = new Application();
         CommandHelper::addCommandToApplication($application, $command);
 
-        $command = $application->find('sonata:admin:generate-object-acl');
+        $command = $application->find('vivace:admin:generate-object-acl');
         $commandTester = new CommandTester($command);
         $commandTester->execute(['command' => $command->getName()]);
     }
@@ -143,7 +146,7 @@ final class GenerateObjectAclCommandTest extends TestCase
             );
 
         $aclObjectManipulators = [
-            'sonata.admin.manipulator.acl.object.bar' => $manipulator,
+            'vivace.admin.manipulator.acl.object.bar' => $manipulator,
         ];
 
         $command = new GenerateObjectAclCommand($pool, $aclObjectManipulators);
@@ -151,7 +154,7 @@ final class GenerateObjectAclCommandTest extends TestCase
         $application = new Application();
         CommandHelper::addCommandToApplication($application, $command);
 
-        $command = $application->find('sonata:admin:generate-object-acl');
+        $command = $application->find('vivace:admin:generate-object-acl');
         $commandTester = new CommandTester($command);
         $commandTester->execute([
             'command' => $command->getName(),

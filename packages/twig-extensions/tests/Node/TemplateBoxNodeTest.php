@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\Tests\Node;
+namespace Vivace\Twig\Tests\Node;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Sonata\Twig\Node\TemplateBoxNode;
 use Twig\Attribute\YieldReady;
 use Twig\Environment;
 use Twig\Node\Expression\ConstantExpression;
 use Twig\Node\Node;
 use Twig\Test\NodeTestCase;
+use Vivace\Twig\Node\TemplateBoxNode;
 
 final class TemplateBoxNodeTest extends NodeTestCase
 {
@@ -29,7 +32,7 @@ final class TemplateBoxNodeTest extends NodeTestCase
             new ConstantExpression('This is the default message', 1),
             true,
             1,
-            'sonata_template_box'
+            'vivace_template_box'
         );
 
         static::assertSame(1, $body->getTemplateLine());
@@ -56,14 +59,14 @@ final class TemplateBoxNodeTest extends NodeTestCase
             new ConstantExpression('This is the default message', 1),
             true,
             1,
-            'sonata_template_box'
+            'vivace_template_box'
         );
 
         $nodeFr = new TemplateBoxNode(
             new ConstantExpression('Ceci est le message par défaut', 1),
             true,
             1,
-            'sonata_template_box'
+            'vivace_template_box'
         );
 
         $display = class_exists(YieldReady::class) ? 'yield' : 'echo';

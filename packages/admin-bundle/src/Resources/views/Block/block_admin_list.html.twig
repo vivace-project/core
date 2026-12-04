@@ -1,19 +1,22 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
-{% extends sonata_block.templates.block_base %}
+{% extends vivace_block.templates.block_base %}
 
 {% block block %}
     {% for group in groups %}
-        {% set display = group.roles is empty or is_granted(sonata_config.getOption('role_super_admin')) or group.roles|filter(role => is_granted(role))|length > 0 %}
+        {% set display = group.roles is empty or is_granted(vivace_config.getOption('role_super_admin')) or group.roles|filter(role => is_granted(role))|length > 0 %}
 
         {% if display %}
             <div class="box">
@@ -34,7 +37,7 @@ file that was distributed with this source code.
                             {% for admin in group.items %}
                                 {% if admin.dashboardActions|length > 0 %}
                                     <tr>
-                                        <td class="sonata-ba-list-label" width="40%">
+                                        <td class="vivace-ba-list-label" width="40%">
                                             {% if admin.label is not empty %}
                                                 {{ admin.label|trans({}, admin.translationdomain) }}
                                             {% endif %}
@@ -42,7 +45,7 @@ file that was distributed with this source code.
                                         <td>
                                             <div class="btn-group">
                                                 {% for action in admin.dashboardActions %}
-                                                    {% include action.template|default('@SonataAdmin/CRUD/dashboard__action.html.twig') with {'action': action} %}
+                                                    {% include action.template|default('@VivaceAdmin/CRUD/dashboard__action.html.twig') with {'action': action} %}
                                                 {% endfor %}
                                             </div>
                                         </td>

@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
-use Sonata\AdminBundle\DependencyInjection\Compiler\AdminAddInitializeCallCompilerPass;
-use Sonata\AdminBundle\Tests\App\Admin\FooAdmin;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
+use Vivace\AdminBundle\DependencyInjection\Compiler\AdminAddInitializeCallCompilerPass;
+use Vivace\AdminBundle\Tests\App\Admin\FooAdmin;
 
 final class AdminAddInitializeCallCompilerPassTest extends TestCase
 {

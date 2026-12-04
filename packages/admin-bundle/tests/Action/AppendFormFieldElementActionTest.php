@@ -3,25 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Action;
+namespace Vivace\AdminBundle\Tests\Action;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Action\AppendFormFieldElementAction;
-use Sonata\AdminBundle\Admin\AdminHelper;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
 use Symfony\Component\Form\Form;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormRenderer;
@@ -31,6 +28,12 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Twig\Environment;
+use Vivace\AdminBundle\Action\AppendFormFieldElementAction;
+use Vivace\AdminBundle\Admin\AdminHelper;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
 
 final class AppendFormFieldElementActionTest extends TestCase
 {
@@ -73,7 +76,7 @@ final class AppendFormFieldElementActionTest extends TestCase
         $object->collection = [new \stdClass()];
 
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'elementId' => 'element_collection',
             'field' => 'enabled',
@@ -120,7 +123,7 @@ final class AppendFormFieldElementActionTest extends TestCase
     public function testChecksCreateAccessWithoutObjectId(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'elementId' => 'element_collection',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_POST]);
 
@@ -141,7 +144,7 @@ final class AppendFormFieldElementActionTest extends TestCase
     {
         $object = new \stdClass();
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'elementId' => 'element_collection',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_POST]);

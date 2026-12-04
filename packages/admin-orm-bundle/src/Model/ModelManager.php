@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Model;
+namespace Vivace\AdminORMBundle\Model;
 
 use Doctrine\DBAL\Exception;
 use Doctrine\DBAL\LockMode;
@@ -26,15 +29,15 @@ use Doctrine\ORM\Tools\Pagination\Paginator;
 use Doctrine\ORM\UnitOfWork;
 use Doctrine\Persistence\ManagerRegistry;
 use Doctrine\Persistence\Mapping\MappingException;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface as BaseProxyQueryInterface;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\Exception\ModelManagerException;
-use Sonata\AdminBundle\Model\LockInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Model\ProxyResolverInterface;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface as BaseProxyQueryInterface;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\Exception\ModelManagerException;
+use Vivace\AdminBundle\Model\LockInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Model\ProxyResolverInterface;
+use Vivace\AdminORMBundle\Datagrid\ProxyQuery;
+use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
 
 /**
  * @phpstan-template T of object

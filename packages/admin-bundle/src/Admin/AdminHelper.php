@@ -3,26 +3,29 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin;
+namespace Vivace\AdminBundle\Admin;
 
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Exception\NoValueException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Manipulator\ObjectManipulator;
-use Sonata\AdminBundle\Util\FormBuilderIterator;
-use Sonata\AdminBundle\Util\FormViewIterator;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Exception\NoValueException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Manipulator\ObjectManipulator;
+use Vivace\AdminBundle\Util\FormBuilderIterator;
+use Vivace\AdminBundle\Util\FormViewIterator;
 
 /**
  * @internal
@@ -123,7 +126,7 @@ final class AdminHelper
         $form->setData($subject);
         $form->handleRequest($admin->getRequest());
 
-        $childFieldDescription = $childFormBuilder?->getOption('sonata_field_description');
+        $childFieldDescription = $childFormBuilder?->getOption('vivace_field_description');
 
         if (
             null !== $childFormBuilder

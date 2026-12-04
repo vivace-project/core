@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\DependencyInjection\Compiler;
 
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Reference;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
 
 /**
  * @internal
@@ -60,7 +63,7 @@ final class ExtensionCompilerPass implements CompilerPassInterface
         $universalExtensions = [];
         $targets = [];
 
-        foreach ($container->findTaggedServiceIds('sonata.admin.extension') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('vivace.admin.extension') as $id => $tags) {
             $adminExtension = $container->getDefinition($id);
 
             // Trim possible parameter delimiters ("%") from the class name.
@@ -99,7 +102,7 @@ final class ExtensionCompilerPass implements CompilerPassInterface
         /**
          * @phpstan-var ExtensionMap $extensionConfig
          */
-        $extensionConfig = $container->getParameter('sonata.admin.extension.map');
+        $extensionConfig = $container->getParameter('vivace.admin.extension.map');
         $extensionMap = $this->flattenExtensionConfiguration($extensionConfig);
 
         foreach ($container->findTaggedServiceIds(TaggedAdminInterface::ADMIN_TAG) as $id => $tags) {

@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Functional\Action;
+namespace Vivace\AdminBundle\Tests\Functional\Action;
 
 use PHPUnit\Framework\Assert;
 use PHPUnit\Framework\Attributes\DataProvider;
@@ -40,7 +43,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('foo_editor');
         $client->request(Request::METHOD_GET, '/admin/core/get-short-object-description.json', [
-            '_sonata_admin' => 'sonata_bar_admin',
+            '_vivace_admin' => 'vivace_bar_admin',
             'objectId' => 'test_id',
         ]);
 
@@ -55,7 +58,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs($username);
         $client->request(Request::METHOD_GET, '/admin/core/get-short-object-description.json', [
-            '_sonata_admin' => 'sonata_bar_admin',
+            '_vivace_admin' => 'vivace_bar_admin',
             'objectId' => 'test_id',
         ]);
 
@@ -77,7 +80,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('bar_creator');
         $client->request(Request::METHOD_GET, '/admin/core/get-short-object-description.json', [
-            '_sonata_admin' => 'sonata_bar_admin',
+            '_vivace_admin' => 'vivace_bar_admin',
             'objectId' => 'test_id',
         ]);
 
@@ -88,7 +91,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('bar_viewer');
         $client->request(Request::METHOD_GET, '/admin/core/get-form-field-element', [
-            '_sonata_admin' => 'sonata_foo_admin',
+            '_vivace_admin' => 'vivace_foo_admin',
             'objectId' => 'test_id',
             'uniqid' => self::UNIQID,
             'elementId' => self::UNIQID.'_name',
@@ -101,7 +104,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('foo_editor');
         $client->request(Request::METHOD_GET, '/admin/core/get-form-field-element', [
-            '_sonata_admin' => 'sonata_foo_admin',
+            '_vivace_admin' => 'vivace_foo_admin',
             'objectId' => 'test_id',
             'uniqid' => self::UNIQID,
             'elementId' => self::UNIQID.'_name',
@@ -115,7 +118,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('bar_viewer');
         $client->request(Request::METHOD_POST, '/admin/core/append-form-field-element?'.http_build_query([
-            '_sonata_admin' => 'sonata_foo_admin',
+            '_vivace_admin' => 'vivace_foo_admin',
             'objectId' => 'test_id',
             'uniqid' => self::UNIQID,
             'elementId' => self::UNIQID.'_collection',
@@ -142,7 +145,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('foo_editor');
         $client->request(Request::METHOD_GET, '/admin/core/get-form-field-element', [
-            '_sonata_admin' => 'sonata_foo_admin',
+            '_vivace_admin' => 'vivace_foo_admin',
             'uniqid' => self::UNIQID,
             'elementId' => self::UNIQID.'_name',
         ]);
@@ -154,7 +157,7 @@ final class HelperActionAccessTest extends WebTestCase
     {
         $client = self::createClientAs('bar_viewer');
         $client->request(Request::METHOD_GET, '/admin/core/get-form-field-element', [
-            '_sonata_admin' => 'sonata_foo_admin',
+            '_vivace_admin' => 'vivace_foo_admin',
             'uniqid' => self::UNIQID,
             'elementId' => self::UNIQID.'_name',
         ]);

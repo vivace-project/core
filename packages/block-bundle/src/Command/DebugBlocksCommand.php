@@ -3,18 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Command;
+namespace Vivace\BlockBundle\Command;
 
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\EditableBlockService;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputInterface;
@@ -22,8 +23,10 @@ use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\Console\Output\OutputInterface;
 use Symfony\Component\OptionsResolver\Exception\MissingOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\EditableBlockService;
 
-#[AsCommand(name: 'debug:sonata:block', description: 'Debug all blocks available, show default settings of each block')]
+#[AsCommand(name: 'debug:vivace:block', description: 'Debug all blocks available, show default settings of each block')]
 final class DebugBlocksCommand extends Command
 {
     public function __construct(private BlockServiceManagerInterface $blockManager)

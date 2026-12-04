@@ -1,13 +1,16 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-.sonata-tree {
+.vivace-tree {
   list-style: none;
   margin-left: 15px;
   margin-right: 15px;
@@ -21,7 +24,7 @@
   }
 }
 
-.sonata-tree__item {
+.vivace-tree__item {
   background: #fff;
   border: 1px solid #ddd;
   border-radius: 2px;
@@ -93,11 +96,11 @@
   }
 }
 
-.sonata-tree__item__is-hybrid {
+.vivace-tree__item__is-hybrid {
   margin-right: 5px;
 }
 
-.sonata-tree__item__edit {
+.vivace-tree__item__edit {
   font-weight: bold;
 
   &:hover {
@@ -108,14 +111,14 @@
 /**
  * Smaller tree
  */
-.sonata-tree--small {
+.vivace-tree--small {
   margin-left: 0;
 
-  .sonata-tree__item__edit {
+  .vivace-tree__item__edit {
     font-size: 12px;
   }
 
-  .sonata-tree__item {
+  .vivace-tree__item {
     padding: 3px 15px 4px 5px;
 
     .fa-caret-right {
@@ -127,12 +130,12 @@
 /**
  * Toggleable tree
  */
-.sonata-tree--toggleable {
+.vivace-tree--toggleable {
   li > ul {
     display: none;
   }
 
-  .sonata-tree__item {
+  .vivace-tree__item {
     margin-left: 20px;
 
     .fa-caret-right {

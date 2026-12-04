@@ -3,29 +3,32 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Type;
+namespace Vivace\AdminBundle\Tests\Form\Type;
 
 use Doctrine\Common\Collections\ArrayCollection;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Extension\Field\Type\FormTypeFieldExtension;
-use Sonata\AdminBundle\Form\Type\AdminType;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\Foo;
-use Sonata\AdminBundle\Tests\Fixtures\TestExtension;
 use Symfony\Component\Form\FormExtensionInterface;
 use Symfony\Component\Form\FormTypeGuesserInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\Exception\NoSuchPropertyException;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Extension\Field\Type\FormTypeFieldExtension;
+use Vivace\AdminBundle\Form\Type\AdminType;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\Foo;
+use Vivace\AdminBundle\Tests\Fixtures\TestExtension;
 
 final class AdminTypeTest extends TypeTestCase
 {
@@ -51,8 +54,8 @@ final class AdminTypeTest extends TypeTestCase
         static::assertSame('link_add', $options['btn_add']);
         static::assertSame('link_list', $options['btn_list']);
         static::assertSame('link_delete', $options['btn_delete']);
-        static::assertSame('SonataAdminBundle', $options['btn_catalogue']);
-        static::assertSame('SonataAdminBundle', $options['btn_translation_domain']);
+        static::assertSame('VivaceAdminBundle', $options['btn_catalogue']);
+        static::assertSame('VivaceAdminBundle', $options['btn_translation_domain']);
     }
 
     public function testSubmitValidData(): void
@@ -93,7 +96,7 @@ final class AdminTypeTest extends TypeTestCase
             AdminType::class,
             null,
             [
-                'sonata_field_description' => $field,
+                'vivace_field_description' => $field,
             ]
         );
         $form->submit($formData);
@@ -135,7 +138,7 @@ final class AdminTypeTest extends TypeTestCase
 
         try {
             $this->adminType->buildForm($this->builder, [
-                'sonata_field_description' => $field,
+                'vivace_field_description' => $field,
                 'delete' => false, // not needed
                 'property_path' => 'bar', // actual test case
             ]);
@@ -177,7 +180,7 @@ final class AdminTypeTest extends TypeTestCase
 
         try {
             $this->adminType->buildForm($this->builder, [
-                'sonata_field_description' => $field,
+                'vivace_field_description' => $field,
                 'delete' => false, // not needed
                 'property_path' => '[0]', // actual test case
             ]);
@@ -236,7 +239,7 @@ final class AdminTypeTest extends TypeTestCase
 
         try {
             $this->adminType->buildForm($this->builder, [
-                'sonata_field_description' => $field,
+                'vivace_field_description' => $field,
                 'delete' => false, // not needed
                 'property_path' => '[0]', // actual test case
                 'collection_by_reference' => false,
@@ -302,7 +305,7 @@ final class AdminTypeTest extends TypeTestCase
 
         try {
             $this->adminType->buildForm($this->builder, [
-                'sonata_field_description' => $field,
+                'vivace_field_description' => $field,
                 'delete' => false, // not needed
                 'property_path' => '[0]', // actual test case
                 'collection_by_reference' => true,

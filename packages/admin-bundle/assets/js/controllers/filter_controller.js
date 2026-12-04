@@ -1,10 +1,13 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 import qs from 'qs';
@@ -13,7 +16,7 @@ import { controlReset, controlValue, convertQueryStringToObject } from '../core/
 
 export default class extends Controller {
   static targets = ['form', 'group', 'advanced', 'submitter'];
-  static outlets = ['sonata-filter-list'];
+  static outlets = ['vivace-filter-list'];
   static values = {
     defaultValues: Object,
   };
@@ -92,7 +95,7 @@ export default class extends Controller {
 
   hideFilter({ params }) {
     this.toggleFilter(params.id, false);
-    this.sonataFilterListOutlet.disable(params.id);
+    this.vivaceFilterListOutlet.disable(params.id);
   }
 
   get visibleGroups() {

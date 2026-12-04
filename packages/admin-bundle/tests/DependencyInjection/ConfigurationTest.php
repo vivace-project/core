@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection;
+namespace Vivace\AdminBundle\Tests\DependencyInjection;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\DependencyInjection\Configuration;
-use Sonata\AdminBundle\Tests\Fixtures\Controller\FooAdminController;
 use Symfony\Component\Config\Definition\Exception\InvalidConfigurationException;
 use Symfony\Component\Config\Definition\Exception\InvalidTypeException;
 use Symfony\Component\Config\Definition\Processor;
+use Vivace\AdminBundle\DependencyInjection\Configuration;
+use Vivace\AdminBundle\Tests\Fixtures\Controller\FooAdminController;
 
 final class ConfigurationTest extends TestCase
 {
@@ -33,9 +36,9 @@ final class ConfigurationTest extends TestCase
         static::assertTrue($config['options']['confirm_exit']);
         static::assertFalse($config['options']['js_debug']);
         static::assertTrue($config['options']['use_icheck']);
-        static::assertSame('bundles/sonataadmin/images/default_mosaic_image.png', $config['options']['mosaic_background']);
+        static::assertSame('bundles/vivaceadmin/images/default_mosaic_image.png', $config['options']['mosaic_background']);
         static::assertSame('default', $config['options']['default_group']);
-        static::assertSame('SonataAdminBundle', $config['options']['default_label_catalogue']);
+        static::assertSame('VivaceAdminBundle', $config['options']['default_label_catalogue']);
         static::assertNull($config['options']['default_translation_domain']);
         static::assertSame('fas fa-folder', $config['options']['default_icon']);
         static::assertSame(['fa', 'fas', 'far', 'fab', 'fal', 'fad'], $config['options']['icon_prefixes']);
@@ -314,9 +317,9 @@ final class ConfigurationTest extends TestCase
         $config = $this->process([[]]);
 
         static::assertIsArray($config['security']);
-        // NEXT_MAJOR: Expect 'sonata.admin.security.handler.role'.
+        // NEXT_MAJOR: Expect 'vivace.admin.security.handler.role'.
         static::assertNull($config['security']['handler']);
-        static::assertSame('ROLE_SONATA_ADMIN', $config['security']['role_admin']);
+        static::assertSame('ROLE_VIVACE_ADMIN', $config['security']['role_admin']);
         static::assertSame('ROLE_SUPER_ADMIN', $config['security']['role_super_admin']);
     }
 
@@ -356,13 +359,13 @@ final class ConfigurationTest extends TestCase
         ]]);
 
         static::assertSame([
-            ['path' => 'foo.css', 'package_name' => 'sonata_admin'],
+            ['path' => 'foo.css', 'package_name' => 'vivace_admin'],
             ['path' => 'bar.css', 'package_name' => 'pkg'],
             ['path' => 'baz.css', 'package_name' => null],
         ], $config['assets']['extra_stylesheets']);
 
         static::assertSame([
-            ['path' => 'foo.js', 'package_name' => 'sonata_admin'],
+            ['path' => 'foo.js', 'package_name' => 'vivace_admin'],
             ['path' => 'bar.js', 'package_name' => 'pkg'],
             ['path' => 'baz.js', 'package_name' => null],
         ], $config['assets']['extra_javascripts']);
@@ -417,7 +420,7 @@ final class ConfigurationTest extends TestCase
     {
         $config = $this->process([]);
 
-        static::assertSame('sonata.admin.controller.crud', $config['default_controller']);
+        static::assertSame('vivace.admin.controller.crud', $config['default_controller']);
     }
 
     public function testSettingDefaultController(): void

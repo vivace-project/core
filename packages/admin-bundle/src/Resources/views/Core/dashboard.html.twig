@@ -1,17 +1,20 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
 {% extends base_template %}
 
-{% block title %}{{ 'title_dashboard'|trans({}, 'SonataAdminBundle') }}{% endblock %}
+{% block title %}{{ 'title_dashboard'|trans({}, 'VivaceAdminBundle') }}{% endblock %}
 {% block breadcrumb %}{% endblock %}
 {% block content %}
 
@@ -50,14 +53,14 @@ file that was distributed with this source code.
         {% endif %}
     {% endfor %}
 
-    {{ sonata_block_render_event('sonata.admin.dashboard.top') }}
+    {{ vivace_block_render_event('vivace.admin.dashboard.top') }}
 
     {% if has_top %}
         <div class="row">
             {% for block in blocks.top %}
                 {% if block.roles|length == 0 or is_granted_affirmative(block.roles) %}
                     <div class="{{ block.class }}">
-                        {{ sonata_block_render({ 'type': block.type, 'settings': block.settings}) }}
+                        {{ vivace_block_render({ 'type': block.type, 'settings': block.settings}) }}
                     </div>
                 {% endif %}
             {% endfor %}
@@ -85,7 +88,7 @@ file that was distributed with this source code.
         <div class="col-md-{{ width_left }}">
             {% for block in blocks.left %}
                 {% if block.roles|length == 0 or is_granted_affirmative(block.roles) %}
-                    {{ sonata_block_render({ 'type': block.type, 'settings': block.settings}) }}
+                    {{ vivace_block_render({ 'type': block.type, 'settings': block.settings}) }}
                 {% endif %}
             {% endfor %}
         </div>
@@ -95,7 +98,7 @@ file that was distributed with this source code.
             <div class="col-md-{{ width_center }}">
                 {% for block in blocks.center %}
                     {% if block.roles|length == 0 or is_granted_affirmative(block.roles) %}
-                        {{ sonata_block_render({ 'type': block.type, 'settings': block.settings}) }}
+                        {{ vivace_block_render({ 'type': block.type, 'settings': block.settings}) }}
                     {% endif %}
                 {% endfor %}
             </div>
@@ -106,7 +109,7 @@ file that was distributed with this source code.
          <div class="col-md-{{ width_right }}">
             {% for block in blocks.right %}
                 {% if block.roles|length == 0 or is_granted_affirmative(block.roles) %}
-                    {{ sonata_block_render({ 'type': block.type, 'settings': block.settings}) }}
+                    {{ vivace_block_render({ 'type': block.type, 'settings': block.settings}) }}
                 {% endif %}
             {% endfor %}
         </div>
@@ -118,13 +121,13 @@ file that was distributed with this source code.
             {% for block in blocks.bottom %}
                 {% if block.roles|length == 0 or is_granted_affirmative(block.roles) %}
                     <div class="{{ block.class }}">
-                        {{ sonata_block_render({ 'type': block.type, 'settings': block.settings}) }}
+                        {{ vivace_block_render({ 'type': block.type, 'settings': block.settings}) }}
                     </div>
                 {% endif %}
             {% endfor %}
         </div>
     {% endif %}
 
-    {{ sonata_block_render_event('sonata.admin.dashboard.bottom') }}
+    {{ vivace_block_render_event('vivace.admin.dashboard.bottom') }}
 
 {% endblock %}

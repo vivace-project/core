@@ -3,39 +3,20 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin;
+namespace Vivace\AdminBundle\Admin;
 
 use Knp\Menu\ItemInterface;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\DatagridMapper;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\DependencyInjection\Admin\AbstractTaggedAdmin;
-use Sonata\AdminBundle\Exception\AdminClassNotFoundException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Form\Type\ModelHiddenType;
-use Sonata\AdminBundle\Manipulator\ObjectManipulator;
-use Sonata\AdminBundle\Model\ProxyResolverInterface;
-use Sonata\AdminBundle\Object\Metadata;
-use Sonata\AdminBundle\Object\MetadataInterface;
-use Sonata\AdminBundle\Route\RouteCollection;
-use Sonata\AdminBundle\Route\RouteCollectionInterface;
-use Sonata\AdminBundle\Security\Acl\Permission\AdminPermissionMap;
-use Sonata\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
-use Sonata\AdminBundle\Show\ShowMapper;
-use Sonata\AdminBundle\Util\Instantiator;
-use Sonata\AdminBundle\Util\ParametersManipulator;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormEvent;
@@ -48,6 +29,28 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface as RoutingUrlGener
 use Symfony\Component\Security\Acl\Domain\ObjectIdentity;
 use Symfony\Component\Security\Acl\Model\DomainObjectInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\DatagridMapper;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\DependencyInjection\Admin\AbstractTaggedAdmin;
+use Vivace\AdminBundle\Exception\AdminClassNotFoundException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Form\Type\ModelHiddenType;
+use Vivace\AdminBundle\Manipulator\ObjectManipulator;
+use Vivace\AdminBundle\Model\ProxyResolverInterface;
+use Vivace\AdminBundle\Object\Metadata;
+use Vivace\AdminBundle\Object\MetadataInterface;
+use Vivace\AdminBundle\Route\RouteCollection;
+use Vivace\AdminBundle\Route\RouteCollectionInterface;
+use Vivace\AdminBundle\Security\Acl\Permission\AdminPermissionMap;
+use Vivace\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
+use Vivace\AdminBundle\Show\ShowMapper;
+use Vivace\AdminBundle\Util\Instantiator;
+use Vivace\AdminBundle\Util\ParametersManipulator;
 
 if (interface_exists(DomainObjectInterface::class)) {
     /**
@@ -126,7 +129,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     private const DEFAULT_LIST_PER_PAGE_OPTIONS = [10, 25, 50, 100, 250];
 
     /**
-     * @deprecated since sonata-project/admin-bundle 4.15, will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle 4.15, will be removed in 5.0.
      *
      * The base route name used to generate the routing information.
      *
@@ -135,7 +138,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     protected $baseRouteName;
 
     /**
-     * @deprecated since sonata-project/admin-bundle 4.15, will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle 4.15, will be removed in 5.0.
      *
      * The base route pattern used to generate the routing information.
      *
@@ -706,7 +709,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         if ($this->hasRoute('delete') && $this->hasAccess('delete')) {
             $actions['delete'] = [
                 'label' => 'action_delete',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'ask_confirmation' => true, // by default always true
             ];
         }
@@ -1533,7 +1536,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         /**
          * NEXT_MAJOR: Remove those lines and uncomment the last one.
          */
-        $permissionShow = $this->getPermissionsShow(self::CONTEXT_DASHBOARD, 'sonata_deprecation_mute');
+        $permissionShow = $this->getPermissionsShow(self::CONTEXT_DASHBOARD, 'vivace_deprecation_mute');
         $permission = 1 === \count($permissionShow) ? reset($permissionShow) : $permissionShow;
 
         return $this->isGranted($permission);
@@ -1543,19 +1546,19 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use showInDashboard instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use showInDashboard instead
      */
     final public function showIn(string $context): bool
     {
-        if ('sonata_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
+        if ('vivace_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
             @trigger_error(\sprintf(
-                'The "%s()" method is deprecated since sonata-project/admin-bundle version 4.7 and will be'
+                'The "%s()" method is deprecated since vivace-project/admin-bundle version 4.7 and will be'
                 .' removed in 5.0 version. Use showInDashboard() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
         }
 
-        $permissionShow = $this->getPermissionsShow($context, 'sonata_deprecation_mute');
+        $permissionShow = $this->getPermissionsShow($context, 'vivace_deprecation_mute');
         // Avoid isGranted deprecation if there is only one permission show.
         $permission = 1 === \count($permissionShow) ? reset($permissionShow) : $permissionShow;
 
@@ -1572,7 +1575,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         if (\is_array($name)) {
             @trigger_error(
                 \sprintf(
-                    'Passing an array as argument 1 of "%s()" is deprecated since sonata-project/admin-bundle 4.6'
+                    'Passing an array as argument 1 of "%s()" is deprecated since vivace-project/admin-bundle 4.6'
                     .' and will throw an error in 5.0. You MUST pass a string instead.',
                     __METHOD__
                 ),
@@ -1804,7 +1807,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         if ($this->hasRoute('create') && $this->hasAccess('create')) {
             $actions['create'] = [
                 'label' => 'link_add',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'template' => $this->getTemplateRegistry()->getTemplate('action_create'),
                 'url' => $this->generateUrl('create'),
                 'icon' => 'fas fa-plus-circle',
@@ -1814,7 +1817,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         if ($this->hasRoute('list') && $this->hasAccess('list')) {
             $actions['list'] = [
                 'label' => 'link_list',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'url' => $this->generateUrl('list'),
                 'icon' => 'fas fa-list',
             ];
@@ -1852,7 +1855,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         // NEXT_MAJOR: Remove this code
         if (null !== $this->baseRoutePattern) {
             @trigger_error(\sprintf(
-                'Overriding the baseRoutePattern property is deprecated since sonata-project/admin-bundle 4.15.'
+                'Overriding the baseRoutePattern property is deprecated since vivace-project/admin-bundle 4.15.'
                 .' You MUST override the method %s() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
@@ -1886,7 +1889,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         // NEXT_MAJOR: Remove this code
         if (null !== $this->baseRouteName) {
             @trigger_error(\sprintf(
-                'Overriding the baseRouteName property is deprecated since sonata-project/admin-bundle 4.15.'
+                'Overriding the baseRouteName property is deprecated since vivace-project/admin-bundle 4.15.'
                 .' You MUST override the method %s() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
@@ -2224,15 +2227,15 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
      *
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7
+     * @deprecated since vivace-project/admin-bundle version 4.7
      *
      * @return string[]
      */
     protected function getPermissionsShow(string $context): array
     {
-        if ('sonata_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
+        if ('vivace_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
             @trigger_error(\sprintf(
-                'The "%s()" method is deprecated since sonata-project/admin-bundle version 4.7 and will be'
+                'The "%s()" method is deprecated since vivace-project/admin-bundle version 4.7 and will be'
                 .' removed in 5.0 version.',
                 __METHOD__
             ), \E_USER_DEPRECATED);

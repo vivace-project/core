@@ -3,24 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Admin;
+namespace Vivace\AdminBundle\Tests\Admin;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminHelper;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\Bar;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\Foo;
 use Symfony\Component\EventDispatcher\EventDispatcherInterface;
 use Symfony\Component\Form\DataMapperInterface;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
@@ -30,6 +28,11 @@ use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Vivace\AdminBundle\Admin\AdminHelper;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\Bar;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\Foo;
 
 final class AdminHelperTest extends TestCase
 {
@@ -236,7 +239,7 @@ final class AdminHelperTest extends TestCase
         $eventDispatcher = static::createStub(EventDispatcherInterface::class);
         $formBuilder = new FormBuilder('test', $foo::class, $eventDispatcher, $formFactory);
         $childFormBuilder = new FormBuilder('bar', \stdClass::class, $eventDispatcher, $formFactory, [
-            'sonata_field_description' => $fieldDescription,
+            'vivace_field_description' => $fieldDescription,
         ]);
         $childFormBuilder->setCompound(true);
         $childFormBuilder->setDataMapper($dataMapper);
@@ -773,19 +776,19 @@ final class AdminHelperTest extends TestCase
         $eventDispatcher = static::createStub(EventDispatcherInterface::class);
 
         $collectionFormBuilder = new FormBuilder('collection', null, $eventDispatcher, $formFactory, [
-            'sonata_field_description' => $collectionFieldDescription,
+            'vivace_field_description' => $collectionFieldDescription,
         ]);
         $collectionFormBuilder->setCompound(true);
         $collectionFormBuilder->setDataMapper($dataMapper);
 
         $childCollectionFormBuilder = new FormBuilder('collection', null, $eventDispatcher, $formFactory, [
-            'sonata_field_description' => $subObjectCollectionFieldDescription,
+            'vivace_field_description' => $subObjectCollectionFieldDescription,
         ]);
         $childCollectionFormBuilder->setCompound(true);
         $childCollectionFormBuilder->setDataMapper($dataMapper);
 
         $childFormBuilder = new FormBuilder('sub_object', $subObject::class, $eventDispatcher, $formFactory, [
-            'sonata_field_description' => $subObjectFieldDescription,
+            'vivace_field_description' => $subObjectFieldDescription,
         ]);
         $childFormBuilder->setCompound(true);
         $childFormBuilder->setDataMapper($dataMapper);

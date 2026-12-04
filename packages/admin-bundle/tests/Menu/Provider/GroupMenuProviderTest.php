@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Menu\Provider;
+namespace Vivace\AdminBundle\Tests\Menu\Provider;
 
 use Knp\Menu\Integration\Symfony\RoutingExtension;
 use Knp\Menu\ItemInterface;
@@ -20,12 +23,12 @@ use Knp\Menu\MenuItem;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Menu\Provider\GroupMenuProvider;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Menu\Provider\GroupMenuProvider;
 
 /**
  * @phpstan-import-type Group from Pool
@@ -48,7 +51,7 @@ final class GroupMenuProviderTest extends TestCase
     protected function setUp(): void
     {
         $this->container = new Container();
-        $this->pool = new Pool($this->container, ['sonata_admin_foo_service', 'sonata_admin_absolute_url']);
+        $this->pool = new Pool($this->container, ['vivace_admin_foo_service', 'vivace_admin_absolute_url']);
         $this->checker = static::createStub(AuthorizationCheckerInterface::class);
 
         $this->factory = new MenuFactory();
@@ -59,7 +62,7 @@ final class GroupMenuProviderTest extends TestCase
             array $parameters = [],
             int $referenceType = UrlGeneratorInterface::ABSOLUTE_PATH,
         ): string => match ($referenceType) {
-            UrlGeneratorInterface::ABSOLUTE_URL => \sprintf('http://sonata-project/%s%s', $name, [] !== $parameters ? '?'.http_build_query($parameters) : ''),
+            UrlGeneratorInterface::ABSOLUTE_URL => \sprintf('http://vivace-project/%s%s', $name, [] !== $parameters ? '?'.http_build_query($parameters) : ''),
             UrlGeneratorInterface::ABSOLUTE_PATH => \sprintf('/%s%s', $name, [] !== $parameters ? '?'.http_build_query($parameters) : ''),
             default => throw new \InvalidArgumentException(\sprintf(
                 'Dummy router does not support the reference type "%s".',
@@ -74,7 +77,7 @@ final class GroupMenuProviderTest extends TestCase
 
     public function testGroupMenuProviderName(): void
     {
-        static::assertTrue($this->provider->has('sonata_group_menu'));
+        static::assertTrue($this->provider->has('vivace_group_menu'));
     }
 
     /**
@@ -83,7 +86,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('getAdminGroups')]
     public function testGetMenuProviderWithCheckerGrantedGroupRoles(array $adminGroups): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock());
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock());
 
         $this->checker
             ->method('isGranted')
@@ -112,7 +115,7 @@ final class GroupMenuProviderTest extends TestCase
 
         $extras = $item->getExtras();
         static::assertArrayHasKey('translation_domain', $extras);
-        static::assertSame('SonataAdminBundle', $extras['translation_domain']);
+        static::assertSame('VivaceAdminBundle', $extras['translation_domain']);
     }
 
     public function unanimousGrantCheckerMock(string $role): bool
@@ -207,7 +210,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('getAdminGroups')]
     public function testGetMenuProviderWithAdmin(array $adminGroups): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock());
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock());
 
         $this->checker
             ->method('isGranted')
@@ -236,21 +239,21 @@ final class GroupMenuProviderTest extends TestCase
 
         $extras = $item->getExtras();
         static::assertArrayHasKey('translation_domain', $extras);
-        static::assertSame('SonataAdminBundle', $extras['translation_domain']);
+        static::assertSame('VivaceAdminBundle', $extras['translation_domain']);
 
         static::assertInstanceOf(MenuItem::class, $menu['route_label']);
         $extras = $menu['route_label']->getExtras();
         static::assertArrayHasKey('translation_domain', $extras);
-        static::assertSame('SonataAdminBundle', $extras['translation_domain']);
+        static::assertSame('VivaceAdminBundle', $extras['translation_domain']);
 
-        static::assertSame('http://sonata-project/FooRoute?foo=bar', $menu['route_label']->getUri());
+        static::assertSame('http://vivace-project/FooRoute?foo=bar', $menu['route_label']->getUri());
         static::assertInstanceOf(MenuItem::class, $menu['relative_route']);
         static::assertSame('/FooRelativeRoute?baz=qux', $menu['relative_route']->getUri());
     }
 
     public function testGetMenuProviderWithItemIcons(): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock());
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock());
 
         $this->checker
             ->method('isGranted')
@@ -261,10 +264,10 @@ final class GroupMenuProviderTest extends TestCase
             'group' => [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_foo_service',
+                        'admin' => 'vivace_admin_foo_service',
                         'route_params' => [],
                         'route_absolute' => true,
                         'roles' => [],
@@ -305,7 +308,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('getAdminGroups')]
     public function testGetKnpMenuWithListRoute(array $adminGroups): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock(false));
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock(false));
 
         $this->checker
             ->method('isGranted')
@@ -331,7 +334,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('getAdminGroups')]
     public function testGetKnpMenuWithGrantedList(array $adminGroups): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock(true, false));
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock(true, false));
 
         $this->checker
             ->method('isGranted')
@@ -357,7 +360,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('provideGetMenuProviderOnTopOptionsCases')]
     public function testGetMenuProviderOnTopOptions(array $adminGroupsOnTopOption): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock(true, false));
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock(true, false));
 
         $menu = $this->provider->get(
             'providerFoo',
@@ -377,7 +380,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('getAdminGroups')]
     public function testGetMenuProviderKeepOpenOption(array $adminGroups): void
     {
-        $this->container->set('sonata_admin_foo_service', $this->getAdminMock());
+        $this->container->set('vivace_admin_foo_service', $this->getAdminMock());
 
         $this->checker
             ->method('isGranted')
@@ -404,7 +407,7 @@ final class GroupMenuProviderTest extends TestCase
     #[DataProvider('provideRootMenuItemUrlCases')]
     public function testRootMenuItemUrl(string $expectedUrl, array $item): void
     {
-        $this->container->set('sonata_admin_absolute_url', $this->getAdminMock());
+        $this->container->set('vivace_admin_absolute_url', $this->getAdminMock());
 
         $this->checker
             ->method('isGranted')
@@ -433,10 +436,10 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_foo_service',
+                        'admin' => 'vivace_admin_foo_service',
                         'label' => 'fooLabel',
                         'route' => 'FooServiceRoute',
                         'route_params' => [],
@@ -477,7 +480,7 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
                         'admin' => '',
@@ -522,7 +525,7 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
                         'admin' => '',
@@ -573,7 +576,7 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo1',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
                         'admin' => '',
@@ -593,7 +596,7 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo2',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
                         'admin' => '',
@@ -613,7 +616,7 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo3',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'items' => [
                     [
                         'admin' => '',
@@ -640,12 +643,12 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo_on_top',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'keep_open' => false,
                 'on_top' => true,
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_foo_service',
+                        'admin' => 'vivace_admin_foo_service',
                         'label' => 'fooLabel',
                         'route' => 'fakeRoute',
                         'route_absolute' => true,
@@ -664,16 +667,16 @@ final class GroupMenuProviderTest extends TestCase
     public static function provideRootMenuItemUrlCases(): iterable
     {
         yield 'absolute_url' => [
-            'http://sonata-project/list',
+            'http://vivace-project/list',
             [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'keep_open' => false,
                 'on_top' => false,
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_absolute_url',
+                        'admin' => 'vivace_admin_absolute_url',
                         'label' => 'fooLabel',
                         'roles' => ['foo'],
                         'route' => 'FooAbsoulteRoute',
@@ -690,12 +693,12 @@ final class GroupMenuProviderTest extends TestCase
             [
                 'label' => 'foo',
                 'icon' => '<i class="fas fa-edit"></i>',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'keep_open' => false,
                 'on_top' => false,
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_absolute_url',
+                        'admin' => 'vivace_admin_absolute_url',
                         'label' => 'fooLabel',
                         'roles' => ['foo'],
                         'route' => 'FooAbsolutePath',
@@ -745,7 +748,7 @@ final class GroupMenuProviderTest extends TestCase
 
         $admin
             ->method('getTranslationDomain')
-            ->willReturn('SonataAdminBundle');
+            ->willReturn('VivaceAdminBundle');
 
         return $admin;
     }

@@ -3,28 +3,31 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Util;
+namespace Vivace\AdminORMBundle\Tests\Util;
 
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\ORM\Tools\Pagination\CountWalker;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\Address;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\Author;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\Item;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\ProductAttribute;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\TestEntityManagerFactory;
-use Sonata\DoctrineORMAdminBundle\Util\SmartPaginatorFactory;
+use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminORMBundle\Tests\App\Entity\Address;
+use Vivace\AdminORMBundle\Tests\App\Entity\Author;
+use Vivace\AdminORMBundle\Tests\App\Entity\Item;
+use Vivace\AdminORMBundle\Tests\App\Entity\ProductAttribute;
+use Vivace\AdminORMBundle\Tests\Fixtures\TestEntityManagerFactory;
+use Vivace\AdminORMBundle\Util\SmartPaginatorFactory;
 
 final class SmartPaginatorFactoryTest extends TestCase
 {

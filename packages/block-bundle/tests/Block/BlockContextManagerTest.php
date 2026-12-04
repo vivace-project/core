@@ -3,28 +3,31 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests\Block;
+namespace Vivace\BlockBundle\Tests\Block;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
 use Psr\Log\LoggerInterface;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Block\BlockContextManager;
-use Sonata\BlockBundle\Block\BlockLoaderInterface;
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\AbstractBlockService;
-use Sonata\BlockBundle\Model\Block;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\BlockBundle\Tests\Fixtures\Block\__CG__\Sonata\BlockBundle\Model\Block as ProxyBlock;
-use Sonata\BlockBundle\Tests\Fixtures\Block\CustomBlock;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Block\BlockContextManager;
+use Vivace\BlockBundle\Block\BlockLoaderInterface;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\AbstractBlockService;
+use Vivace\BlockBundle\Model\Block;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\BlockBundle\Tests\Fixtures\Block\__CG__\Vivace\BlockBundle\Model\Block as ProxyBlock;
+use Vivace\BlockBundle\Tests\Fixtures\Block\CustomBlock;
 
 final class BlockContextManagerTest extends TestCase
 {

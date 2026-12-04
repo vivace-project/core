@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Datagrid;
+namespace Vivace\AdminORMBundle\Tests\Datagrid;
 
 use Doctrine\DBAL\Types\Type;
 use Doctrine\Deprecations\Deprecation;
@@ -20,11 +23,11 @@ use Doctrine\ORM\Query;
 use Doctrine\ORM\Tools\SchemaTool;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\DoctrineType\UuidType;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Entity\DoubleNameEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\Query\FooWalker;
-use Sonata\DoctrineORMAdminBundle\Tests\Fixtures\TestEntityManagerFactory;
+use Vivace\AdminORMBundle\Datagrid\ProxyQuery;
+use Vivace\AdminORMBundle\Tests\Fixtures\DoctrineType\UuidType;
+use Vivace\AdminORMBundle\Tests\Fixtures\Entity\DoubleNameEntity;
+use Vivace\AdminORMBundle\Tests\Fixtures\Query\FooWalker;
+use Vivace\AdminORMBundle\Tests\Fixtures\TestEntityManagerFactory;
 
 final class ProxyQueryTest extends TestCase
 {

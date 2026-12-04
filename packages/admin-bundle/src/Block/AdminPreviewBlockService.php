@@ -3,26 +3,29 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Block;
+namespace Vivace\AdminBundle\Block;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Block\Service\AbstractBlockService;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Block\Service\AbstractBlockService;
 
 /**
  * @author Javier Spagnoletti <phansys@gmail.com>
@@ -70,7 +73,7 @@ final class AdminPreviewBlockService extends AbstractBlockService
             'icon' => false,
             'limit' => 10,
             'code' => false,
-            'template' => '@SonataAdmin/Block/block_admin_preview.html.twig',
+            'template' => '@VivaceAdmin/Block/block_admin_preview.html.twig',
             'remove_list_fields' => [ListMapper::NAME_ACTIONS],
         ]);
     }

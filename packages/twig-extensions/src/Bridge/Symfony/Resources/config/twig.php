@@ -3,35 +3,38 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 namespace Symfony\Component\DependencyInjection\Loader\Configurator;
 
-use Sonata\Twig\Extension\FormTypeExtension;
-use Sonata\Twig\Extension\StatusExtension;
-use Sonata\Twig\Extension\StatusRuntime;
-use Sonata\Twig\Extension\TemplateExtension;
+use Vivace\Twig\Extension\FormTypeExtension;
+use Vivace\Twig\Extension\StatusExtension;
+use Vivace\Twig\Extension\StatusRuntime;
+use Vivace\Twig\Extension\TemplateExtension;
 
 return static function (ContainerConfigurator $containerConfigurator): void {
     $containerConfigurator->services()
 
-        ->set('sonata.twig.extension.wrapping', FormTypeExtension::class)
+        ->set('vivace.twig.extension.wrapping', FormTypeExtension::class)
             ->tag('twig.extension')
-            ->args([param('sonata.twig.form_type')])
+            ->args([param('vivace.twig.form_type')])
 
-        ->set('sonata.twig.status_runtime', StatusRuntime::class)
+        ->set('vivace.twig.status_runtime', StatusRuntime::class)
             ->tag('twig.runtime')
 
-        ->set('sonata.twig.status_extension', StatusExtension::class)
+        ->set('vivace.twig.status_extension', StatusExtension::class)
             ->tag('twig.extension')
 
-        ->set('sonata.twig.template_extension', TemplateExtension::class)
+        ->set('vivace.twig.template_extension', TemplateExtension::class)
             ->tag('twig.extension')
             ->args([param('kernel.debug')]);
 };

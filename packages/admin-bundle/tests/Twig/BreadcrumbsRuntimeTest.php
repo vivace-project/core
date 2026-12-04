@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Twig;
+namespace Vivace\AdminBundle\Tests\Twig;
 
 use Knp\Menu\ItemInterface;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\BreadcrumbsBuilderInterface;
-use Sonata\AdminBundle\Tests\Fixtures\StubFilesystemLoader;
-use Sonata\AdminBundle\Tests\Fixtures\StubTranslator;
-use Sonata\AdminBundle\Twig\BreadcrumbsRuntime;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
 use Twig\Environment;
 use Twig\Extra\String\StringExtension;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\BreadcrumbsBuilderInterface;
+use Vivace\AdminBundle\Tests\Fixtures\StubFilesystemLoader;
+use Vivace\AdminBundle\Tests\Fixtures\StubTranslator;
+use Vivace\AdminBundle\Twig\BreadcrumbsRuntime;
 
 final class BreadcrumbsRuntimeTest extends TestCase
 {
@@ -39,7 +42,7 @@ final class BreadcrumbsRuntimeTest extends TestCase
     protected function setUp(): void
     {
         $loader = new StubFilesystemLoader();
-        $loader->addPath(__DIR__.'/../../src/Resources/views/', 'SonataAdmin');
+        $loader->addPath(__DIR__.'/../../src/Resources/views/', 'VivaceAdmin');
 
         $this->environment = new Environment($loader, [
             'strict_variables' => true,
@@ -113,7 +116,7 @@ final class BreadcrumbsRuntimeTest extends TestCase
             ->willReturn('Label for item 2 with %parameter%');
         $item2
             ->method('getUri')
-            ->willReturn('https://sonata-project.org');
+            ->willReturn('https://vivace-project.org');
         $item2->expects(static::atLeastOnce())
             ->method('getExtra')
             ->willReturnMap([
@@ -139,7 +142,7 @@ final class BreadcrumbsRuntimeTest extends TestCase
         $expected =
             '<li><span>Label for item 1</span></li>'
             .'<li>'
-                .'<a href="https://sonata-project.org"> '
+                .'<a href="https://vivace-project.org"> '
                     .'[trans domain=custom_translation_domain]Label for item 2 with custom_parameter[/trans] '
                 .'</a>'
             .'</li>'

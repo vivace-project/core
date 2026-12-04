@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\DependencyInjection\Compiler;
 
-use Sonata\AdminBundle\Filter\FilterInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Reference;
+use Vivace\AdminBundle\Filter\FilterInterface;
 
 /**
  * @internal
@@ -29,14 +32,14 @@ final class AddFilterTypeCompilerPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->has('sonata.admin.builder.filter.factory')) {
+        if (!$container->has('vivace.admin.builder.filter.factory')) {
             return;
         }
 
-        $definition = $container->getDefinition('sonata.admin.builder.filter.factory');
+        $definition = $container->getDefinition('vivace.admin.builder.filter.factory');
         $services = [];
 
-        foreach ($container->findTaggedServiceIds('sonata.admin.filter.type') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('vivace.admin.filter.type') as $id => $tags) {
             $serviceDefinition = $container->getDefinition($id);
 
             $serviceDefinition->setShared(false);

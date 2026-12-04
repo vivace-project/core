@@ -1,8 +1,8 @@
 admin_area:
-    resource: '@SonataAdminBundle/Resources/config/routing/sonata_admin.php'
+    resource: '@VivaceAdminBundle/Resources/config/routing/vivace_admin.php'
     prefix: /admin
 
-_sonata_admin:
+_vivace_admin:
     resource: .
-    type: sonata_admin
+    type: vivace_admin
     prefix: /admin

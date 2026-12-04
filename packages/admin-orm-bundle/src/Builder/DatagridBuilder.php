@@ -3,33 +3,36 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Builder;
+namespace Vivace\AdminORMBundle\Builder;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\DatagridBuilderInterface;
-use Sonata\AdminBundle\Datagrid\Datagrid;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\PagerInterface;
-use Sonata\AdminBundle\Datagrid\SimplePager;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\FieldDescription\TypeGuesserInterface;
-use Sonata\AdminBundle\Filter\FilterFactoryInterface;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\DoctrineORMAdminBundle\Datagrid\Pager;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\DoctrineORMAdminBundle\Filter\ModelAutocompleteFilter;
-use Sonata\DoctrineORMAdminBundle\Filter\ModelFilter;
 use Symfony\Bridge\Doctrine\Form\Type\EntityType;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormFactoryInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\DatagridBuilderInterface;
+use Vivace\AdminBundle\Datagrid\Datagrid;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\PagerInterface;
+use Vivace\AdminBundle\Datagrid\SimplePager;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\FieldDescription\TypeGuesserInterface;
+use Vivace\AdminBundle\Filter\FilterFactoryInterface;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminORMBundle\Datagrid\Pager;
+use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminORMBundle\Filter\ModelAutocompleteFilter;
+use Vivace\AdminORMBundle\Filter\ModelFilter;
 
 /**
  * @phpstan-implements DatagridBuilderInterface<ProxyQueryInterface<object>>

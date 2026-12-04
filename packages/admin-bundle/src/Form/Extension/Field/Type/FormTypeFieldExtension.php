@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form\Extension\Field\Type;
+namespace Vivace\AdminBundle\Form\Extension\Field\Type;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Exception\NoValueException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
 use Symfony\Component\Form\AbstractTypeExtension;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -23,6 +23,9 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Exception\NoValueException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -44,7 +47,7 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
      */
     public function buildForm(FormBuilderInterface $builder, array $options): void
     {
-        $sonataAdmin = [
+        $vivaceAdmin = [
             'name' => false,
             'admin' => false,
             'value' => null,
@@ -55,23 +58,23 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
             'options' => $this->options,
         ];
 
-        $builder->setAttribute('sonata_admin_enabled', false);
+        $builder->setAttribute('vivace_admin_enabled', false);
 
-        if ($options['sonata_field_description'] instanceof FieldDescriptionInterface) {
-            $fieldDescription = $options['sonata_field_description'];
+        if ($options['vivace_field_description'] instanceof FieldDescriptionInterface) {
+            $fieldDescription = $options['vivace_field_description'];
 
-            $sonataAdmin['admin'] = $fieldDescription->getAdmin();
-            $sonataAdmin['field_description'] = $fieldDescription;
-            $sonataAdmin['name'] = $fieldDescription->getName();
-            $sonataAdmin['edit'] = $fieldDescription->getOption('edit', 'standard');
-            $sonataAdmin['inline'] = $fieldDescription->getOption('inline', 'natural');
-            $sonataAdmin['block_name'] = $fieldDescription->getOption('block_name', false);
-            $sonataAdmin['class'] = $this->getClass($builder);
+            $vivaceAdmin['admin'] = $fieldDescription->getAdmin();
+            $vivaceAdmin['field_description'] = $fieldDescription;
+            $vivaceAdmin['name'] = $fieldDescription->getName();
+            $vivaceAdmin['edit'] = $fieldDescription->getOption('edit', 'standard');
+            $vivaceAdmin['inline'] = $fieldDescription->getOption('inline', 'natural');
+            $vivaceAdmin['block_name'] = $fieldDescription->getOption('block_name', false);
+            $vivaceAdmin['class'] = $this->getClass($builder);
 
-            $builder->setAttribute('sonata_admin_enabled', true);
+            $builder->setAttribute('vivace_admin_enabled', true);
         }
 
-        $builder->setAttribute('sonata_admin', $sonataAdmin);
+        $builder->setAttribute('vivace_admin', $vivaceAdmin);
     }
 
     /**
@@ -79,21 +82,21 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
      */
     public function buildView(FormView $view, FormInterface $form, array $options): void
     {
-        $sonataAdmin = $form->getConfig()->getAttribute('sonata_admin');
+        $vivaceAdmin = $form->getConfig()->getAttribute('vivace_admin');
 
         /*
          * We have a child, so we need to upgrade block prefix
          */
         if (
             null !== $view->parent
-            && true === $view->parent->vars['sonata_admin_enabled']
-            && \is_array($sonataAdmin)
-            && false === $sonataAdmin['admin']
+            && true === $view->parent->vars['vivace_admin_enabled']
+            && \is_array($vivaceAdmin)
+            && false === $vivaceAdmin['admin']
         ) {
             $blockPrefixes = $view->vars['block_prefixes'] ?? [];
             \assert(\is_array($blockPrefixes));
 
-            $adminCode = $view->parent->vars['sonata_admin_code'] ?? '';
+            $adminCode = $view->parent->vars['vivace_admin_code'] ?? '';
             \assert(\is_string($adminCode));
 
             $baseName = str_replace('.', '_', $adminCode);
@@ -110,8 +113,8 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
             $blockPrefixes[] = \sprintf('%s_%s_%s_%s', $baseName, $baseType, $view->parent->vars['name'], $blockSuffix);
 
             $view->vars['block_prefixes'] = array_unique($blockPrefixes);
-            $view->vars['sonata_admin_enabled'] = true;
-            $view->vars['sonata_admin'] = [
+            $view->vars['vivace_admin_enabled'] = true;
+            $view->vars['vivace_admin'] = [
                 'admin' => false,
                 'field_description' => false,
                 'name' => false,
@@ -121,20 +124,20 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
                 'class' => false,
                 'options' => $this->options,
             ];
-            $view->vars['sonata_admin_code'] = $adminCode;
+            $view->vars['vivace_admin_code'] = $adminCode;
 
             return;
         }
 
         // avoid to add extra information not required by non admin field
-        if (\is_array($sonataAdmin) && true === $form->getConfig()->getAttribute('sonata_admin_enabled', true)) {
-            $sonataAdmin['value'] = $form->getData();
+        if (\is_array($vivaceAdmin) && true === $form->getConfig()->getAttribute('vivace_admin_enabled', true)) {
+            $vivaceAdmin['value'] = $form->getData();
 
             // add a new block types, so the Admin Form element can be tweaked based on the admin code
             $blockPrefixes = $view->vars['block_prefixes'] ?? [];
             \assert(\is_array($blockPrefixes));
 
-            $admin = $sonataAdmin['admin'];
+            $admin = $vivaceAdmin['admin'];
             \assert($admin instanceof AdminInterface);
 
             $baseName = str_replace('.', '_', $admin->getCode());
@@ -146,31 +149,31 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
             \assert(\is_string($blockSuffix));
 
             $blockPrefixes[] = \sprintf('%s_%s', $baseName, $baseType);
-            $blockPrefixes[] = \sprintf('%s_%s_%s', $baseName, $sonataAdmin['name'], $baseType);
-            $blockPrefixes[] = \sprintf('%s_%s_%s_%s', $baseName, $sonataAdmin['name'], $baseType, $blockSuffix);
+            $blockPrefixes[] = \sprintf('%s_%s_%s', $baseName, $vivaceAdmin['name'], $baseType);
+            $blockPrefixes[] = \sprintf('%s_%s_%s_%s', $baseName, $vivaceAdmin['name'], $baseType, $blockSuffix);
 
-            if (isset($sonataAdmin['block_name']) && false !== $sonataAdmin['block_name']) {
-                $blockPrefixes[] = $sonataAdmin['block_name'];
+            if (isset($vivaceAdmin['block_name']) && false !== $vivaceAdmin['block_name']) {
+                $blockPrefixes[] = $vivaceAdmin['block_name'];
             }
 
             $view->vars['block_prefixes'] = array_unique($blockPrefixes);
-            $view->vars['sonata_admin_enabled'] = true;
-            $view->vars['sonata_admin'] = $sonataAdmin;
-            $view->vars['sonata_admin_code'] = $admin->getCode();
-            $view->vars['sonata_admin_translation_domain'] = $admin->getTranslationDomain();
+            $view->vars['vivace_admin_enabled'] = true;
+            $view->vars['vivace_admin'] = $vivaceAdmin;
+            $view->vars['vivace_admin_code'] = $admin->getCode();
+            $view->vars['vivace_admin_translation_domain'] = $admin->getTranslationDomain();
 
             $attr = $view->vars['attr'];
 
-            if (!isset($attr['class']) && isset($sonataAdmin['class'])) {
-                $attr['class'] = $sonataAdmin['class'];
+            if (!isset($attr['class']) && isset($vivaceAdmin['class'])) {
+                $attr['class'] = $vivaceAdmin['class'];
             }
 
             $view->vars['attr'] = $attr;
         } else {
-            $view->vars['sonata_admin_enabled'] = false;
+            $view->vars['vivace_admin_enabled'] = false;
         }
 
-        $view->vars['sonata_admin'] = $sonataAdmin;
+        $view->vars['vivace_admin'] = $vivaceAdmin;
     }
 
     /**
@@ -186,8 +189,8 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
     public function configureOptions(OptionsResolver $resolver): void
     {
         $resolver->setDefaults([
-            'sonata_admin' => null,
-            'sonata_field_description' => null,
+            'vivace_admin' => null,
+            'vivace_field_description' => null,
 
             // be compatible with mopa if not installed, avoid generating an exception for invalid option
             'label_render' => true,
@@ -197,7 +200,7 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.3 and will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle version 4.3 and will be removed in 5.0.
      *
      * return the value related to FieldDescription, if the associated object does no
      * exists => a temporary one is created.
@@ -205,7 +208,7 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
     public function getValueFromFieldDescription(?object $object, FieldDescriptionInterface $fieldDescription): mixed
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 4.3 and will be removed in 5.0.',
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.3 and will be removed in 5.0.',
             __METHOD__
         ), \E_USER_DEPRECATED);
 

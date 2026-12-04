@@ -3,35 +3,21 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Controller;
+namespace Vivace\AdminBundle\Controller;
 
 use Psr\Log\LoggerInterface;
 use Psr\Log\NullLogger;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Bridge\Exporter\AdminExporter;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Exception\BadRequestParamHttpException;
-use Sonata\AdminBundle\Exception\LockException;
-use Sonata\AdminBundle\Exception\ModelManagerException;
-use Sonata\AdminBundle\Exception\ModelManagerThrowable;
-use Sonata\AdminBundle\Form\FormErrorIteratorToConstraintViolationList;
-use Sonata\AdminBundle\Model\AuditManagerInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Templating\TemplateRegistryInterface;
-use Sonata\AdminBundle\Util\AdminAclUserManagerInterface;
-use Sonata\AdminBundle\Util\AdminObjectAclData;
-use Sonata\AdminBundle\Util\AdminObjectAclManipulator;
-use Sonata\Exporter\ExporterInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormRenderer;
@@ -54,6 +40,23 @@ use Symfony\Component\Security\Csrf\CsrfTokenManagerInterface;
 use Symfony\Component\String\UnicodeString;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Bridge\Exporter\AdminExporter;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Exception\BadRequestParamHttpException;
+use Vivace\AdminBundle\Exception\LockException;
+use Vivace\AdminBundle\Exception\ModelManagerException;
+use Vivace\AdminBundle\Exception\ModelManagerThrowable;
+use Vivace\AdminBundle\Form\FormErrorIteratorToConstraintViolationList;
+use Vivace\AdminBundle\Model\AuditManagerInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Templating\TemplateRegistryInterface;
+use Vivace\AdminBundle\Util\AdminAclUserManagerInterface;
+use Vivace\AdminBundle\Util\AdminObjectAclData;
+use Vivace\AdminBundle\Util\AdminObjectAclManipulator;
+use Vivace\Exporter\ExporterInterface;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -83,13 +86,13 @@ class CRUDController extends AbstractController
     public static function getSubscribedServices(): array
     {
         return [
-            'sonata.admin.pool' => Pool::class,
-            'sonata.admin.audit.manager' => AuditManagerInterface::class,
-            'sonata.admin.object.manipulator.acl.admin' => '?'.AdminObjectAclManipulator::class,
-            'sonata.admin.request.fetcher' => AdminFetcherInterface::class,
-            'sonata.exporter.exporter' => '?'.ExporterInterface::class,
-            'sonata.admin.admin_exporter' => '?'.AdminExporter::class,
-            'sonata.admin.security.acl_user_manager' => '?'.AdminAclUserManagerInterface::class,
+            'vivace.admin.pool' => Pool::class,
+            'vivace.admin.audit.manager' => AuditManagerInterface::class,
+            'vivace.admin.object.manipulator.acl.admin' => '?'.AdminObjectAclManipulator::class,
+            'vivace.admin.request.fetcher' => AdminFetcherInterface::class,
+            'vivace.exporter.exporter' => '?'.ExporterInterface::class,
+            'vivace.admin.admin_exporter' => '?'.AdminExporter::class,
+            'vivace.admin.security.acl_user_manager' => '?'.AdminAclUserManagerInterface::class,
 
             'controller_resolver' => 'controller_resolver',
             'http_kernel' => HttpKernelInterface::class,
@@ -125,8 +128,8 @@ class CRUDController extends AbstractController
 
         $template = $this->templateRegistry->getTemplate('list');
 
-        if ($this->container->has('sonata.admin.admin_exporter')) {
-            $exporter = $this->container->get('sonata.admin.admin_exporter');
+        if ($this->container->has('vivace.admin.admin_exporter')) {
+            $exporter = $this->container->get('vivace.admin.admin_exporter');
             \assert($exporter instanceof AdminExporter);
             $exportFormats = $exporter->getAvailableFormats($this->admin);
         }
@@ -135,7 +138,7 @@ class CRUDController extends AbstractController
             'action' => 'list',
             'form' => $formView,
             'datagrid' => $datagrid,
-            'csrf_token' => $this->getCsrfToken('sonata.batch'),
+            'csrf_token' => $this->getCsrfToken('vivace.batch'),
             'export_formats' => $exportFormats ?? $this->admin->getExportFormats(),
         ]);
     }
@@ -158,22 +161,22 @@ class CRUDController extends AbstractController
         try {
             $modelManager->batchDelete($this->admin->getClass(), $query);
             $this->addFlash(
-                'sonata_flash_success',
-                $this->trans('flash_batch_delete_success', [], 'SonataAdminBundle')
+                'vivace_flash_success',
+                $this->trans('flash_batch_delete_success', [], 'VivaceAdminBundle')
             );
         } catch (ModelManagerException $e) {
             // NEXT_MAJOR: Remove this catch.
             $errorMessage = $this->handleModelManagerException($e);
             $this->addFlash(
-                'sonata_flash_error',
-                $errorMessage ?? $this->trans('flash_batch_delete_error', [], 'SonataAdminBundle')
+                'vivace_flash_error',
+                $errorMessage ?? $this->trans('flash_batch_delete_error', [], 'VivaceAdminBundle')
             );
         } catch (ModelManagerThrowable $e) {
             $errorMessage = $this->handleModelManagerThrowable($e);
 
             $this->addFlash(
-                'sonata_flash_error',
-                $errorMessage ?? $this->trans('flash_batch_delete_error', [], 'SonataAdminBundle')
+                'vivace_flash_error',
+                $errorMessage ?? $this->trans('flash_batch_delete_error', [], 'VivaceAdminBundle')
             );
         }
 
@@ -200,7 +203,7 @@ class CRUDController extends AbstractController
 
         if (\in_array($request->getMethod(), [Request::METHOD_POST, Request::METHOD_DELETE], true)) {
             // check the csrf token
-            $this->validateCsrfToken($request, 'sonata.delete');
+            $this->validateCsrfToken($request, 'vivace.delete');
 
             $objectName = $this->admin->toString($object);
 
@@ -212,11 +215,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_success',
+                    'vivace_flash_success',
                     $this->trans(
                         'flash_delete_success',
                         ['%name%' => $this->escapeHtml($objectName)],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             } catch (ModelManagerException $e) {
@@ -228,11 +231,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_error',
+                    'vivace_flash_error',
                     $errorMessage ?? $this->trans(
                         'flash_delete_error',
                         ['%name%' => $this->escapeHtml($objectName)],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             } catch (ModelManagerThrowable $e) {
@@ -243,11 +246,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_error',
+                    'vivace_flash_error',
                     $errorMessage ?? $this->trans(
                         'flash_delete_error',
                         ['%name%' => $this->escapeHtml($objectName)],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             } catch (LockException) {
@@ -258,11 +261,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_error',
+                    'vivace_flash_error',
                     $this->trans(
                         'flash_delete_error',
                         ['%name%' => $this->escapeHtml($objectName)],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             }
@@ -275,7 +278,7 @@ class CRUDController extends AbstractController
         return $this->renderWithExtraParams($template, [
             'object' => $object,
             'action' => 'delete',
-            'csrf_token' => $this->getCsrfToken('sonata.delete'),
+            'csrf_token' => $this->getCsrfToken('vivace.delete'),
         ]);
     }
 
@@ -325,11 +328,11 @@ class CRUDController extends AbstractController
                     }
 
                     $this->addFlash(
-                        'sonata_flash_success',
+                        'vivace_flash_success',
                         $this->trans(
                             'flash_edit_success',
                             ['%name%' => $this->escapeHtml($this->admin->toString($existingObject))],
-                            'SonataAdminBundle'
+                            'VivaceAdminBundle'
                         )
                     );
 
@@ -345,11 +348,11 @@ class CRUDController extends AbstractController
 
                     $isFormValid = false;
                 } catch (LockException) {
-                    $this->addFlash('sonata_flash_error', $this->trans('flash_lock_error', [
+                    $this->addFlash('vivace_flash_error', $this->trans('flash_lock_error', [
                         '%name%' => $this->escapeHtml($this->admin->toString($existingObject)),
                         '%link_start%' => \sprintf('<a href="%s">', $this->admin->generateObjectUrl('edit', $existingObject)),
                         '%link_end%' => '</a>',
-                    ], 'SonataAdminBundle'));
+                    ], 'VivaceAdminBundle'));
                 }
             }
 
@@ -360,11 +363,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_error',
+                    'vivace_flash_error',
                     $errorMessage ?? $this->trans(
                         'flash_edit_error',
                         ['%name%' => $this->escapeHtml($this->admin->toString($existingObject))],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             } elseif ($this->isPreviewRequested($request)) {
@@ -405,7 +408,7 @@ class CRUDController extends AbstractController
         }
 
         // check the csrf token
-        $this->validateCsrfToken($request, 'sonata.batch');
+        $this->validateCsrfToken($request, 'vivace.batch');
 
         $confirmation = BCHelper::getFromRequest($request, 'confirmation', false);
 
@@ -425,7 +428,7 @@ class CRUDController extends AbstractController
             $data = $forwardedRequest->request->all();
             $data['all_elements'] = $allElements;
 
-            unset($data['_sonata_csrf_token']);
+            unset($data['_vivace_csrf_token']);
         } else {
             if (!\is_string($encodedData)) {
                 throw new BadRequestParamHttpException('data', 'string', $encodedData);
@@ -461,9 +464,9 @@ class CRUDController extends AbstractController
         $isRelevantAction = \sprintf('batchAction%sIsRelevant', $camelizedAction);
 
         if (method_exists($this, $isRelevantAction)) {
-            // NEXT_MAJOR: Remove if above in sonata-project/admin-bundle 5.0
+            // NEXT_MAJOR: Remove if above in vivace-project/admin-bundle 5.0
             @trigger_error(\sprintf(
-                'The is relevant hook via "%s()" is deprecated since sonata-project/admin-bundle 4.12'
+                'The is relevant hook via "%s()" is deprecated since vivace-project/admin-bundle 4.12'
                 .' and will not be call in 5.0. Move the logic to your controller.',
                 $isRelevantAction,
             ), \E_USER_DEPRECATED);
@@ -481,8 +484,8 @@ class CRUDController extends AbstractController
 
         if (\is_string($nonRelevantMessage)) {
             $this->addFlash(
-                'sonata_flash_info',
-                $this->trans($nonRelevantMessage, [], 'SonataAdminBundle')
+                'vivace_flash_info',
+                $this->trans($nonRelevantMessage, [], 'VivaceAdminBundle')
             );
 
             return $this->redirectToList();
@@ -507,7 +510,7 @@ class CRUDController extends AbstractController
                 'datagrid' => $datagrid,
                 'form' => $formView,
                 'data' => $data,
-                'csrf_token' => $this->getCsrfToken('sonata.batch'),
+                'csrf_token' => $this->getCsrfToken('vivace.batch'),
             ]);
         }
 
@@ -529,8 +532,8 @@ class CRUDController extends AbstractController
                 $this->admin->getModelManager()->addIdentifiersToQuery($this->admin->getClass(), $query, $idx);
             } else {
                 $this->addFlash(
-                    'sonata_flash_info',
-                    $this->trans('flash_batch_no_elements_processed', [], 'SonataAdminBundle')
+                    'vivace_flash_info',
+                    $this->trans('flash_batch_no_elements_processed', [], 'VivaceAdminBundle')
                 );
 
                 return $this->redirectToList();
@@ -556,7 +559,7 @@ class CRUDController extends AbstractController
 
         if ($class->isAbstract()) {
             return $this->renderWithExtraParams(
-                '@SonataAdmin/CRUD/select_subclass.html.twig',
+                '@VivaceAdmin/CRUD/select_subclass.html.twig',
                 [
                     'action' => 'create',
                 ],
@@ -594,11 +597,11 @@ class CRUDController extends AbstractController
                     }
 
                     $this->addFlash(
-                        'sonata_flash_success',
+                        'vivace_flash_success',
                         $this->trans(
                             'flash_create_success',
                             ['%name%' => $this->escapeHtml($this->admin->toString($newObject))],
-                            'SonataAdminBundle'
+                            'VivaceAdminBundle'
                         )
                     );
 
@@ -623,11 +626,11 @@ class CRUDController extends AbstractController
                 }
 
                 $this->addFlash(
-                    'sonata_flash_error',
+                    'vivace_flash_error',
                     $errorMessage ?? $this->trans(
                         'flash_create_error',
                         ['%name%' => $this->escapeHtml($this->admin->toString($newObject))],
-                        'SonataAdminBundle'
+                        'VivaceAdminBundle'
                     )
                 );
             } elseif ($this->isPreviewRequested($request)) {
@@ -700,7 +703,7 @@ class CRUDController extends AbstractController
         $objectId = $this->admin->getNormalizedIdentifier($object);
         \assert(null !== $objectId);
 
-        $manager = $this->container->get('sonata.admin.audit.manager');
+        $manager = $this->container->get('vivace.admin.audit.manager');
         \assert($manager instanceof AuditManagerInterface);
 
         if (!$manager->hasReader($this->admin->getClass())) {
@@ -742,7 +745,7 @@ class CRUDController extends AbstractController
         $objectId = $this->admin->getNormalizedIdentifier($object);
         \assert(null !== $objectId);
 
-        $manager = $this->container->get('sonata.admin.audit.manager');
+        $manager = $this->container->get('vivace.admin.audit.manager');
         \assert($manager instanceof AuditManagerInterface);
 
         if (!$manager->hasReader($this->admin->getClass())) {
@@ -795,7 +798,7 @@ class CRUDController extends AbstractController
         $objectId = $this->admin->getNormalizedIdentifier($object);
         \assert(null !== $objectId);
 
-        $manager = $this->container->get('sonata.admin.audit.manager');
+        $manager = $this->container->get('vivace.admin.audit.manager');
         \assert($manager instanceof AuditManagerInterface);
 
         if (!$manager->hasReader($this->admin->getClass())) {
@@ -856,12 +859,12 @@ class CRUDController extends AbstractController
             throw new BadRequestParamHttpException('format', 'string', $format);
         }
 
-        $adminExporter = $this->container->get('sonata.admin.admin_exporter');
+        $adminExporter = $this->container->get('vivace.admin.admin_exporter');
         \assert($adminExporter instanceof AdminExporter);
         $allowedExportFormats = $adminExporter->getAvailableFormats($this->admin);
         $filename = $adminExporter->getExportFilename($this->admin, $format);
 
-        $exporter = $this->container->get('sonata.exporter.exporter');
+        $exporter = $this->container->get('vivace.exporter.exporter');
         \assert($exporter instanceof ExporterInterface);
 
         if (!\in_array($format, $allowedExportFormats, true)) {
@@ -903,7 +906,7 @@ class CRUDController extends AbstractController
         $aclUsers = $this->getAclUsers();
         $aclRoles = $this->getAclRoles();
 
-        $adminObjectAclManipulator = $this->container->get('sonata.admin.object.manipulator.acl.admin');
+        $adminObjectAclManipulator = $this->container->get('vivace.admin.object.manipulator.acl.admin');
         \assert($adminObjectAclManipulator instanceof AdminObjectAclManipulator);
 
         $adminObjectAclData = new AdminObjectAclData(
@@ -932,8 +935,8 @@ class CRUDController extends AbstractController
                 if ($form->isValid()) {
                     $adminObjectAclManipulator->$updateMethod($adminObjectAclData);
                     $this->addFlash(
-                        'sonata_flash_success',
-                        $this->trans('flash_acl_edit_success', [], 'SonataAdminBundle')
+                        'vivace_flash_success',
+                        $this->trans('flash_acl_edit_success', [], 'VivaceAdminBundle')
                     );
 
                     return new RedirectResponse($this->admin->generateObjectUrl('acl', $object));
@@ -961,7 +964,7 @@ class CRUDController extends AbstractController
      */
     final public function configureAdmin(Request $request): void
     {
-        $adminFetcher = $this->container->get('sonata.admin.request.fetcher');
+        $adminFetcher = $this->container->get('vivace.admin.request.fetcher');
         \assert($adminFetcher instanceof AdminFetcherInterface);
 
         /** @var AdminInterface<T> $admin */
@@ -1000,7 +1003,7 @@ class CRUDController extends AbstractController
      * @param string               $view       The view name
      * @param array<string, mixed> $parameters An array of parameters to pass to the view
      *
-     * @deprecated since sonata-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 4.x
      *
      *  NEXT_MAJOR: Remove this method
      */
@@ -1014,7 +1017,7 @@ class CRUDController extends AbstractController
      *
      * @return array<string, mixed>
      *
-     * @deprecated since sonata-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 4.x
      *
      * NEXT_MAJOR: Remove this method
      */
@@ -1067,7 +1070,7 @@ class CRUDController extends AbstractController
      *
      * @return string The template name
      *
-     * @deprecated since sonata-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 4.x
      *
      *  NEXT_MAJOR: Remove this method
      */
@@ -1097,7 +1100,7 @@ class CRUDController extends AbstractController
         }
 
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 3.107 and will be removed in 5.0.',
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 3.107 and will be removed in 5.0.',
             __METHOD__
         ), \E_USER_DEPRECATED);
 
@@ -1240,11 +1243,11 @@ class CRUDController extends AbstractController
      */
     protected function getAclUsers(): \Traversable
     {
-        if (!$this->container->has('sonata.admin.security.acl_user_manager')) {
+        if (!$this->container->has('vivace.admin.security.acl_user_manager')) {
             return new \ArrayIterator([]);
         }
 
-        $aclUserManager = $this->container->get('sonata.admin.security.acl_user_manager');
+        $aclUserManager = $this->container->get('vivace.admin.security.acl_user_manager');
         \assert($aclUserManager instanceof AdminAclUserManagerInterface);
         $aclUsers = $aclUserManager->findUsers();
 
@@ -1259,7 +1262,7 @@ class CRUDController extends AbstractController
         $aclRoles = [];
         $roleHierarchy = $this->getParameter('security.role_hierarchy.roles');
         \assert(\is_array($roleHierarchy));
-        $pool = $this->container->get('sonata.admin.pool');
+        $pool = $this->container->get('vivace.admin.pool');
         \assert($pool instanceof Pool);
 
         foreach ($pool->getAdminServiceCodes() as $code) {
@@ -1297,7 +1300,7 @@ class CRUDController extends AbstractController
             return;
         }
 
-        $token = BCHelper::getFromRequest($request, '_sonata_csrf_token');
+        $token = BCHelper::getFromRequest($request, '_vivace_csrf_token');
         $tokenManager = $this->container->get('security.csrf.token_manager');
         \assert($tokenManager instanceof CsrfTokenManagerInterface);
 

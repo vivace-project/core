@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Validator\Constraints;
+namespace Vivace\Form\Validator\Constraints;
 
 use Symfony\Component\Validator\Attribute\HasNamedArguments;
 use Symfony\Component\Validator\Constraint;
@@ -39,7 +42,7 @@ final class InlineConstraint extends Constraint
     ) {
         if (\is_array($service) || \is_array($options)) {
             trigger_deprecation(
-                'sonata-project/form-extensions',
+                'vivace-project/form-extensions',
                 '2.6.0',
                 'Passing an array of options to configure the "%s" constraint is deprecated. Use named arguments instead.',
                 self::class,
@@ -120,7 +123,7 @@ final class InlineConstraint extends Constraint
 
     public function validatedBy(): string
     {
-        return 'sonata.form.validator.inline';
+        return 'vivace.form.validator.inline';
     }
 
     public function isClosure(): bool

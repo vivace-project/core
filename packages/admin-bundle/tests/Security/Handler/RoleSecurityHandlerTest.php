@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Security\Handler;
+namespace Vivace\AdminBundle\Tests\Security\Handler;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
@@ -19,11 +22,11 @@ use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Security\Handler\RoleSecurityHandler;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationCredentialsNotFoundException;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Security\Handler\RoleSecurityHandler;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -261,20 +264,20 @@ final class RoleSecurityHandlerTest extends TestCase
     public function testCreateObjectSecurity(): void
     {
         $handler = $this->getRoleSecurityHandler('ROLE_FOO');
-        $handler->createObjectSecurity($this->getSonataAdminObject(), new \stdClass());
+        $handler->createObjectSecurity($this->getVivaceAdminObject(), new \stdClass());
     }
 
     #[DoesNotPerformAssertions]
     public function testDeleteObjectSecurity(): void
     {
         $handler = $this->getRoleSecurityHandler('ROLE_FOO');
-        $handler->deleteObjectSecurity($this->getSonataAdminObject(), new \stdClass());
+        $handler->deleteObjectSecurity($this->getVivaceAdminObject(), new \stdClass());
     }
 
     public function testBuildSecurityInformation(): void
     {
         $handler = $this->getRoleSecurityHandler('ROLE_FOO');
-        static::assertSame([], $handler->buildSecurityInformation($this->getSonataAdminObject()));
+        static::assertSame([], $handler->buildSecurityInformation($this->getVivaceAdminObject()));
     }
 
     /**
@@ -288,7 +291,7 @@ final class RoleSecurityHandlerTest extends TestCase
     /**
      * @return AdminInterface<object>&MockObject
      */
-    private function getSonataAdminObject(): AdminInterface
+    private function getVivaceAdminObject(): AdminInterface
     {
         return $this->createMock(AdminInterface::class);
     }

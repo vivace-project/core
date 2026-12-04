@@ -1,10 +1,13 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 // Any SCSS/CSS you require will output into a single css file (app.css in this case)
@@ -13,7 +16,7 @@ import '../scss/app.scss';
 // Require jQuery normally
 import $ from 'jquery';
 
-// jQuery scrollTo is not directly used in SonataAdmin
+// jQuery scrollTo is not directly used in VivaceAdmin
 // but it is used on SonataPage, SonataArticle and SonataDashboard
 import 'jquery.scrollto';
 
@@ -27,7 +30,7 @@ import 'jquery-form';
 // Boostrap 3 JavaScript for the X-editable library
 import 'x-editable/dist/bootstrap3-editable/js/bootstrap-editable';
 
-// Full version of Select2, needed because SonataAdmin needs
+// Full version of Select2, needed because VivaceAdmin needs
 // compat dropdownCss and it only comes on the full version
 import 'select2/dist/js/select2.full';
 import 'admin-lte';
@@ -37,7 +40,7 @@ import 'icheck';
 import 'jquery-slimscroll';
 import 'masonry-layout';
 
-// SonataAdmin custom scripts
+// VivaceAdmin custom scripts
 import './admin';
 import './treeview';
 import './sidebar';
@@ -45,10 +48,10 @@ import './base';
 
 import * as stimulus from '@hotwired/stimulus';
 
-import { sonataApplication } from './stimulus';
+import { vivaceApplication } from './stimulus';
 
 // Create global variables to be used outside this script
 global.$ = $;
 global.jQuery = $;
 global.stimulus = stimulus;
-global.sonataApplication = sonataApplication;
+global.vivaceApplication = vivaceApplication;

@@ -3,34 +3,37 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection\Admin;
+namespace Vivace\AdminBundle\DependencyInjection\Admin;
 
 use Knp\Menu\FactoryInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Builder\DatagridBuilderInterface;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\Builder\ListBuilderInterface;
-use Sonata\AdminBundle\Builder\RouteBuilderInterface;
-use Sonata\AdminBundle\Builder\ShowBuilderInterface;
-use Sonata\AdminBundle\Datagrid\Pager;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Exporter\DataSourceInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
-use Sonata\AdminBundle\Filter\Persister\FilterPersisterInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Route\RouteGeneratorInterface;
-use Sonata\AdminBundle\Security\Handler\SecurityHandlerInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistryInterface;
-use Sonata\AdminBundle\Translator\LabelTranslatorStrategyInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Builder\DatagridBuilderInterface;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\Builder\ListBuilderInterface;
+use Vivace\AdminBundle\Builder\RouteBuilderInterface;
+use Vivace\AdminBundle\Builder\ShowBuilderInterface;
+use Vivace\AdminBundle\Datagrid\Pager;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Exporter\DataSourceInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
+use Vivace\AdminBundle\Filter\Persister\FilterPersisterInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Route\RouteGeneratorInterface;
+use Vivace\AdminBundle\Security\Handler\SecurityHandlerInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistryInterface;
+use Vivace\AdminBundle\Translator\LabelTranslatorStrategyInterface;
 
 /**
  * @phpstan-template T of object
@@ -50,7 +53,7 @@ abstract class AbstractTaggedAdmin implements TaggedAdminInterface
     /**
      * NEXT_MAJOR: Remove this property.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.8 use $modelClass instead.
+     * @deprecated since vivace-project/admin-bundle version 4.8 use $modelClass instead.
      *
      * The class name managed by the admin class.
      *
@@ -150,8 +153,8 @@ abstract class AbstractTaggedAdmin implements TaggedAdminInterface
         if (\func_num_args() > 0) {
             @trigger_error(
                 'Setting the code, the model class and the base controller name with the constructor is deprecated'
-                .' since sonata-project/admin-bundle version 4.8 and will not be possible in 5.0 version.'
-                .' Use the `code`, `model_class` and `controller` attribute of the `sonata.admin` tag or'
+                .' since vivace-project/admin-bundle version 4.8 and will not be possible in 5.0 version.'
+                .' Use the `code`, `model_class` and `controller` attribute of the `vivace.admin` tag or'
                 .' the method "setCode()", "setModelClass()" and "setBaseControllerName()" instead.',
                 \E_USER_DEPRECATED
             );

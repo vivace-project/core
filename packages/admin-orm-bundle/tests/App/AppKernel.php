@@ -3,28 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\App;
+namespace Vivace\AdminORMBundle\Tests\App;
 
 use DAMA\DoctrineTestBundle\DAMADoctrineTestBundle;
 use Doctrine\Bundle\DoctrineBundle\DependencyInjection\Compiler\CacheCompatibilityPass;
 use Doctrine\Bundle\DoctrineBundle\DoctrineBundle;
 use Doctrine\Bundle\FixturesBundle\DoctrineFixturesBundle;
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
-use Sonata\AdminBundle\SonataAdminBundle;
-use Sonata\BlockBundle\SonataBlockBundle;
 use Sonata\Doctrine\Bridge\Symfony\SonataDoctrineBundle;
-use Sonata\DoctrineORMAdminBundle\SonataDoctrineORMAdminBundle;
-use Sonata\Exporter\Bridge\Symfony\SonataExporterBundle;
-use Sonata\Form\Bridge\Symfony\SonataFormBundle;
-use Sonata\Twig\Bridge\Symfony\SonataTwigBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
@@ -34,6 +31,12 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 use Symfony\UX\StimulusBundle\StimulusBundle;
+use Vivace\AdminBundle\VivaceAdminBundle;
+use Vivace\AdminORMBundle\VivaceAdminORMBundle;
+use Vivace\BlockBundle\VivaceBlockBundle;
+use Vivace\Exporter\Bridge\Symfony\VivaceExporterBundle;
+use Vivace\Form\Bridge\Symfony\VivaceFormBundle;
+use Vivace\Twig\Bridge\Symfony\VivaceTwigBundle;
 
 final class AppKernel extends Kernel
 {
@@ -47,13 +50,13 @@ final class AppKernel extends Kernel
             new FrameworkBundle(),
             new KnpMenuBundle(),
             new SecurityBundle(),
-            new SonataAdminBundle(),
-            new SonataBlockBundle(),
-            new SonataExporterBundle(),
+            new VivaceAdminBundle(),
+            new VivaceBlockBundle(),
+            new VivaceExporterBundle(),
             new SonataDoctrineBundle(),
-            new SonataDoctrineORMAdminBundle(),
-            new SonataFormBundle(),
-            new SonataTwigBundle(),
+            new VivaceAdminORMBundle(),
+            new VivaceFormBundle(),
+            new VivaceTwigBundle(),
             new TwigBundle(),
             new DoctrineFixturesBundle(),
         ];
@@ -117,6 +120,6 @@ final class AppKernel extends Kernel
 
     private function getBaseDir(): string
     {
-        return sys_get_temp_dir().'/sonata-doctrine-orm-admin-bundle/var/';
+        return sys_get_temp_dir().'/vivace-admin-orm-bundle/var/';
     }
 }

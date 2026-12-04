@@ -3,37 +3,40 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Event;
+namespace Vivace\AdminBundle\Tests\Event;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\DatagridBuilderInterface;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\Builder\ListBuilderInterface;
-use Sonata\AdminBundle\Builder\ShowBuilderInterface;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\DatagridMapper;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Event\AdminEventExtension;
-use Sonata\AdminBundle\Event\BatchActionEvent;
-use Sonata\AdminBundle\Event\ConfigureEvent;
-use Sonata\AdminBundle\Event\ConfigureQueryEvent;
-use Sonata\AdminBundle\Event\PersistenceEvent;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Contracts\EventDispatcher\Event;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\DatagridBuilderInterface;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\Builder\ListBuilderInterface;
+use Vivace\AdminBundle\Builder\ShowBuilderInterface;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\DatagridMapper;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Event\AdminEventExtension;
+use Vivace\AdminBundle\Event\BatchActionEvent;
+use Vivace\AdminBundle\Event\ConfigureEvent;
+use Vivace\AdminBundle\Event\ConfigureQueryEvent;
+use Vivace\AdminBundle\Event\PersistenceEvent;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Show\ShowMapper;
 
 final class AdminEventExtensionTest extends TestCase
 {
@@ -84,7 +87,7 @@ final class AdminEventExtensionTest extends TestCase
         $this
             ->getExtension([
                 static::callback($this->getConfigureEventClosure(ConfigureEvent::TYPE_FORM)),
-                static::equalTo('sonata.admin.event.configure.form'),
+                static::equalTo('vivace.admin.event.configure.form'),
             ])
             ->configureFormFields(new FormMapper(
                 static::createStub(FormContractorInterface::class),
@@ -98,7 +101,7 @@ final class AdminEventExtensionTest extends TestCase
         $this
             ->getExtension([
                 static::callback($this->getConfigureEventClosure(ConfigureEvent::TYPE_LIST)),
-                static::equalTo('sonata.admin.event.configure.list'),
+                static::equalTo('vivace.admin.event.configure.list'),
             ])
             ->configureListFields(new ListMapper(
                 static::createStub(ListBuilderInterface::class),
@@ -112,7 +115,7 @@ final class AdminEventExtensionTest extends TestCase
         $this
             ->getExtension([
                 static::callback($this->getConfigureEventClosure(ConfigureEvent::TYPE_DATAGRID)),
-                static::equalTo('sonata.admin.event.configure.datagrid'),
+                static::equalTo('vivace.admin.event.configure.datagrid'),
             ])
             ->configureDatagridFilters(new DatagridMapper(
                 static::createStub(DatagridBuilderInterface::class),
@@ -126,7 +129,7 @@ final class AdminEventExtensionTest extends TestCase
         $this
             ->getExtension([
                 static::callback($this->getConfigureEventClosure(ConfigureEvent::TYPE_SHOW)),
-                static::equalTo('sonata.admin.event.configure.show'),
+                static::equalTo('vivace.admin.event.configure.show'),
             ])
             ->configureShowFields(new ShowMapper(
                 static::createStub(ShowBuilderInterface::class),
@@ -139,7 +142,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_PRE_UPDATE)),
-            static::equalTo('sonata.admin.event.persistence.pre_update'),
+            static::equalTo('vivace.admin.event.persistence.pre_update'),
         ])->preUpdate(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -147,7 +150,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::isInstanceOf(ConfigureQueryEvent::class),
-            static::equalTo('sonata.admin.event.configure.query'),
+            static::equalTo('vivace.admin.event.configure.query'),
         ])->configureQuery(static::createStub(AdminInterface::class), static::createStub(ProxyQueryInterface::class));
     }
 
@@ -155,7 +158,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_POST_UPDATE)),
-            static::equalTo('sonata.admin.event.persistence.post_update'),
+            static::equalTo('vivace.admin.event.persistence.post_update'),
         ])->postUpdate(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -163,7 +166,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_PRE_PERSIST)),
-            static::equalTo('sonata.admin.event.persistence.pre_persist'),
+            static::equalTo('vivace.admin.event.persistence.pre_persist'),
         ])->prePersist(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -171,7 +174,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_POST_PERSIST)),
-            static::equalTo('sonata.admin.event.persistence.post_persist'),
+            static::equalTo('vivace.admin.event.persistence.post_persist'),
         ])->postPersist(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -179,7 +182,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_PRE_REMOVE)),
-            static::equalTo('sonata.admin.event.persistence.pre_remove'),
+            static::equalTo('vivace.admin.event.persistence.pre_remove'),
         ])->preRemove(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -187,7 +190,7 @@ final class AdminEventExtensionTest extends TestCase
     {
         $this->getExtension([
             static::callback($this->getConfigurePersistenceClosure(PersistenceEvent::TYPE_POST_REMOVE)),
-            static::equalTo('sonata.admin.event.persistence.post_remove'),
+            static::equalTo('vivace.admin.event.persistence.post_remove'),
         ])->postRemove(static::createStub(AdminInterface::class), new \stdClass());
     }
 
@@ -220,7 +223,7 @@ final class AdminEventExtensionTest extends TestCase
                     return true;
                 }
             ),
-            static::equalTo('sonata.admin.event.batch_action.pre_batch_action'),
+            static::equalTo('vivace.admin.event.batch_action.pre_batch_action'),
         ])->preBatchAction($admin, 'delete', $proxyQuery, $idx, false);
     }
 }

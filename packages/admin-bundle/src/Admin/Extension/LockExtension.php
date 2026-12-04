@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin\Extension;
+namespace Vivace\AdminBundle\Admin\Extension;
 
-use Sonata\AdminBundle\Admin\AbstractAdminExtension;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Model\LockInterface;
 use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormEvent;
 use Symfony\Component\Form\FormEvents;
+use Vivace\AdminBundle\Admin\AbstractAdminExtension;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Model\LockInterface;
 
 /**
  * @author Emmanuel Vella <vella.emmanuel@gmail.com>

@@ -3,36 +3,39 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Builder;
+namespace Vivace\AdminBundle\Tests\Builder;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\AbstractFormContractor;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Type\AdminType;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Form\Type\ModelHiddenType;
-use Sonata\AdminBundle\Form\Type\ModelListType;
-use Sonata\AdminBundle\Form\Type\ModelType;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Form\MyCustomType;
-use Sonata\Form\Type\CollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormRegistryInterface;
 use Symfony\Component\Form\ResolvedFormTypeInterface;
 use Symfony\Component\PropertyAccess\PropertyAccessor;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\AbstractFormContractor;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Type\AdminType;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminBundle\Form\Type\ModelHiddenType;
+use Vivace\AdminBundle\Form\Type\ModelListType;
+use Vivace\AdminBundle\Form\Type\ModelType;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Form\MyCustomType;
+use Vivace\Form\Type\CollectionType;
 
 final class AbstractFormContractorTest extends TestCase
 {
@@ -91,7 +94,7 @@ final class AbstractFormContractorTest extends TestCase
         );
     }
 
-    public function testDefaultOptionsForSonataFormTypes(): void
+    public function testDefaultOptionsForVivaceFormTypes(): void
     {
         $admin = $this->createMock(AdminInterface::class);
         $modelClass = 'FooModel';
@@ -122,7 +125,7 @@ final class AbstractFormContractorTest extends TestCase
         // model types
         foreach ($modelTypes as $formType) {
             $options = $this->formContractor->getDefaultOptions($formType, $this->fieldDescription);
-            static::assertSame($this->fieldDescription, $options['sonata_field_description']);
+            static::assertSame($this->fieldDescription, $options['vivace_field_description']);
             static::assertSame($modelClass, $options['class']);
             static::assertSame($modelManager, $options['model_manager']);
         }
@@ -133,7 +136,7 @@ final class AbstractFormContractorTest extends TestCase
             ->willReturn(true);
         foreach ($adminTypes as $formType) {
             $options = $this->formContractor->getDefaultOptions($formType, $this->fieldDescription);
-            static::assertSame($this->fieldDescription, $options['sonata_field_description']);
+            static::assertSame($this->fieldDescription, $options['vivace_field_description']);
             static::assertSame($modelClass, $options['data_class']);
             static::assertFalse($options['btn_add']);
             static::assertFalse($options['delete']);
@@ -144,11 +147,11 @@ final class AbstractFormContractorTest extends TestCase
             $options = $this->formContractor->getDefaultOptions($formType, $this->fieldDescription, [
                 'by_reference' => false,
             ]);
-            static::assertSame($this->fieldDescription, $options['sonata_field_description']);
+            static::assertSame($this->fieldDescription, $options['vivace_field_description']);
             static::assertSame(AdminType::class, $options['type']);
             static::assertTrue($options['modifiable']);
             static::assertIsArray($options['type_options']);
-            static::assertSame($this->fieldDescription, $options['type_options']['sonata_field_description']);
+            static::assertSame($this->fieldDescription, $options['type_options']['vivace_field_description']);
             static::assertSame($modelClass, $options['type_options']['data_class']);
             static::assertFalse($options['type_options']['collection_by_reference']);
         }
@@ -186,7 +189,7 @@ final class AbstractFormContractorTest extends TestCase
         $this->fieldDescription->method('getOption')->with(static::logicalOr(
             static::equalTo('edit'),
             static::equalTo('admin_code')
-        ))->willReturn('sonata.admin.code');
+        ))->willReturn('vivace.admin.code');
 
         $this->fieldDescription
             ->method('getAdmin')

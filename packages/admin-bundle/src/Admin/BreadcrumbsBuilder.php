@@ -3,19 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin;
+namespace Vivace\AdminBundle\Admin;
 
 use Knp\Menu\ItemInterface;
-use Sonata\AdminBundle\BCLayer\BCHelper;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\BCLayer\BCHelper;
 
 /**
  * Stateless breadcrumbs builder (each method needs an Admin object).
@@ -85,8 +88,8 @@ final class BreadcrumbsBuilder implements BreadcrumbsBuilderInterface
             $menu = $menu->addChild(
                 'link_breadcrumb_dashboard',
                 [
-                    'uri' => $admin->getRouteGenerator()->generate('sonata_admin_dashboard'),
-                    'extras' => ['translation_domain' => 'SonataAdminBundle'],
+                    'uri' => $admin->getRouteGenerator()->generate('vivace_admin_dashboard'),
+                    'extras' => ['translation_domain' => 'VivaceAdminBundle'],
                 ]
             );
         }

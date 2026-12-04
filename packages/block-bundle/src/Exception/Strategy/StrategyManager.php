@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Exception\Strategy;
+namespace Vivace\BlockBundle\Exception\Strategy;
 
-use Sonata\BlockBundle\Exception\Filter\FilterInterface;
-use Sonata\BlockBundle\Exception\Renderer\RendererInterface;
-use Sonata\BlockBundle\Model\BlockInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Response;
+use Vivace\BlockBundle\Exception\Filter\FilterInterface;
+use Vivace\BlockBundle\Exception\Renderer\RendererInterface;
+use Vivace\BlockBundle\Model\BlockInterface;
 
 /**
  * The strategy manager handles exceptions thrown by a block. It uses an exception filter to identify which exceptions

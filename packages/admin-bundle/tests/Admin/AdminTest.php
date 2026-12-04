@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Admin;
+namespace Vivace\AdminBundle\Tests\Admin;
 
 use Doctrine\Common\Collections\Collection;
 use Knp\Menu\FactoryInterface;
@@ -21,61 +24,6 @@ use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Admin\AbstractAdminExtension;
-use Sonata\AdminBundle\Admin\AdminExtensionInterface;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Builder\DatagridBuilderInterface;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\Builder\ListBuilderInterface;
-use Sonata\AdminBundle\Builder\RouteBuilderInterface;
-use Sonata\AdminBundle\Builder\ShowBuilderInterface;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\PagerInterface;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Exporter\DataSourceInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Filter\Persister\FilterPersisterInterface;
-use Sonata\AdminBundle\Model\AuditManagerInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Route\DefaultRouteGenerator;
-use Sonata\AdminBundle\Route\PathInfoBuilder;
-use Sonata\AdminBundle\Route\RouteGeneratorInterface;
-use Sonata\AdminBundle\Route\RoutesCache;
-use Sonata\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
-use Sonata\AdminBundle\Security\Handler\SecurityHandlerInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistryInterface;
-use Sonata\AdminBundle\Tests\App\Builder\DatagridBuilder;
-use Sonata\AdminBundle\Tests\App\Builder\FormContractor;
-use Sonata\AdminBundle\Tests\App\Builder\ListBuilder;
-use Sonata\AdminBundle\Tests\App\Builder\ShowBuilder;
-use Sonata\AdminBundle\Tests\App\Model\Foo;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\AvoidInfiniteLoopAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\CommentAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\CommentVoteAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\CommentWithCustomRouteAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\FilteredAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\ModelAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\PostAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\PostCategoryAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\PostWithCustomRouteAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\PostWithoutBatchRouteAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\TagAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\TagWithoutPostAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\BlogPost;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\Comment;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\CommentVote;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\NewsPost;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\Post;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\PostCategory;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\Tag;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\FooToString;
-use Sonata\AdminBundle\Tests\Fixtures\FieldDescription\FieldDescription;
-use Sonata\AdminBundle\Translator\LabelTranslatorStrategyInterface;
-use Sonata\AdminBundle\Translator\NoopLabelTranslatorStrategy;
-use Sonata\AdminBundle\Translator\UnderscoreLabelTranslatorStrategy;
 use Sonata\Doctrine\Adapter\AdapterInterface;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\ExpressionLanguage\Expression;
@@ -88,6 +36,61 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Symfony\Contracts\Translation\TranslatorInterface;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Admin\AbstractAdminExtension;
+use Vivace\AdminBundle\Admin\AdminExtensionInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Builder\DatagridBuilderInterface;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\Builder\ListBuilderInterface;
+use Vivace\AdminBundle\Builder\RouteBuilderInterface;
+use Vivace\AdminBundle\Builder\ShowBuilderInterface;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\PagerInterface;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Exporter\DataSourceInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionFactoryInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Filter\Persister\FilterPersisterInterface;
+use Vivace\AdminBundle\Model\AuditManagerInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Route\DefaultRouteGenerator;
+use Vivace\AdminBundle\Route\PathInfoBuilder;
+use Vivace\AdminBundle\Route\RouteGeneratorInterface;
+use Vivace\AdminBundle\Route\RoutesCache;
+use Vivace\AdminBundle\Security\Handler\AclSecurityHandlerInterface;
+use Vivace\AdminBundle\Security\Handler\SecurityHandlerInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistryInterface;
+use Vivace\AdminBundle\Tests\App\Builder\DatagridBuilder;
+use Vivace\AdminBundle\Tests\App\Builder\FormContractor;
+use Vivace\AdminBundle\Tests\App\Builder\ListBuilder;
+use Vivace\AdminBundle\Tests\App\Builder\ShowBuilder;
+use Vivace\AdminBundle\Tests\App\Model\Foo;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\AvoidInfiniteLoopAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\CommentAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\CommentVoteAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\CommentWithCustomRouteAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\FilteredAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\ModelAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\PostAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\PostCategoryAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\PostWithCustomRouteAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\PostWithoutBatchRouteAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\TagAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\TagWithoutPostAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\BlogPost;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\Comment;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\CommentVote;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\NewsPost;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\Post;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\PostCategory;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\Tag;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\FooToString;
+use Vivace\AdminBundle\Tests\Fixtures\FieldDescription\FieldDescription;
+use Vivace\AdminBundle\Translator\LabelTranslatorStrategyInterface;
+use Vivace\AdminBundle\Translator\NoopLabelTranslatorStrategy;
+use Vivace\AdminBundle\Translator\UnderscoreLabelTranslatorStrategy;
 
 #[CoversMethod(AbstractAdmin::class, '__construct')]
 #[CoversMethod(AbstractAdmin::class, 'hasChild')]
@@ -118,7 +121,7 @@ final class AdminTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->cacheTempFolder = \sprintf('%s/sonata_test_route', sys_get_temp_dir());
+        $this->cacheTempFolder = \sprintf('%s/vivace_test_route', sys_get_temp_dir());
         $filesystem = new Filesystem();
         $filesystem->remove($this->cacheTempFolder);
     }
@@ -132,7 +135,7 @@ final class AdminTest extends TestCase
         $class = Post::class;
         $baseControllerName = 'Sonata\NewsBundle\Controller\PostAdminController';
 
-        $admin = new PostAdmin('sonata.post.admin.post', $class, $baseControllerName);
+        $admin = new PostAdmin('vivace.post.admin.post', $class, $baseControllerName);
         static::assertInstanceOf(AbstractAdmin::class, $admin);
         static::assertSame($class, $admin->getClass());
         static::assertSame($baseControllerName, $admin->getBaseControllerName());
@@ -269,26 +272,26 @@ final class AdminTest extends TestCase
     public function testChildren(): void
     {
         $postAdmin = new PostAdmin();
-        $postAdmin->setCode('sonata.post.admin.post');
+        $postAdmin->setCode('vivace.post.admin.post');
         static::assertFalse($postAdmin->hasChildren());
         static::assertFalse($postAdmin->hasChild('comment'));
 
         $commentAdmin = new CommentAdmin();
-        $commentAdmin->setCode('sonata.post.admin.comment');
+        $commentAdmin->setCode('vivace.post.admin.comment');
         $postAdmin->addChild($commentAdmin, 'post');
 
         static::assertTrue($postAdmin->hasChildren());
-        static::assertTrue($postAdmin->hasChild('sonata.post.admin.comment'));
+        static::assertTrue($postAdmin->hasChild('vivace.post.admin.comment'));
 
-        static::assertSame('sonata.post.admin.comment', $postAdmin->getChild('sonata.post.admin.comment')->getCode());
-        static::assertSame('sonata.post.admin.post|sonata.post.admin.comment', $postAdmin->getChild('sonata.post.admin.comment')->getBaseCodeRoute());
-        static::assertSame($postAdmin, $postAdmin->getChild('sonata.post.admin.comment')->getParent());
+        static::assertSame('vivace.post.admin.comment', $postAdmin->getChild('vivace.post.admin.comment')->getCode());
+        static::assertSame('vivace.post.admin.post|vivace.post.admin.comment', $postAdmin->getChild('vivace.post.admin.comment')->getBaseCodeRoute());
+        static::assertSame($postAdmin, $postAdmin->getChild('vivace.post.admin.comment')->getParent());
         static::assertSame('post', $commentAdmin->getParentAssociationMapping());
 
         static::assertFalse($postAdmin->isChild());
         static::assertTrue($commentAdmin->isChild());
 
-        static::assertSame(['sonata.post.admin.comment' => $commentAdmin], $postAdmin->getChildren());
+        static::assertSame(['vivace.post.admin.comment' => $commentAdmin], $postAdmin->getChildren());
     }
 
     public function testParent(): void
@@ -923,17 +926,17 @@ final class AdminTest extends TestCase
     public function testGetBaseCodeRoute(): void
     {
         $postAdmin = new PostAdmin();
-        $postAdmin->setCode('sonata.post.admin.post');
+        $postAdmin->setCode('vivace.post.admin.post');
 
         $commentAdmin = new CommentAdmin();
-        $commentAdmin->setCode('sonata.post.admin.comment');
+        $commentAdmin->setCode('vivace.post.admin.comment');
 
         static::assertSame($postAdmin->getCode(), $postAdmin->getBaseCodeRoute());
 
         $postAdmin->addChild($commentAdmin, 'post');
 
         static::assertSame(
-            'sonata.post.admin.post|sonata.post.admin.comment',
+            'vivace.post.admin.post|vivace.post.admin.comment',
             $commentAdmin->getBaseCodeRoute()
         );
     }
@@ -1304,9 +1307,9 @@ final class AdminTest extends TestCase
     public function testGetObjectIdentifier(): void
     {
         $admin = new PostAdmin();
-        $admin->setCode('sonata.post.admin.post');
+        $admin->setCode('vivace.post.admin.post');
 
-        static::assertSame('sonata.post.admin.post', $admin->getObjectIdentifier());
+        static::assertSame('vivace.post.admin.post', $admin->getObjectIdentifier());
     }
 
     #[DoesNotPerformAssertions]
@@ -1322,12 +1325,12 @@ final class AdminTest extends TestCase
     public function testGetRootCode(): void
     {
         $admin = new PostAdmin();
-        $admin->setCode('sonata.post.admin.post');
+        $admin->setCode('vivace.post.admin.post');
 
-        static::assertSame('sonata.post.admin.post', $admin->getRootCode());
+        static::assertSame('vivace.post.admin.post', $admin->getRootCode());
 
         $parentAdmin = new PostAdmin();
-        $parentAdmin->setCode('sonata.post.admin.post.parent');
+        $parentAdmin->setCode('vivace.post.admin.post.parent');
 
         $parentFieldDescription = $this->createMock(FieldDescriptionInterface::class);
         $parentFieldDescription->expects(static::once())
@@ -1337,7 +1340,7 @@ final class AdminTest extends TestCase
         static::assertFalse($admin->hasParentFieldDescription());
         $admin->setParentFieldDescription($parentFieldDescription);
         static::assertSame($parentFieldDescription, $admin->getParentFieldDescription());
-        static::assertSame('sonata.post.admin.post.parent', $admin->getRootCode());
+        static::assertSame('vivace.post.admin.post.parent', $admin->getRootCode());
     }
 
     public function testGetRoot(): void
@@ -1862,16 +1865,16 @@ final class AdminTest extends TestCase
         $expected = [
             'delete' => [
                 'label' => 'action_delete',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
                 'ask_confirmation' => true, // by default always true
             ],
             'foo' => [
                 'label' => 'action_foo',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
             ],
             'bar' => [
                 'label' => 'batch.label_bar',
-                'translation_domain' => 'SonataAdminBundle',
+                'translation_domain' => 'VivaceAdminBundle',
             ],
             'baz' => [
                 'label' => 'action_baz',
@@ -1888,7 +1891,7 @@ final class AdminTest extends TestCase
 
         $admin = new PostAdmin();
         $admin->setRouteBuilder($pathInfo);
-        $admin->setTranslationDomain('SonataAdminBundle');
+        $admin->setTranslationDomain('VivaceAdminBundle');
         $admin->setLabelTranslatorStrategy($labelTranslatorStrategy);
 
         $routeGenerator = $this->createMock(RouteGeneratorInterface::class);
@@ -1936,7 +1939,7 @@ final class AdminTest extends TestCase
     public function testGetListMode(string $expected, ?Request $request = null): void
     {
         $admin = new PostAdmin();
-        $admin->setCode('sonata.post.admin.post');
+        $admin->setCode('vivace.post.admin.post');
 
         if (null !== $request) {
             $admin->setRequest($request);
@@ -1975,7 +1978,7 @@ final class AdminTest extends TestCase
             'mosaic' => ['icon' => '<i class="fas fa-th-large fa-fw" aria-hidden="true"></i>'],
             'list' => ['icon' => '<i class="fas fa-list fa-fw" aria-hidden="true"></i>'],
         ]);
-        $admin->setCode('sonata.post.admin.post');
+        $admin->setCode('vivace.post.admin.post');
 
         if (null !== $request) {
             $admin->setRequest($request);
@@ -2088,14 +2091,14 @@ final class AdminTest extends TestCase
     {
         $this->expectException(\LogicException::class);
         $this->expectExceptionMessage(
-            'Circular reference detected! The child admin `sonata.post.admin.post` is already in the parent tree of the `sonata.post.admin.comment` admin.'
+            'Circular reference detected! The child admin `vivace.post.admin.post` is already in the parent tree of the `vivace.post.admin.comment` admin.'
         );
 
         $postAdmin = new PostAdmin();
-        $postAdmin->setCode('sonata.post.admin.post');
+        $postAdmin->setCode('vivace.post.admin.post');
 
         $commentAdmin = new CommentAdmin();
-        $commentAdmin->setCode('sonata.post.admin.comment');
+        $commentAdmin->setCode('vivace.post.admin.comment');
 
         $postAdmin->addChild($commentAdmin, 'post');
         $commentAdmin->addChild($postAdmin, 'comment');
@@ -2105,17 +2108,17 @@ final class AdminTest extends TestCase
     {
         $this->expectException(\LogicException::class);
         $this->expectExceptionMessage(
-            'Circular reference detected! The child admin `sonata.post.admin.post` is already in the parent tree of the `sonata.post.admin.comment_vote` admin.'
+            'Circular reference detected! The child admin `vivace.post.admin.post` is already in the parent tree of the `vivace.post.admin.comment_vote` admin.'
         );
 
         $postAdmin = new PostAdmin();
-        $postAdmin->setCode('sonata.post.admin.post');
+        $postAdmin->setCode('vivace.post.admin.post');
 
         $commentAdmin = new CommentAdmin();
-        $commentAdmin->setCode('sonata.post.admin.comment');
+        $commentAdmin->setCode('vivace.post.admin.comment');
 
         $commentVoteAdmin = new CommentVoteAdmin();
-        $commentVoteAdmin->setCode('sonata.post.admin.comment_vote');
+        $commentVoteAdmin->setCode('vivace.post.admin.comment_vote');
 
         $postAdmin->addChild($commentAdmin, 'post');
         $commentAdmin->addChild($commentVoteAdmin, 'comment');
@@ -2126,11 +2129,11 @@ final class AdminTest extends TestCase
     {
         $this->expectException(\LogicException::class);
         $this->expectExceptionMessage(
-            'Circular reference detected! The child admin `sonata.post.admin.post` is already in the parent tree of the `sonata.post.admin.post` admin.'
+            'Circular reference detected! The child admin `vivace.post.admin.post` is already in the parent tree of the `vivace.post.admin.post` admin.'
         );
 
         $postAdmin = new PostAdmin();
-        $postAdmin->setCode('sonata.post.admin.post');
+        $postAdmin->setCode('vivace.post.admin.post');
         $postAdmin->addChild($postAdmin, 'post');
     }
 

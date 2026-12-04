@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Admin;
+namespace Vivace\AdminBundle\Admin;
 
 use Psr\Container\ContainerInterface;
-use Sonata\AdminBundle\Exception\AdminClassNotFoundException;
-use Sonata\AdminBundle\Exception\AdminCodeNotFoundException;
-use Sonata\AdminBundle\Exception\TooManyAdminClassException;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Exception\AdminClassNotFoundException;
+use Vivace\AdminBundle\Exception\AdminCodeNotFoundException;
+use Vivace\AdminBundle\Exception\TooManyAdminClassException;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -109,7 +112,7 @@ final class Pool
                     }
                 } else {
                     @trigger_error(\sprintf(
-                        'Not implementing "%s::showInDashboard()" is deprecated since sonata-project/admin-bundle 4.7'
+                        'Not implementing "%s::showInDashboard()" is deprecated since vivace-project/admin-bundle 4.7'
                         .' and will fail in 5.0.',
                         AdminInterface::class
                     ), \E_USER_DEPRECATED);
@@ -171,7 +174,7 @@ final class Pool
 
     /**
      * Returns an admin class by its Admin code
-     * ie : sonata.news.admin.post|sonata.news.admin.comment => return the child class of post.
+     * ie : vivace.news.admin.post|vivace.news.admin.comment => return the child class of post.
      *
      * @throws AdminCodeNotFoundException
      *
@@ -322,7 +325,7 @@ final class Pool
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle 4.20 will be removed in 5.0 use getAdminServiceCodes() instead.
+     * @deprecated since vivace-project/admin-bundle 4.20 will be removed in 5.0 use getAdminServiceCodes() instead.
      *
      * @return string[]
      */

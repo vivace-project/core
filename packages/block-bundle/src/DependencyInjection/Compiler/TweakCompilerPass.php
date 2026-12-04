@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\DependencyInjection\Compiler;
+namespace Vivace\BlockBundle\DependencyInjection\Compiler;
 
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass;
@@ -27,19 +30,19 @@ final class TweakCompilerPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        $manager = $container->getDefinition('sonata.block.manager');
-        $registry = $container->getDefinition('sonata.block.menu.registry');
+        $manager = $container->getDefinition('vivace.block.manager');
+        $registry = $container->getDefinition('vivace.block.menu.registry');
 
         /** @var array<string, mixed> $blocks */
-        $blocks = $container->getParameter('sonata_block.blocks');
+        $blocks = $container->getParameter('vivace_block.blocks');
         /** @var array<string, mixed> $blockTypes */
-        $blockTypes = $container->getParameter('sonata_blocks.block_types');
+        $blockTypes = $container->getParameter('vivace_blocks.block_types');
         /** @var string[] $defaultContexts */
-        $defaultContexts = $container->getParameter('sonata_blocks.default_contexts');
+        $defaultContexts = $container->getParameter('vivace_blocks.default_contexts');
 
         /** @var array<string, Reference> $blockServiceReferences */
         $blockServiceReferences = [];
-        foreach ($container->findTaggedServiceIds('sonata.block') as $id => $tags) {
+        foreach ($container->findTaggedServiceIds('vivace.block') as $id => $tags) {
             $settings = $this->createBlockSettings($tags, $defaultContexts);
 
             // Register blocks dynamically
@@ -67,15 +70,15 @@ final class TweakCompilerPass implements CompilerPassInterface
         }
 
         $services = [];
-        foreach ($container->findTaggedServiceIds('sonata.block.loader') as $serviceId => $tags) {
+        foreach ($container->findTaggedServiceIds('vivace.block.loader') as $serviceId => $tags) {
             $services[] = new Reference($serviceId);
         }
 
-        $container->setParameter('sonata_block.blocks', $blocks);
-        $container->setParameter('sonata_blocks.block_types', $blockTypes);
+        $container->setParameter('vivace_block.blocks', $blocks);
+        $container->setParameter('vivace_blocks.block_types', $blockTypes);
 
-        $container->getDefinition('sonata.block.loader.service')->replaceArgument(0, $blockTypes);
-        $container->getDefinition('sonata.block.loader.chain')->replaceArgument(0, $services);
+        $container->getDefinition('vivace.block.loader.service')->replaceArgument(0, $blockTypes);
+        $container->getDefinition('vivace.block.loader.chain')->replaceArgument(0, $services);
 
         $this->applyContext($container);
     }
@@ -85,10 +88,10 @@ final class TweakCompilerPass implements CompilerPassInterface
      */
     private function applyContext(ContainerBuilder $container): void
     {
-        $definition = $container->findDefinition('sonata.block.context_manager');
+        $definition = $container->findDefinition('vivace.block.context_manager');
 
         /** @var array<string, array<string, mixed>> $blocks */
-        $blocks = $container->getParameter('sonata_block.blocks');
+        $blocks = $container->getParameter('vivace_block.blocks');
         foreach ($blocks as $service => $settings) {
             if (\count($settings['settings']) > 0) {
                 $definition->addMethodCall('addSettingsByType', [$service, $settings['settings'], true]);
@@ -96,7 +99,7 @@ final class TweakCompilerPass implements CompilerPassInterface
         }
 
         /** @var array<class-string, array<string, mixed>> $blocksByClass */
-        $blocksByClass = $container->getParameter('sonata_block.blocks_by_class');
+        $blocksByClass = $container->getParameter('vivace_block.blocks_by_class');
         foreach ($blocksByClass as $class => $settings) {
             if (\count($settings['settings']) > 0) {
                 $definition->addMethodCall('addSettingsByClass', [$class, $settings['settings'], true]);

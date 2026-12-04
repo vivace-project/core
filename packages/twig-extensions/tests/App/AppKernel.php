@@ -3,17 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\Tests\App;
+namespace Vivace\Twig\Tests\App;
 
-use Sonata\Twig\Bridge\Symfony\SonataTwigBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\TwigBundle\TwigBundle;
@@ -22,6 +24,7 @@ use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\HttpKernel\Bundle\BundleInterface;
 use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
+use Vivace\Twig\Bridge\Symfony\VivaceTwigBundle;
 
 final class AppKernel extends Kernel
 {
@@ -35,7 +38,7 @@ final class AppKernel extends Kernel
         return [
             new FrameworkBundle(),
             new TwigBundle(),
-            new SonataTwigBundle(),
+            new VivaceTwigBundle(),
         ];
     }
 
@@ -79,6 +82,6 @@ final class AppKernel extends Kernel
 
     private function getBaseDir(): string
     {
-        return sys_get_temp_dir().'/sonata-twig-extensions/var/';
+        return sys_get_temp_dir().'/vivace-twig-extensions/var/';
     }
 }

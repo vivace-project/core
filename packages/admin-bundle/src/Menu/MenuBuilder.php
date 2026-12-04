@@ -3,25 +3,28 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Menu;
+namespace Vivace\AdminBundle\Menu;
 
 use Knp\Menu\FactoryInterface;
 use Knp\Menu\ItemInterface;
 use Knp\Menu\Provider\MenuProviderInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Event\ConfigureMenuEvent;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Event\ConfigureMenuEvent;
 
 /**
- * Sonata menu builder.
+ * Vivace menu builder.
  *
  * @author Martin Hasoň <martin.hason@gmail.com>
  * @author Alexandru Furculita <alex@furculita.net>
@@ -49,10 +52,10 @@ final class MenuBuilder
                 'translation_domain' => $group['translation_domain'],
                 'label_catalogue' => $group['label_catalogue'] ?? '', // NEXT_MAJOR: Remove this line.
                 'roles' => $group['roles'],
-                'sonata_admin' => true,
+                'vivace_admin' => true,
             ];
 
-            $menuProvider = $group['provider'] ?? 'sonata_group_menu';
+            $menuProvider = $group['provider'] ?? 'vivace_group_menu';
             $subMenu = $this->provider->get(
                 $menuProvider,
                 [

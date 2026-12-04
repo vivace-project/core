@@ -3,21 +3,20 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Widget;
+namespace Vivace\AdminBundle\Tests\Form\Widget;
 
 use PHPUnit\Framework\MockObject\Stub;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Twig\CanonicalizeRuntime;
-use Sonata\AdminBundle\Twig\Extension\CanonicalizeExtension;
 use Symfony\Component\Form\FormExtensionInterface;
 use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\HttpFoundation\Request;
@@ -25,6 +24,10 @@ use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Twig\CanonicalizeRuntime;
+use Vivace\AdminBundle\Twig\Extension\CanonicalizeExtension;
 
 final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
 {
@@ -58,8 +61,8 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
 
         $html = $this->cleanHtmlWhitespace($this->renderWidget($form->createView()));
 
-        static::assertStringContainsString('data-sonata-select2="false"></select>', $html);
-        static::assertStringContainsString('<input type="hidden" name="sonata_type_model_autocomplete" value="">', $html);
+        static::assertStringContainsString('data-vivace-select2="false"></select>', $html);
+        static::assertStringContainsString('<input type="hidden" name="vivace_type_model_autocomplete" value="">', $html);
     }
 
     protected function getEnvironment(): Environment
@@ -68,7 +71,7 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
 
         $loader = $environment->getLoader();
         static::assertInstanceOf(FilesystemLoader::class, $loader);
-        $loader->addPath(\sprintf('%s/../../../src/Resources/views', __DIR__), 'SonataAdmin');
+        $loader->addPath(\sprintf('%s/../../../src/Resources/views', __DIR__), 'VivaceAdmin');
 
         $requestStack = new RequestStack();
         $requestStack->push(new Request());

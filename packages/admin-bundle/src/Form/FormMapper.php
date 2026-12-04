@@ -3,25 +3,28 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form;
+namespace Vivace\AdminBundle\Form;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Builder\FormContractorInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Type\CollectionType;
-use Sonata\AdminBundle\Mapper\BaseGroupedMapper;
-use Sonata\BlockBundle\Form\Mapper\FormMapper as BlockFormMapper;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType as SymfonyCollectionType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormTypeInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Builder\FormContractorInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Type\CollectionType;
+use Vivace\AdminBundle\Mapper\BaseGroupedMapper;
+use Vivace\BlockBundle\Form\Mapper\FormMapper as BlockFormMapper;
 
 /**
  * This class is used to simulate the Form API.
@@ -167,7 +170,7 @@ final class FormMapper extends BaseGroupedMapper implements BlockFormMapper
     public function create(string $name, ?string $type = null, array $options = []): FormBuilderInterface
     {
         @trigger_error(\sprintf(
-            'The "%s()" method is deprecated since sonata-project/admin-bundle version 4.15 and will be'
+            'The "%s()" method is deprecated since vivace-project/admin-bundle version 4.15 and will be'
             .' removed in 5.0 version.',
             __METHOD__
         ), \E_USER_DEPRECATED);

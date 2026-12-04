@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\FieldDescription;
+namespace Vivace\AdminBundle\Tests\FieldDescription;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Exception\NoValueException;
-use Sonata\AdminBundle\Tests\Fixtures\Entity\FooCall;
-use Sonata\AdminBundle\Tests\Fixtures\FieldDescription\FieldDescription;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Exception\NoValueException;
+use Vivace\AdminBundle\Tests\Fixtures\Entity\FooCall;
+use Vivace\AdminBundle\Tests\Fixtures\FieldDescription\FieldDescription;
 
 final class BaseFieldDescriptionTest extends TestCase
 {

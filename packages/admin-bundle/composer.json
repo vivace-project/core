@@ -1,5 +1,5 @@
 {
-    "name": "sonata-project/admin-bundle",
+    "name": "vivace-project/admin-bundle",
     "description": "The missing Symfony Admin Generator",
     "license": "MIT",
     "type": "symfony-bundle",
@@ -15,14 +15,14 @@
         {
             "name": "Thomas Rabaix",
             "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://sonata-project.org"
+            "homepage": "https://vivace-project.org"
         },
         {
             "name": "Sonata Community",
             "homepage": "https://github.com/sonata-project/SonataAdminBundle/contributors"
         }
     ],
-    "homepage": "https://docs.sonata-project.org/projects/SonataAdminBundle",
+    "homepage": "https://docs.vivace-project.org/projects/VivaceAdminBundle",
     "require": {
         "php": "^8.2",
         "doctrine/collections": "^2.0 || ^3.0",
@@ -30,38 +30,37 @@
         "knplabs/knp-menu-bundle": "^3.0",
         "psr/container": "^1.0 || ^2.0",
         "psr/log": "^2.0 || ^3.0",
-        "sonata-project/block-bundle": "^5.0",
-        "sonata-project/doctrine-extensions": "^2.0",
-        "sonata-project/exporter": "^3.1.1",
-        "sonata-project/form-extensions": "^2.0",
-        "sonata-project/twig-extensions": "^2.0",
-        "symfony/asset": "^6.4 || ^7.4 || ^8.1",
-        "symfony/config": "^6.4 || ^7.4 || ^8.1",
-        "symfony/console": "^6.4 || ^7.4 || ^8.1",
-        "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.1",
+        "vivace-project/block-bundle": "^5.0",
+        "vivace-project/exporter": "^3.1.1",
+        "vivace-project/form-extensions": "^2.0",
+        "vivace-project/twig-extensions": "^2.0",
+        "symfony/asset": "^7.4 || ^8.1",
+        "symfony/config": "^7.4 || ^8.1",
+        "symfony/console": "^7.4 || ^8.1",
+        "symfony/dependency-injection": "^7.4 || ^8.1",
         "symfony/deprecation-contracts": "^3.6",
-        "symfony/doctrine-bridge": "^6.4 || ^7.4 || ^8.1",
-        "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.1",
+        "symfony/doctrine-bridge": "^7.4 || ^8.1",
+        "symfony/event-dispatcher": "^7.4 || ^8.1",
         "symfony/event-dispatcher-contracts": "^2.0 || ^3.0",
-        "symfony/expression-language": "^6.4 || ^7.4 || ^8.1",
-        "symfony/form": "^6.4 || ^7.4 || ^8.1",
-        "symfony/framework-bundle": "^6.4 || ^7.4 || ^8.1",
-        "symfony/http-foundation": "^6.4 || ^7.4 || ^8.1",
-        "symfony/http-kernel": "^6.4 || ^7.4 || ^8.1",
-        "symfony/options-resolver": "^6.4 || ^7.4 || ^8.1",
-        "symfony/property-access": "^6.4 || ^7.4 || ^8.1",
-        "symfony/routing": "^6.4 || ^7.4 || ^8.1",
-        "symfony/security-bundle": "^6.4 || ^7.4 || ^8.1",
-        "symfony/security-core": "^6.4 || ^7.4 || ^8.1",
-        "symfony/security-csrf": "^6.4 || ^7.4 || ^8.1",
-        "symfony/serializer": "^6.4 || ^7.4 || ^8.1",
+        "symfony/expression-language": "^7.4 || ^8.1",
+        "symfony/form": "^7.4 || ^8.1",
+        "symfony/framework-bundle": "^7.4 || ^8.1",
+        "symfony/http-foundation": "^7.4 || ^8.1",
+        "symfony/http-kernel": "^7.4 || ^8.1",
+        "symfony/options-resolver": "^7.4 || ^8.1",
+        "symfony/property-access": "^7.4 || ^8.1",
+        "symfony/routing": "^7.4 || ^8.1",
+        "symfony/security-bundle": "^7.4 || ^8.1",
+        "symfony/security-core": "^7.4 || ^8.1",
+        "symfony/security-csrf": "^7.4 || ^8.1",
+        "symfony/serializer": "^7.4 || ^8.1",
         "symfony/stimulus-bundle": "^2.22 || ^3.0",
-        "symfony/string": "^6.4 || ^7.4 || ^8.1",
-        "symfony/translation": "^6.4 || ^7.4 || ^8.1",
+        "symfony/string": "^7.4 || ^8.1",
+        "symfony/translation": "^7.4 || ^8.1",
         "symfony/translation-contracts": "^2.3 || ^3.0",
-        "symfony/twig-bridge": "^6.4 || ^7.4 || ^8.1",
-        "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.1",
-        "symfony/validator": "^6.4 || ^7.4 || ^8.1",
+        "symfony/twig-bridge": "^7.4 || ^8.1",
+        "symfony/twig-bundle": "^7.4 || ^8.1",
+        "symfony/validator": "^7.4 || ^8.1",
         "twig/string-extra": "^3.0",
         "twig/twig": "^3.15"
     },
@@ -79,12 +78,12 @@
         "phpunit/phpunit": "^11.5.38",
         "psr/event-dispatcher": "^1.0",
         "rector/rector": "^1.1 || ^2.0",
-        "symfony/browser-kit": "^6.4 || ^7.4 || ^8.1",
-        "symfony/css-selector": "^6.4 || ^7.4 || ^8.1",
-        "symfony/filesystem": "^6.4 || ^7.4 || ^8.1",
+        "symfony/browser-kit": "^7.4 || ^8.1",
+        "symfony/css-selector": "^7.4 || ^8.1",
+        "symfony/filesystem": "^7.4 || ^8.1",
         "symfony/maker-bundle": "^1.25",
         "symfony/security-acl": "^3.1",
-        "symfony/yaml": "^6.4 || ^7.4 || ^8.1"
+        "symfony/yaml": "^7.4 || ^8.1"
     },
     "conflict": {
         "symfony/security-acl": "<3.1 >=4.0"
@@ -96,12 +95,12 @@
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Sonata\\AdminBundle\\": "src/"
+            "Vivace\\AdminBundle\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Sonata\\AdminBundle\\Tests\\": "tests/"
+            "Vivace\\AdminBundle\\Tests\\": "tests/"
         }
     },
     "config": {

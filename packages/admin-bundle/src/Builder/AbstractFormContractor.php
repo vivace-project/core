@@ -3,28 +3,31 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Builder;
+namespace Vivace\AdminBundle\Builder;
 
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\Type\AdminType;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Form\Type\ModelHiddenType;
-use Sonata\AdminBundle\Form\Type\ModelListType;
-use Sonata\AdminBundle\Form\Type\ModelReferenceType;
-use Sonata\AdminBundle\Form\Type\ModelType;
-use Sonata\Form\Type\CollectionType;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormFactoryInterface;
 use Symfony\Component\Form\FormRegistryInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\Type\AdminType;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminBundle\Form\Type\ModelHiddenType;
+use Vivace\AdminBundle\Form\Type\ModelListType;
+use Vivace\AdminBundle\Form\Type\ModelReferenceType;
+use Vivace\AdminBundle\Form\Type\ModelType;
+use Vivace\Form\Type\CollectionType;
 
 abstract class AbstractFormContractor implements FormContractorInterface
 {
@@ -69,7 +72,7 @@ abstract class AbstractFormContractor implements FormContractorInterface
         array $formOptions = [],
     ): array {
         $options = [];
-        $options['sonata_field_description'] = $fieldDescription;
+        $options['vivace_field_description'] = $fieldDescription;
 
         if ($this->isAnyInstanceOf($type, [
             ModelType::class,
@@ -179,7 +182,7 @@ abstract class AbstractFormContractor implements FormContractorInterface
     private function getDefaultAdminTypeOptions(FieldDescriptionInterface $fieldDescription, array $formOptions): array
     {
         $typeOptions = [
-            'sonata_field_description' => $fieldDescription,
+            'vivace_field_description' => $fieldDescription,
             'data_class' => $fieldDescription->getAssociationAdmin()->getClass(),
             'empty_data' => static fn (): object => $fieldDescription->getAssociationAdmin()->getNewInstance(),
         ];

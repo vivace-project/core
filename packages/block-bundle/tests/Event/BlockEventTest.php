@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests;
+namespace Vivace\BlockBundle\Tests;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\Event\BlockEvent;
-use Sonata\BlockBundle\Model\BlockInterface;
+use Vivace\BlockBundle\Event\BlockEvent;
+use Vivace\BlockBundle\Model\BlockInterface;
 
 final class BlockEventTest extends TestCase
 {

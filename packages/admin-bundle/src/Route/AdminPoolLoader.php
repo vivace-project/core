@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Route;
+namespace Vivace\AdminBundle\Route;
 
-use Sonata\AdminBundle\Admin\Pool;
 use Symfony\Component\Config\Loader\Loader;
 use Symfony\Component\Config\Resource\FileResource;
 use Symfony\Component\Routing\RouteCollection as SymfonyRouteCollection;
+use Vivace\AdminBundle\Admin\Pool;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
  */
 final class AdminPoolLoader extends Loader
 {
-    public const ROUTE_TYPE_NAME = 'sonata_admin';
+    public const ROUTE_TYPE_NAME = 'vivace_admin';
 
     public function __construct(
         private Pool $pool,
@@ -43,7 +46,7 @@ final class AdminPoolLoader extends Loader
             $admin = $this->pool->getInstance($code);
 
             foreach ($admin->getRoutes()->getElements() as $route) {
-                $name = $route->getDefault('_sonata_name');
+                $name = $route->getDefault('_vivace_name');
                 \assert(\is_string($name));
                 $collection->add($name, $route);
             }

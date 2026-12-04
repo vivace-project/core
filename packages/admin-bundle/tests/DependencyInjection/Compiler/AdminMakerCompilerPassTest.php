@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractCompilerPassTestCase;
-use Sonata\AdminBundle\Controller\CRUDController;
-use Sonata\AdminBundle\DependencyInjection\Compiler\AdminMakerCompilerPass;
-use Sonata\AdminBundle\Maker\AdminMaker;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Vivace\AdminBundle\Controller\CRUDController;
+use Vivace\AdminBundle\DependencyInjection\Compiler\AdminMakerCompilerPass;
+use Vivace\AdminBundle\Maker\AdminMaker;
 
 final class AdminMakerCompilerPassTest extends AbstractCompilerPassTestCase
 {
@@ -26,7 +29,7 @@ final class AdminMakerCompilerPassTest extends AbstractCompilerPassTestCase
     {
         $this->compile();
 
-        self::assertContainerBuilderNotHasService('sonata.admin.maker');
+        self::assertContainerBuilderNotHasService('vivace.admin.maker');
     }
 
     public function testDoesNothingWithoutDefaultControllerParameter(): void
@@ -37,12 +40,12 @@ final class AdminMakerCompilerPassTest extends AbstractCompilerPassTestCase
             [],
             CRUDController::class,
         ]);
-        $this->container->setDefinition('sonata.admin.maker', $definition);
+        $this->container->setDefinition('vivace.admin.maker', $definition);
 
         $this->compile();
 
         self::assertContainerBuilderHasServiceDefinitionWithArgument(
-            'sonata.admin.maker',
+            'vivace.admin.maker',
             2,
             CRUDController::class
         );
@@ -56,14 +59,14 @@ final class AdminMakerCompilerPassTest extends AbstractCompilerPassTestCase
             [],
             CRUDController::class,
         ]);
-        $this->container->setDefinition('sonata.admin.maker', $definition);
+        $this->container->setDefinition('vivace.admin.maker', $definition);
 
-        $this->container->setParameter('sonata.admin.configuration.default_controller', CRUDController::class);
+        $this->container->setParameter('vivace.admin.configuration.default_controller', CRUDController::class);
 
         $this->compile();
 
         self::assertContainerBuilderHasServiceDefinitionWithArgument(
-            'sonata.admin.maker',
+            'vivace.admin.maker',
             2,
             CRUDController::class
         );
@@ -75,19 +78,19 @@ final class AdminMakerCompilerPassTest extends AbstractCompilerPassTestCase
         $definition->setArguments([
             'dir',
             [],
-            'sonata.admin.controller.crud',
+            'vivace.admin.controller.crud',
         ]);
-        $this->container->setDefinition('sonata.admin.maker', $definition);
+        $this->container->setDefinition('vivace.admin.maker', $definition);
 
         $definition = new Definition(CRUDController::class);
-        $this->container->setDefinition('sonata.admin.controller.crud', $definition);
+        $this->container->setDefinition('vivace.admin.controller.crud', $definition);
 
-        $this->container->setParameter('sonata.admin.configuration.default_controller', 'sonata.admin.controller.crud');
+        $this->container->setParameter('vivace.admin.configuration.default_controller', 'vivace.admin.controller.crud');
 
         $this->compile();
 
         self::assertContainerBuilderHasServiceDefinitionWithArgument(
-            'sonata.admin.maker',
+            'vivace.admin.maker',
             2,
             CRUDController::class
         );

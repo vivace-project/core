@@ -1,10 +1,13 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 import { Controller } from '@hotwired/stimulus';
@@ -31,14 +34,14 @@ export default class extends Controller {
 
     this.element.insertBefore(item, button);
     this.numItemsValue += 1;
-    this.dispatch('sonata-admin-append-form-element', {
+    this.dispatch('vivace-admin-append-form-element', {
       prefix: '',
       detail: {
         item,
       },
     });
 
-    this.dispatch('sonata-collection-item-added', {
+    this.dispatch('vivace-collection-item-added', {
       prefix: '',
       detail: {
         item,
@@ -52,7 +55,7 @@ export default class extends Controller {
       return el.contains(button);
     });
 
-    this.dispatch('sonata-collection-item-deleted', {
+    this.dispatch('vivace-collection-item-deleted', {
       prefix: '',
       detail: {
         item,
@@ -60,7 +63,7 @@ export default class extends Controller {
     });
 
     item.remove();
-    this.dispatch('sonata-collection-item-deleted-successful', {
+    this.dispatch('vivace-collection-item-deleted-successful', {
       prefix: '',
     });
   }

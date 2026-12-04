@@ -3,20 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form\Type;
+namespace Vivace\AdminBundle\Form\Type;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\DataTransformer\ArrayToModelTransformer;
-use Sonata\AdminBundle\Manipulator\ObjectManipulator;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -26,6 +25,10 @@ use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\Exception\NoSuchIndexException;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\DataTransformer\ArrayToModelTransformer;
+use Vivace\AdminBundle\Manipulator\ObjectManipulator;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -117,7 +120,7 @@ final class AdminType extends AbstractType
 
         // NEXT_MAJOR: Remove the btn_catalogue usage.
         $view->vars['btn_translation_domain'] =
-            'SonataAdminBundle' !== $options['btn_translation_domain']
+            'VivaceAdminBundle' !== $options['btn_translation_domain']
                 ? $options['btn_translation_domain']
                 : $options['btn_catalogue'];
         $view->vars['btn_catalogue'] = $options['btn_catalogue'];
@@ -138,17 +141,17 @@ final class AdminType extends AbstractType
             'btn_add' => 'link_add',
             'btn_list' => 'link_list',
             'btn_delete' => 'link_delete',
-            'btn_catalogue' => 'SonataAdminBundle', // NEXT_MAJOR: Remove this option.
-            'btn_translation_domain' => 'SonataAdminBundle',
+            'btn_catalogue' => 'VivaceAdminBundle', // NEXT_MAJOR: Remove this option.
+            'btn_translation_domain' => 'VivaceAdminBundle',
             'collection_by_reference' => true,
         ]);
 
         $resolver->setDeprecated(
             'btn_catalogue',
-            'sonata-project/admin-bundle',
+            'vivace-project/admin-bundle',
             '4.9',
             static function (Options $options, mixed $value): string {
-                if ('SonataAdminBundle' !== $value) {
+                if ('VivaceAdminBundle' !== $value) {
                     return 'Passing a value to option "btn_catalogue" is deprecated! Use "btn_translation_domain" instead!';
                 }
 
@@ -159,7 +162,7 @@ final class AdminType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_type_admin';
+        return 'vivace_type_admin';
     }
 
     /**
@@ -169,11 +172,11 @@ final class AdminType extends AbstractType
      */
     private function getFieldDescription(array $options): FieldDescriptionInterface
     {
-        if (!isset($options['sonata_field_description'])) {
-            throw new \RuntimeException('Please provide a valid `sonata_field_description` option');
+        if (!isset($options['vivace_field_description'])) {
+            throw new \RuntimeException('Please provide a valid `vivace_field_description` option');
         }
 
-        return $options['sonata_field_description'];
+        return $options['vivace_field_description'];
     }
 
     /**

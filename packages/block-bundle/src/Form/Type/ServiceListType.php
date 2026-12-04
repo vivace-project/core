@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Form\Type;
+namespace Vivace\BlockBundle\Form\Type;
 
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\EditableBlockService;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\EditableBlockService;
 
 final class ServiceListType extends AbstractType
 {
@@ -28,7 +31,7 @@ final class ServiceListType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_block_service_choice';
+        return 'vivace_block_service_choice';
     }
 
     public function getParent(): string

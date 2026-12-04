@@ -3,32 +3,35 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Action;
+namespace Vivace\AdminBundle\Tests\Action;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Action\GetShortObjectDescriptionAction;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Exception\BadRequestParamHttpException;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistry;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
+use Vivace\AdminBundle\Action\GetShortObjectDescriptionAction;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Exception\BadRequestParamHttpException;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistry;
 
 final class GetShortObjectDescriptionActionTest extends TestCase
 {
@@ -65,7 +68,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionInvalidAdmin(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'non_existing_code',
+            '_vivace_admin' => 'non_existing_code',
             'objectId' => 42,
             'uniqid' => 'asdasd123',
         ]);
@@ -84,7 +87,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
         $this->adminFetcher->method('get')->willReturn($this->admin);
 
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'uniqid' => 'asdasd123',
         ]);
@@ -98,7 +101,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionEmptyObjectId(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'uniqid' => 'asdasd123',
             '_format' => 'html',
         ]);
@@ -118,7 +121,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
         ]);
 
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'uniqid' => 'asdasd123',
             '_format' => 'html',
@@ -130,7 +133,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
 
         $this->admin->method('getObject')->with(42)->willReturn($object);
         $this->admin->method('toString')->with($object)->willReturn('bar');
-        $this->admin->method('getCode')->willReturn('sonata.post.admin');
+        $this->admin->method('getCode')->willReturn('vivace.post.admin');
         $this->admin->method('getTemplateRegistry')->willReturn($templateRegistry);
 
         $response = ($this->action)($request);
@@ -141,7 +144,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionEmptyObjectIdAsJson(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'uniqid' => 'asdasd123',
             '_format' => 'json',
         ]);
@@ -159,7 +162,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionObjectAsJson(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'uniqid' => 'asdasd123',
             '_format' => 'json',
@@ -181,7 +184,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionSubclassQueryParameterTemporaryRemoved(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             'uniqid' => 'asdasd123',
             'subclass' => $subclass = uniqid('subclass'),
@@ -217,7 +220,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionAccessDenied(array $grantedActions): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             '_format' => 'json',
         ]);
@@ -250,7 +253,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     public function testGetShortObjectDescriptionActionAccessGranted(string $grantedAction): void
     {
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             '_format' => 'json',
         ]);
@@ -289,7 +292,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
         ]);
 
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             '_format' => 'html',
         ]);
@@ -316,7 +319,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
         $action = new GetShortObjectDescriptionAction($this->twig, $this->adminFetcher);
 
         $request = new Request([
-            '_sonata_admin' => 'sonata.post.admin',
+            '_vivace_admin' => 'vivace.post.admin',
             'objectId' => 42,
             '_format' => 'json',
         ]);
@@ -340,7 +343,7 @@ final class GetShortObjectDescriptionActionTest extends TestCase
     {
         $this->expectUserDeprecationMessage(\sprintf(
             'Not passing an instance of %s as argument 3 of "%s::__construct()" is deprecated since'
-            .' sonata-project/admin-bundle 4.x and will throw an error in 5.0.',
+            .' vivace-project/admin-bundle 4.x and will throw an error in 5.0.',
             RequestStack::class,
             GetShortObjectDescriptionAction::class
         ));

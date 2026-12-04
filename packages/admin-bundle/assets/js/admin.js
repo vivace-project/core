@@ -1,10 +1,13 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 import Config from './core/config';
@@ -53,13 +56,13 @@ const Admin = {
       overflow: 'auto',
     });
 
-    jQuery(modal).trigger('sonata-admin-setup-list-modal');
+    jQuery(modal).trigger('vivace-admin-setup-list-modal');
   },
   setup_select2(subject) {
     if (Admin.get_config('USE_SELECT2')) {
       Admin.log('[core|setup_select2] configure Select2 on', subject);
 
-      jQuery('select:not([data-sonata-select2="false"])', subject).each((index, element) => {
+      jQuery('select:not([data-vivace-select2="false"])', subject).each((index, element) => {
         const select = jQuery(element);
         let allowClearEnabled = false;
         const popover = select.data('popover');
@@ -72,23 +75,23 @@ const Admin = {
         if (
           select.find('option[value=""]').length ||
           (select.attr('data-placeholder') && select.attr('data-placeholder').length) ||
-          select.attr('data-sonata-select2-allow-clear') === 'true'
+          select.attr('data-vivace-select2-allow-clear') === 'true'
         ) {
           allowClearEnabled = true;
-        } else if (select.attr('data-sonata-select2-allow-clear') === 'false') {
+        } else if (select.attr('data-vivace-select2-allow-clear') === 'false') {
           allowClearEnabled = false;
         }
 
-        if (select.attr('data-sonata-select2-allow-tags') === 'true') {
+        if (select.attr('data-vivace-select2-allow-tags') === 'true') {
           allowTags = true;
         }
 
-        if (select.attr('data-sonata-select2-maximumSelectionLength')) {
-          maximumSelectionLength = select.attr('data-sonata-select2-maximumSelectionLength');
+        if (select.attr('data-vivace-select2-maximumSelectionLength')) {
+          maximumSelectionLength = select.attr('data-vivace-select2-maximumSelectionLength');
         }
 
-        if (select.attr('data-sonata-select2-minimumResultsForSearch')) {
-          minimumResultsForSearch = select.attr('data-sonata-select2-minimumResultsForSearch');
+        if (select.attr('data-vivace-select2-minimumResultsForSearch')) {
+          minimumResultsForSearch = select.attr('data-vivace-select2-minimumResultsForSearch');
         }
 
         select.select2({
@@ -113,7 +116,7 @@ const Admin = {
       Admin.log('[core|setup_icheck] configure iCheck on', subject);
 
       const inputs = jQuery(
-        'input[type="checkbox"]:not(label.btn > input, [data-sonata-icheck="false"]), input[type="radio"]:not(label.btn > input, [data-sonata-icheck="false"])',
+        'input[type="checkbox"]:not(label.btn > input, [data-vivace-icheck="false"]), input[type="radio"]:not(label.btn > input, [data-vivace-icheck="false"])',
         subject
       );
       inputs.iCheck({
@@ -220,7 +223,7 @@ const Admin = {
       return;
     }
 
-    const msg = `[Sonata.Admin] ${Array.prototype.join.call(args, ', ')}`;
+    const msg = `[Vivace.Admin] ${Array.prototype.join.call(args, ', ')}`;
     if (window.console && window.console.log) {
       window.console.log(msg);
     } else if (window.opera && window.opera.postError) {
@@ -231,7 +234,7 @@ const Admin = {
   setup_inline_form_errors(subject) {
     Admin.log('[core|setup_inline_form_errors] show first tab with errors', subject);
 
-    const deleteCheckboxSelector = '.sonata-ba-field-inline-table [id$="_delete"][type="checkbox"]';
+    const deleteCheckboxSelector = '.vivace-ba-field-inline-table [id$="_delete"][type="checkbox"]';
 
     jQuery(deleteCheckboxSelector, subject).each((index, element) => {
       Admin.switch_inline_form_errors(jQuery(element));
@@ -248,8 +251,8 @@ const Admin = {
   switch_inline_form_errors(subject) {
     Admin.log('[core|switch_inline_form_errors] switch_inline_form_errors', subject);
 
-    const row = subject.closest('.sonata-ba-field-inline-table');
-    const errors = row.find('.sonata-ba-field-error-messages');
+    const row = subject.closest('.vivace-ba-field-inline-table');
+    const errors = row.find('.vivace-ba-field-error-messages');
     if (subject.is(':checked')) {
       row.find('[required]').removeAttr('required').attr('data-required', 'required');
       errors.hide();
@@ -378,7 +381,7 @@ jQuery(() => {
   Admin.shared_setup(document);
 });
 
-jQuery(document).on('sonata-admin-append-form-element', (event) => {
+jQuery(document).on('vivace-admin-append-form-element', (event) => {
   Admin.setup_select2(event.target);
   Admin.setup_icheck(event.target);
 });

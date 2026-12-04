@@ -3,36 +3,39 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Route;
+namespace Vivace\AdminBundle\Tests\Route;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Route\DefaultRouteGenerator;
-use Sonata\AdminBundle\Route\RouteCollection;
-use Sonata\AdminBundle\Route\RoutesCache;
 use Symfony\Component\Filesystem\Filesystem;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\RouterInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Route\DefaultRouteGenerator;
+use Vivace\AdminBundle\Route\RouteCollection;
+use Vivace\AdminBundle\Route\RoutesCache;
 
 final class DefaultRouteGeneratorTest extends TestCase
 {
-    private const ROUTER_DOMAIN = 'http://sonata-project';
+    private const ROUTER_DOMAIN = 'http://vivace-project';
 
     private string $cacheTempFolder;
 
     protected function setUp(): void
     {
-        $this->cacheTempFolder = \sprintf('%s/sonata_test_route', sys_get_temp_dir());
+        $this->cacheTempFolder = \sprintf('%s/vivace_test_route', sys_get_temp_dir());
 
         $filesystem = new Filesystem();
         $filesystem->remove($this->cacheTempFolder);

@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Type;
+namespace Vivace\AdminBundle\Tests\Form\Type;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Sonata\AdminBundle\Form\ChoiceList\ModelChoiceLoader;
-use Sonata\AdminBundle\Form\Type\ModelType;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\PropertyAccess;
+use Vivace\AdminBundle\Form\ChoiceList\ModelChoiceLoader;
+use Vivace\AdminBundle\Form\Type\ModelType;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
 
 final class ModelTypeTest extends TypeTestCase
 {
@@ -59,8 +62,8 @@ final class ModelTypeTest extends TypeTestCase
         static::assertSame('link_add', $resolvedOptions['btn_add']);
         static::assertSame('link_list', $resolvedOptions['btn_list']);
         static::assertSame('link_delete', $resolvedOptions['btn_delete']);
-        static::assertSame('SonataAdminBundle', $resolvedOptions['btn_catalogue']);
-        static::assertSame('SonataAdminBundle', $resolvedOptions['btn_translation_domain']);
+        static::assertSame('VivaceAdminBundle', $resolvedOptions['btn_catalogue']);
+        static::assertSame('VivaceAdminBundle', $resolvedOptions['btn_translation_domain']);
         static::assertInstanceOf(ModelChoiceLoader::class, $resolvedOptions['choice_loader']);
 
         $modelManager->expects(static::exactly($expectedModelManagerFindCalls))
@@ -102,8 +105,8 @@ final class ModelTypeTest extends TypeTestCase
         static::assertSame('link_add', $options['btn_add']);
         static::assertSame('link_list', $options['btn_list']);
         static::assertSame('link_delete', $options['btn_delete']);
-        static::assertSame('SonataAdminBundle', $options['btn_catalogue']);
-        static::assertSame('SonataAdminBundle', $options['btn_translation_domain']);
+        static::assertSame('VivaceAdminBundle', $options['btn_catalogue']);
+        static::assertSame('VivaceAdminBundle', $options['btn_translation_domain']);
         static::assertInstanceOf(ModelChoiceLoader::class, $options['choice_loader']);
     }
 

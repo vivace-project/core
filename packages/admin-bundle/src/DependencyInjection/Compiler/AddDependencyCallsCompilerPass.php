@@ -3,20 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\DependencyInjection\Compiler;
 
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Datagrid\Pager;
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
-use Sonata\AdminBundle\Templating\MutableTemplateRegistry;
 use Symfony\Component\DependencyInjection\ChildDefinition;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\Compiler\ServiceLocatorTagPass;
@@ -25,6 +24,10 @@ use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\InvalidArgumentException;
 use Symfony\Component\DependencyInjection\Reference;
 use Symfony\Component\String\UnicodeString;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Datagrid\Pager;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
+use Vivace\AdminBundle\Templating\MutableTemplateRegistry;
 
 /**
  * Add all dependencies to the Admin class, this avoids writing too many lines
@@ -38,14 +41,14 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->has('sonata.admin.pool')) {
+        if (!$container->has('vivace.admin.pool')) {
             return;
         }
 
         // check if translator service exist
         if (!$container->has('translator')) {
             throw new \RuntimeException('The "translator" service is not yet enabled.
-                It\'s required by SonataAdmin to display all labels properly.
+                It\'s required by VivaceAdmin to display all labels properly.
                 To learn how to enable the translator service please visit:
                 http://symfony.com/doc/current/translation.html#configuration
              ');
@@ -54,19 +57,19 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         $parameterBag = $container->getParameterBag();
         $groupDefaults = $admins = $adminServices = $classes = [];
 
-        $pool = $container->getDefinition('sonata.admin.pool');
-        $defaultController = $container->getParameter('sonata.admin.configuration.default_controller');
+        $pool = $container->getDefinition('vivace.admin.pool');
+        $defaultController = $container->getParameter('vivace.admin.configuration.default_controller');
         \assert(\is_string($defaultController));
 
-        $defaultGroup = $container->getParameter('sonata.admin.configuration.default_group');
+        $defaultGroup = $container->getParameter('vivace.admin.configuration.default_group');
         \assert(\is_string($defaultGroup));
         // NEXT_MAJOR: Remove this variable.
-        $defaultLabelCatalogue = $container->getParameter('sonata.admin.configuration.default_label_catalogue');
+        $defaultLabelCatalogue = $container->getParameter('vivace.admin.configuration.default_label_catalogue');
         \assert(\is_string($defaultLabelCatalogue));
         // NEXT_MAJOR: Remove the fallback.
-        $defaultTranslationDomain = $container->getParameter('sonata.admin.configuration.default_translation_domain') ?? $defaultLabelCatalogue;
+        $defaultTranslationDomain = $container->getParameter('vivace.admin.configuration.default_translation_domain') ?? $defaultLabelCatalogue;
         \assert(\is_string($defaultTranslationDomain));
-        $defaultIcon = $container->getParameter('sonata.admin.configuration.default_icon');
+        $defaultIcon = $container->getParameter('vivace.admin.configuration.default_icon');
         \assert(\is_string($defaultIcon));
 
         $defaultValues = [
@@ -80,15 +83,15 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
             if (\count($tags) > 1) {
                 // NEXT_MAJOR: Remove deprecation error with the exception below.
                 @trigger_error(\sprintf(
-                    'Found multiple sonata.admin tags in service %s. Tagging a service with sonata.admin more
+                    'Found multiple vivace.admin tags in service %s. Tagging a service with vivace.admin more
                     than once is not supported, and will result in a RuntimeException in 5.0.',
                     $id
                 ), \E_USER_DEPRECATED);
 
                 // NEXT_MAJOR: Enable this exception.
                 // throw new \RuntimeException(sprintf(
-                //    'Found multiple sonata.admin tags in service %s. Tagging a service with sonata.admin more
-                //    than once is not supported. Consider defining multiple services with different sonata.admin tag
+                //    'Found multiple vivace.admin tags in service %s. Tagging a service with vivace.admin more
+                //    than once is not supported. Consider defining multiple services with different vivace.admin tag
                 //    parameters if this is really needed.',
                 //    $id
                 // ));
@@ -165,7 +168,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                 if (isset($attributes['label_catalogue'])) {
                     @trigger_error(
                         'The "label_catalogue" attribute is deprecated'
-                        .' since sonata-project/admin-bundle 4.9 and will throw an error in 5.0.',
+                        .' since vivace-project/admin-bundle 4.9 and will throw an error in 5.0.',
                         \E_USER_DEPRECATED
                     );
                 }
@@ -213,9 +216,9 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
             }
         }
 
-        $dashboardGroupsSettings = $container->getParameter('sonata.admin.configuration.dashboard_groups');
+        $dashboardGroupsSettings = $container->getParameter('vivace.admin.configuration.dashboard_groups');
         \assert(\is_array($dashboardGroupsSettings));
-        $sortAdmins = $container->getParameter('sonata.admin.configuration.sort_admins');
+        $sortAdmins = $container->getParameter('vivace.admin.configuration.sort_admins');
         \assert(\is_bool($sortAdmins));
 
         $sortAdminsByPriority = true;
@@ -348,24 +351,24 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
             throw new InvalidArgumentException(\sprintf('Missing tag information "manager_type" on service "%s".', $serviceId));
         }
 
-        $overwriteAdminConfiguration = $container->getParameter('sonata.admin.configuration.default_admin_services');
+        $overwriteAdminConfiguration = $container->getParameter('vivace.admin.configuration.default_admin_services');
         \assert(\is_array($overwriteAdminConfiguration));
 
         $defaultAddServices = [
-            'model_manager' => \sprintf('sonata.admin.manager.%s', $managerType),
-            'data_source' => \sprintf('sonata.admin.data_source.%s', $managerType),
-            'field_description_factory' => \sprintf('sonata.admin.field_description_factory.%s', $managerType),
-            'form_contractor' => \sprintf('sonata.admin.builder.%s_form', $managerType),
-            'show_builder' => \sprintf('sonata.admin.builder.%s_show', $managerType),
-            'list_builder' => \sprintf('sonata.admin.builder.%s_list', $managerType),
-            'datagrid_builder' => \sprintf('sonata.admin.builder.%s_datagrid', $managerType),
+            'model_manager' => \sprintf('vivace.admin.manager.%s', $managerType),
+            'data_source' => \sprintf('vivace.admin.data_source.%s', $managerType),
+            'field_description_factory' => \sprintf('vivace.admin.field_description_factory.%s', $managerType),
+            'form_contractor' => \sprintf('vivace.admin.builder.%s_form', $managerType),
+            'show_builder' => \sprintf('vivace.admin.builder.%s_show', $managerType),
+            'list_builder' => \sprintf('vivace.admin.builder.%s_list', $managerType),
+            'datagrid_builder' => \sprintf('vivace.admin.builder.%s_datagrid', $managerType),
             'translator' => 'translator',
-            'configuration_pool' => 'sonata.admin.pool',
-            'route_generator' => 'sonata.admin.route.default_generator',
-            'security_handler' => 'sonata.admin.security.handler',
+            'configuration_pool' => 'vivace.admin.pool',
+            'route_generator' => 'vivace.admin.route.default_generator',
+            'security_handler' => 'vivace.admin.security.handler',
             'menu_factory' => 'knp_menu.factory',
-            'route_builder' => 'sonata.admin.route.path_info',
-            'label_translator_strategy' => 'sonata.admin.label.strategy.native',
+            'route_builder' => 'vivace.admin.route.path_info',
+            'label_translator_strategy' => 'vivace.admin.label.strategy.native',
         ];
 
         $methodCalls[] = ['setManagerType', [$managerType]];
@@ -384,14 +387,14 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
             $methodCalls[] = [$method, $args];
         }
 
-        $defaultController = $container->getParameter('sonata.admin.configuration.default_controller');
+        $defaultController = $container->getParameter('vivace.admin.configuration.default_controller');
         \assert(\is_string($defaultController));
 
         $modelClass = $attributes['model_class'] ?? null;
         if (null === $modelClass) {
             @trigger_error(
                 'Not setting the "model_class" attribute is deprecated'
-                .' since sonata-project/admin-bundle 4.8 and will throw an error in 5.0.',
+                .' since vivace-project/admin-bundle 4.8 and will throw an error in 5.0.',
                 \E_USER_DEPRECATED
             );
 
@@ -414,17 +417,17 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         $methodCalls[] = ['setLabel', [$label]];
 
         // NEXT_MAJOR: Remove the fallback.
-        $defaultTranslationDomain = $container->getParameter('sonata.admin.configuration.default_translation_domain') ?? 'messages';
+        $defaultTranslationDomain = $container->getParameter('vivace.admin.configuration.default_translation_domain') ?? 'messages';
         \assert(\is_string($defaultTranslationDomain));
 
         $translationDomain = $attributes['translation_domain'] ?? $defaultTranslationDomain;
         $methodCalls[] = ['setTranslationDomain', [$translationDomain]];
 
         $persistFilters = $attributes['persist_filters']
-            ?? $container->getParameter('sonata.admin.configuration.filters.persist');
+            ?? $container->getParameter('vivace.admin.configuration.filters.persist');
         \assert(\is_bool($persistFilters));
         $filtersPersister = $attributes['filter_persister']
-            ?? $container->getParameter('sonata.admin.configuration.filters.persister');
+            ?? $container->getParameter('vivace.admin.configuration.filters.persister');
         \assert(\is_string($filtersPersister));
 
         // configure filters persistence, if configured to
@@ -433,7 +436,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         }
 
         $showMosaicButton = $attributes['show_mosaic_button']
-            ?? $container->getParameter('sonata.admin.configuration.show.mosaic.button');
+            ?? $container->getParameter('vivace.admin.configuration.show.mosaic.button');
         \assert(\is_bool($showMosaicButton));
 
         $listModes = TaggedAdminInterface::DEFAULT_LIST_MODES;
@@ -442,11 +445,11 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         }
         $methodCalls[] = ['setListModes', [$listModes]];
 
-        if ($container->hasParameter('sonata.admin.configuration.security.information') && !$definition->hasMethodCall('setSecurityInformation')) {
-            $methodCalls[] = ['setSecurityInformation', ['%sonata.admin.configuration.security.information%']];
+        if ($container->hasParameter('vivace.admin.configuration.security.information') && !$definition->hasMethodCall('setSecurityInformation')) {
+            $methodCalls[] = ['setSecurityInformation', ['%vivace.admin.configuration.security.information%']];
         }
 
-        $defaultTemplates = $container->getParameter('sonata.admin.configuration.templates');
+        $defaultTemplates = $container->getParameter('vivace.admin.configuration.templates');
         \assert(\is_array($defaultTemplates));
 
         if (!$definition->hasMethodCall('setFormTheme')) {
@@ -466,7 +469,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         ContainerBuilder $container,
         Definition $definition,
     ): void {
-        $definedTemplates = $container->getParameter('sonata.admin.configuration.templates');
+        $definedTemplates = $container->getParameter('vivace.admin.configuration.templates');
         \assert(\is_array($definedTemplates));
 
         $methods = [];
@@ -489,10 +492,10 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                 && Pager::TYPE_SIMPLE === $args[0]
                 && (
                     !isset($definedTemplates['pager_results'])
-                    || '@SonataAdmin/Pager/results.html.twig' === $definedTemplates['pager_results']
+                    || '@VivaceAdmin/Pager/results.html.twig' === $definedTemplates['pager_results']
                 )
             ) {
-                $definedTemplates['pager_results'] = '@SonataAdmin/Pager/simple_pager_results.html.twig';
+                $definedTemplates['pager_results'] = '@VivaceAdmin/Pager/simple_pager_results.html.twig';
             }
 
             $methods[$pos] = [$method, $args];
@@ -504,13 +507,13 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         $templateRegistryId = \sprintf('%s.template_registry', $serviceId);
         $templateRegistryDefinition = $container
             ->register($templateRegistryId, MutableTemplateRegistry::class)
-            ->addTag('sonata.admin.template_registry')
+            ->addTag('vivace.admin.template_registry')
             ->setPublic(true); // Temporary fix until we can support service locators
 
-        if ($container->getParameter('sonata.admin.configuration.templates') !== $definedTemplates) {
+        if ($container->getParameter('vivace.admin.configuration.templates') !== $definedTemplates) {
             $templateRegistryDefinition->addArgument($definedTemplates);
         } else {
-            $templateRegistryDefinition->addArgument('%sonata.admin.configuration.templates%');
+            $templateRegistryDefinition->addArgument('%vivace.admin.configuration.templates%');
         }
 
         $definition->addMethodCall('setTemplateRegistry', [new Reference($templateRegistryId)]);

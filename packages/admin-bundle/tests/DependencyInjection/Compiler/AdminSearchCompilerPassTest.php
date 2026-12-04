@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use Matthias\SymfonyDependencyInjectionTest\PhpUnit\AbstractCompilerPassTestCase;
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
-use Sonata\AdminBundle\DependencyInjection\Compiler\AdminSearchCompilerPass;
-use Sonata\AdminBundle\Tests\Fixtures\Admin\PostAdmin;
-use Sonata\AdminBundle\Tests\Fixtures\Bundle\Entity\Post;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
+use Vivace\AdminBundle\DependencyInjection\Compiler\AdminSearchCompilerPass;
+use Vivace\AdminBundle\Tests\Fixtures\Admin\PostAdmin;
+use Vivace\AdminBundle\Tests\Fixtures\Bundle\Entity\Post;
 
 /**
  * @author Javier Spagnoletti <phansys@gmail.com>
@@ -53,12 +56,12 @@ final class AdminSearchCompilerPassTest extends AbstractCompilerPassTestCase
         $this->setDefinition('admin.baz', $adminBazDefinition);
 
         $searchHandlerDefinition = new Definition();
-        $this->setDefinition('sonata.admin.search.handler', $searchHandlerDefinition);
+        $this->setDefinition('vivace.admin.search.handler', $searchHandlerDefinition);
 
         $this->compile();
 
         self::assertContainerBuilderHasServiceDefinitionWithMethodCall(
-            'sonata.admin.search.handler',
+            'vivace.admin.search.handler',
             'configureAdminSearch',
             [['admin_foo_code' => true, 'admin_bar_code' => false]]
         );

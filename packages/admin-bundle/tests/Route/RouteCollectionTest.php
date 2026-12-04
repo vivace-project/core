@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Route;
+namespace Vivace\AdminBundle\Tests\Route;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Controller\CRUDController;
-use Sonata\AdminBundle\Route\RouteCollection;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Route;
+use Vivace\AdminBundle\Controller\CRUDController;
+use Vivace\AdminBundle\Route\RouteCollection;
 
 final class RouteCollectionTest extends TestCase
 {
@@ -135,8 +138,8 @@ final class RouteCollectionTest extends TestCase
         $route = $routeCollection->get('view');
 
         static::assertSame('BundleName:ControllerName:view', $route->getDefault('_controller'));
-        static::assertSame('baseCodeRoute', $route->getDefault('_sonata_admin'));
-        static::assertSame('baseRouteName_view', $route->getDefault('_sonata_name'));
+        static::assertSame('baseCodeRoute', $route->getDefault('_vivace_admin'));
+        static::assertSame('baseRouteName_view', $route->getDefault('_vivace_name'));
     }
 
     public function testRouteWithAllConstructorParameters(): void
@@ -191,8 +194,8 @@ final class RouteCollectionTest extends TestCase
         $route = $routeCollection->get('view');
 
         static::assertSame('baseControllerServiceName::viewAction', $route->getDefault('_controller'));
-        static::assertSame('baseCodeRoute', $route->getDefault('_sonata_admin'));
-        static::assertSame('baseRouteName_view', $route->getDefault('_sonata_name'));
+        static::assertSame('baseCodeRoute', $route->getDefault('_vivace_admin'));
+        static::assertSame('baseRouteName_view', $route->getDefault('_vivace_name'));
     }
 
     public function testControllerWithFQCN(): void
@@ -201,7 +204,7 @@ final class RouteCollectionTest extends TestCase
         $routeCollection->add('view');
         $route = $routeCollection->get('view');
 
-        static::assertSame('Sonata\AdminBundle\Controller\CRUDController::viewAction', $route->getDefault('_controller'));
+        static::assertSame('Vivace\AdminBundle\Controller\CRUDController::viewAction', $route->getDefault('_controller'));
     }
 
     public function testControllerWithBundleSubFolder(): void

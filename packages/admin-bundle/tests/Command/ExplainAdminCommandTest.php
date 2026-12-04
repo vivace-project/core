@@ -3,31 +3,34 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Command;
+namespace Vivace\AdminBundle\Tests\Command;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Builder\DatagridBuilderInterface;
-use Sonata\AdminBundle\Builder\ListBuilderInterface;
-use Sonata\AdminBundle\Command\ExplainAdminCommand;
-use Sonata\AdminBundle\Controller\CRUDController;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Route\RouteCollection;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\Form\FormBuilderInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Builder\DatagridBuilderInterface;
+use Vivace\AdminBundle\Builder\ListBuilderInterface;
+use Vivace\AdminBundle\Command\ExplainAdminCommand;
+use Vivace\AdminBundle\Controller\CRUDController;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Route\RouteCollection;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -77,7 +80,7 @@ final class ExplainAdminCommandTest extends TestCase
 
         $fieldDescription1
             ->method('getTemplate')
-            ->willReturn('@SonataAdmin/CRUD/foo_text.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/foo_text.html.twig');
 
         $fieldDescription2 = $this->createMock(FieldDescriptionInterface::class);
 
@@ -87,7 +90,7 @@ final class ExplainAdminCommandTest extends TestCase
 
         $fieldDescription2
             ->method('getTemplate')
-            ->willReturn('@SonataAdmin/CRUD/bar_datetime.html.twig');
+            ->willReturn('@VivaceAdmin/CRUD/bar_datetime.html.twig');
 
         $this->admin
             ->method('getListFieldDescriptions')
@@ -162,7 +165,7 @@ final class ExplainAdminCommandTest extends TestCase
             ->method('getListBuilder')
             ->willReturn($listBuilder);
 
-        $command = $this->application->find('sonata:admin:explain');
+        $command = $this->application->find('vivace:admin:explain');
         $commandTester = new CommandTester($command);
         $commandTester->execute(['command' => $command->getName(), 'admin' => 'acme.admin.foo']);
 
@@ -181,7 +184,7 @@ final class ExplainAdminCommandTest extends TestCase
 
     public function testExecuteNonAdminService(): void
     {
-        $command = $this->application->find('sonata:admin:explain');
+        $command = $this->application->find('vivace:admin:explain');
         $commandTester = new CommandTester($command);
 
         $this->expectException(\InvalidArgumentException::class);

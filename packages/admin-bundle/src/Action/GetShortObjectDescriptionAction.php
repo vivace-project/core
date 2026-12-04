@@ -3,20 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Action;
+namespace Vivace\AdminBundle\Action;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Exception\BadRequestParamHttpException;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
 use Symfony\Component\HttpFoundation\JsonResponse;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
@@ -25,6 +24,10 @@ use Symfony\Component\HttpKernel\Exception\BadRequestHttpException;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
 use Twig\Environment;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Exception\BadRequestParamHttpException;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
 
 final class GetShortObjectDescriptionAction
 {
@@ -37,7 +40,7 @@ final class GetShortObjectDescriptionAction
         if (null === $requestStack) {
             @trigger_error(\sprintf(
                 'Not passing an instance of %s as argument 3 of "%s()" is deprecated since'
-                .' sonata-project/admin-bundle 4.x and will throw an error in 5.0.',
+                .' vivace-project/admin-bundle 4.x and will throw an error in 5.0.',
                 RequestStack::class,
                 __METHOD__
             ), \E_USER_DEPRECATED);

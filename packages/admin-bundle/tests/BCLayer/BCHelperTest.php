@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\BCLayer;
+namespace Vivace\AdminBundle\Tests\BCLayer;
 
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\BCLayer\BCHelper;
-use Sonata\AdminBundle\Model\ProxyResolverInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Proxy\__CG__\stdClass as Proxy;
+use Vivace\AdminBundle\BCLayer\BCHelper;
+use Vivace\AdminBundle\Model\ProxyResolverInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Proxy\__CG__\stdClass as Proxy;
 
 final class BCHelperTest extends TestCase
 {
@@ -33,7 +36,7 @@ final class BCHelperTest extends TestCase
     {
         $this->expectUserDeprecationMessage(\sprintf(
             'Using proxy class "%s" without a model manager which implements %s is deprecated'
-            .' since sonata-project/admin-bundle version 4.17 and will not work in 5.0 version.',
+            .' since vivace-project/admin-bundle version 4.17 and will not work in 5.0 version.',
             Proxy::class,
             ProxyResolverInterface::class
         ));

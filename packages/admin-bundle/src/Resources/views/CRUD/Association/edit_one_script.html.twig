@@ -1,11 +1,14 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
@@ -32,15 +35,15 @@ This code manages the one-to-many association field popup
 
         // the ajax post
         jQuery(form).ajaxSubmit({
-            url: '{{ path('sonata_admin_append_form_element', {
-                '_sonata_admin': sonata_admin.admin.root.baseCodeRoute,
+            url: '{{ path('vivace_admin_append_form_element', {
+                '_vivace_admin': vivace_admin.admin.root.baseCodeRoute,
                 'elementId': id,
-                'objectId': sonata_admin.admin.root.id(sonata_admin.admin.root.subject),
-                'uniqid': sonata_admin.admin.root.uniqid,
-            } + sonata_admin.field_description.getOption('link_parameters', {})
+                'objectId': vivace_admin.admin.root.id(vivace_admin.admin.root.subject),
+                'uniqid': vivace_admin.admin.root.uniqid,
+            } + vivace_admin.field_description.getOption('link_parameters', {})
             + (
-                sonata_admin.admin.root.hasRequest()
-                ? sonata_admin.admin.root.request.attributes.get('_route_params', {})
+                vivace_admin.admin.root.hasRequest()
+                ? vivace_admin.admin.root.request.attributes.get('_route_params', {})
                 : {}
             ) + app.request.query.all|default({})
             ) }}',
@@ -69,8 +72,8 @@ This code manages the one-to-many association field popup
                     jQuery(form).attr('enctype', 'multipart/form-data');
                     jQuery(form).attr('encoding', 'multipart/form-data');
                 }
-                jQuery('#sonata-ba-field-container-{{ id }}').trigger('sonata.add_element');
-                jQuery('#field_container_{{ id }}').trigger('sonata.add_element');
+                jQuery('#vivace-ba-field-container-{{ id }}').trigger('vivace.add_element');
+                jQuery('#field_container_{{ id }}').trigger('vivace.add_element');
             }
         });
 

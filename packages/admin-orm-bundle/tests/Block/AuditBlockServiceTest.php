@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Block;
+namespace Vivace\AdminORMBundle\Tests\Block;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use SimpleThings\EntityAudit\AuditReader as SimpleThingsAuditReader;
 use SimpleThings\EntityAudit\Revision;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Model\Block;
-use Sonata\BlockBundle\Test\BlockServiceTestCase;
-use Sonata\DoctrineORMAdminBundle\Block\AuditBlockService;
+use Vivace\AdminORMBundle\Block\AuditBlockService;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Model\Block;
+use Vivace\BlockBundle\Test\BlockServiceTestCase;
 
 /**
  * @author Marko Kunic <kunicmarko20@gmail.com>
@@ -91,7 +94,7 @@ final class AuditBlockServiceTest extends BlockServiceTestCase
         self::assertSettings([
             'attr' => [],
             'limit' => 10,
-            'template' => '@SonataDoctrineORMAdmin/Block/block_audit.html.twig',
+            'template' => '@VivaceAdminORM/Block/block_audit.html.twig',
         ], $blockContext);
     }
 }

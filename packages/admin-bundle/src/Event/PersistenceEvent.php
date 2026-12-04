@@ -3,18 +3,21 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Event;
+namespace Vivace\AdminBundle\Event;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
 use Symfony\Contracts\EventDispatcher\Event;
+use Vivace\AdminBundle\Admin\AdminInterface;
 
 /**
  * This event is sent by hook:
@@ -23,8 +26,8 @@ use Symfony\Contracts\EventDispatcher\Event;
  *   - preRemove | postRemove.
  *
  * You can register the listener to the event dispatcher by using:
- *   - sonata.admin.event.persistence.[pre|post]_[persist|update|remove)
- *   - sonata.admin.event.persistence.[admin_code].[pre|post]_[persist|update|remove)  (not implemented yet)
+ *   - vivace.admin.event.persistence.[pre|post]_[persist|update|remove)
+ *   - vivace.admin.event.persistence.[admin_code].[pre|post]_[persist|update|remove)  (not implemented yet)
  *
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
  *

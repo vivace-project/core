@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection;
+namespace Vivace\AdminBundle\DependencyInjection;
 
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\DependencyInjection\Compiler\ExtensionCompilerPass;
-use Sonata\AdminBundle\Security\Acl\Permission\AdminPermissionMap;
-use Sonata\AdminBundle\Twig\IconRuntime;
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\DependencyInjection\Compiler\ExtensionCompilerPass;
+use Vivace\AdminBundle\Security\Acl\Permission\AdminPermissionMap;
+use Vivace\AdminBundle\Twig\IconRuntime;
 
 /**
  * This class contains the configuration information for the bundle.
@@ -33,7 +36,7 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *
  * NEXT_MAJOR: Remove the default_label_catalogue key.
  *
- * @phpstan-type SonataAdminConfigurationOptions = array{
+ * @phpstan-type VivaceAdminConfigurationOptions = array{
  *     confirm_exit: bool,
  *     default_admin_route: string,
  *     default_group: string,
@@ -57,18 +60,18 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *     use_select2: bool,
  *     use_stickyforms: bool,
  * }
- * @phpstan-type SonataAdminAsset = array{
+ * @phpstan-type VivaceAdminAsset = array{
  *     path: string,
  *     package_name: string|null,
  * }
- * @phpstan-type SonataAdminConfiguration = array{
+ * @phpstan-type VivaceAdminConfiguration = array{
  *     assets: array{
- *         extra_javascripts: list<SonataAdminAsset>,
- *         extra_stylesheets: list<SonataAdminAsset>,
- *         javascripts: list<SonataAdminAsset>,
- *         remove_javascripts: list<SonataAdminAsset>,
- *         remove_stylesheets: list<SonataAdminAsset>,
- *         stylesheets: list<SonataAdminAsset>,
+ *         extra_javascripts: list<VivaceAdminAsset>,
+ *         extra_stylesheets: list<VivaceAdminAsset>,
+ *         javascripts: list<VivaceAdminAsset>,
+ *         remove_javascripts: list<VivaceAdminAsset>,
+ *         remove_stylesheets: list<VivaceAdminAsset>,
+ *         stylesheets: list<VivaceAdminAsset>,
  *     },
  *     breadcrumbs: array{
  *         child_admin_route: string,
@@ -116,7 +119,7 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  *         admin_route: string,
  *         empty_boxes: 'show'|'fade'|'hide',
  *     },
- *     options: SonataAdminConfigurationOptions,
+ *     options: VivaceAdminConfigurationOptions,
  *     persist_filters: bool,
  *     security: array{
  *         acl_user_manager: string|null,
@@ -178,14 +181,14 @@ use Symfony\Component\Config\Definition\ConfigurationInterface;
  */
 final class Configuration implements ConfigurationInterface
 {
-    private const DEFAULT_PACKAGE = 'sonata_admin';
+    private const DEFAULT_PACKAGE = 'vivace_admin';
 
     /**
      * @return TreeBuilder<'array'>
      */
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('sonata_admin');
+        $treeBuilder = new TreeBuilder('vivace_admin');
         $rootNode = $treeBuilder->getRootNode();
 
         $rootNode
@@ -199,11 +202,11 @@ final class Configuration implements ConfigurationInterface
                     ->fixXmlConfig('admin_permission')
                     ->fixXmlConfig('object_permission')
                     ->children()
-                        // NEXT_MAJOR: Change the default value to 'sonata.admin.security.handler.role'.
+                        // NEXT_MAJOR: Change the default value to 'vivace.admin.security.handler.role'.
                         ->scalarNode('handler')
                             ->defaultNull()
                             ->info(
-                                'Not setting it is deprecated. It falls back to "sonata.admin.security.handler.noop",'
+                                'Not setting it is deprecated. It falls back to "vivace.admin.security.handler.noop",'
                                 .' which grants every action to everybody passing the firewall.'
                             )
                         ->end()
@@ -232,7 +235,7 @@ final class Configuration implements ConfigurationInterface
                         ->end()
                         ->scalarNode('role_admin')
                             ->cannotBeEmpty()
-                            ->defaultValue('ROLE_SONATA_ADMIN')
+                            ->defaultValue('ROLE_VIVACE_ADMIN')
                             ->info('Role which will see the top nav bar and dropdown groups regardless of its configuration')
                         ->end()
                             ->scalarNode('role_super_admin')
@@ -257,8 +260,8 @@ final class Configuration implements ConfigurationInterface
                     ->end()
                 ->end()
 
-                ->scalarNode('title')->defaultValue('Sonata Admin')->cannotBeEmpty()->end()
-                ->scalarNode('title_logo')->defaultValue('bundles/sonataadmin/images/logo_title.png')->cannotBeEmpty()->end()
+                ->scalarNode('title')->defaultValue('Vivace Admin')->cannotBeEmpty()->end()
+                ->scalarNode('title_logo')->defaultValue('bundles/vivaceadmin/images/logo_title.png')->cannotBeEmpty()->end()
                 ->booleanNode('search')->defaultTrue()->info('Enable/disable the search form in the sidebar')->end()
 
                 ->arrayNode('global_search')
@@ -280,7 +283,7 @@ final class Configuration implements ConfigurationInterface
                 ->end()
 
                 ->scalarNode('default_controller')
-                    ->defaultValue('sonata.admin.controller.crud')
+                    ->defaultValue('vivace.admin.controller.crud')
                     ->cannotBeEmpty()
                     ->info('Name of the controller class to be used as a default in admin definitions')
                 ->end()
@@ -342,11 +345,11 @@ final class Configuration implements ConfigurationInterface
                         // NEXT_MAJOR: Remove this option.
                         ->scalarNode('default_label_catalogue')
                             ->setDeprecated(
-                                'sonata-project/admin-bundle',
+                                'vivace-project/admin-bundle',
                                 '4.9',
                                 'The "default_label_catalogue" node is deprecated, use "default_translation_domain" instead.'
                             )
-                            ->defaultValue('SonataAdminBundle')
+                            ->defaultValue('VivaceAdminBundle')
                             ->info('Label Catalogue used for admin services if one isn\'t provided.')
                         ->end()
                         ->scalarNode('default_translation_domain')
@@ -356,8 +359,8 @@ final class Configuration implements ConfigurationInterface
                                 ->always(static function (?string $value): ?string {
                                     if (null === $value) {
                                         @trigger_error(
-                                            'Not setting the "sonata_admin.options.default_translation_domain" config option is deprecated'
-                                            .' since sonata-project/admin-bundle 4.9. In 5.0, it will default to "messages".',
+                                            'Not setting the "vivace_admin.options.default_translation_domain" config option is deprecated'
+                                            .' since vivace-project/admin-bundle 4.9. In 5.0, it will default to "messages".',
                                             \E_USER_DEPRECATED
                                         );
                                     }
@@ -398,7 +401,7 @@ final class Configuration implements ConfigurationInterface
                             ->info('Enable locking when editing an object, if the corresponding object manager supports it.')
                         ->end()
                         ->scalarNode('mosaic_background')
-                            ->defaultValue('bundles/sonataadmin/images/default_mosaic_image.png')
+                            ->defaultValue('bundles/vivaceadmin/images/default_mosaic_image.png')
                             ->info('Background used in mosaic view')
                         ->end()
                     ->end()
@@ -437,7 +440,7 @@ final class Configuration implements ConfigurationInterface
                                     // NEXT_MAJOR: Remove this option.
                                     ->scalarNode('label_catalogue')
                                         ->setDeprecated(
-                                            'sonata-project/admin-bundle',
+                                            'vivace-project/admin-bundle',
                                             '4.9',
                                             'The "label_catalogue" node is deprecated, use "translation_domain" instead.'
                                         )
@@ -462,13 +465,13 @@ final class Configuration implements ConfigurationInterface
                                                         // NEXT_MAJOR: Remove this check
                                                         if ('' === $item['admin']) {
                                                             @trigger_error(
-                                                                'Configuring an item with an empty admin is deprecated since sonata-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                'Configuring an item with an empty admin is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
                                                                 \E_USER_DEPRECATED
                                                             );
                                                         } else {
                                                             if (isset($item['route'])) {
                                                                 @trigger_error(
-                                                                    'Configuring a route for an item with an admin key is deprecated since sonata-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                    'Configuring a route for an item with an admin key is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
                                                                     \E_USER_DEPRECATED
                                                                 );
 
@@ -478,7 +481,7 @@ final class Configuration implements ConfigurationInterface
 
                                                             if (isset($item['label'])) {
                                                                 @trigger_error(
-                                                                    'Configuring a label for an item with an admin key is deprecated since sonata-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                    'Configuring a label for an item with an admin key is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
                                                                     \E_USER_DEPRECATED
                                                                 );
 
@@ -530,7 +533,7 @@ final class Configuration implements ConfigurationInterface
                                     // NEXT_MAJOR: Remove the item_adds key.
                                     ->arrayNode('item_adds')
                                         ->setDeprecated(
-                                            'sonata-project/admin-bundle',
+                                            'vivace-project/admin-bundle',
                                             '4.9',
                                             'The "item_adds" node is deprecated'
                                         )
@@ -546,7 +549,7 @@ final class Configuration implements ConfigurationInterface
                             ->defaultValue([[
                                 'position' => 'left',
                                 'settings' => [],
-                                'type' => 'sonata.admin.block.admin_list',
+                                'type' => 'vivace.admin.block.admin_list',
                                 'roles' => [],
                             ]])
                             ->prototype('array')
@@ -592,45 +595,45 @@ final class Configuration implements ConfigurationInterface
                 ->arrayNode('templates')
                     ->addDefaultsIfNotSet()
                     ->children()
-                        ->scalarNode('user_block')->defaultValue('@SonataAdmin/Core/user_block.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('add_block')->defaultValue('@SonataAdmin/Core/add_block.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('layout')->defaultValue('@SonataAdmin/standard_layout.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('ajax')->defaultValue('@SonataAdmin/ajax_layout.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('dashboard')->defaultValue('@SonataAdmin/Core/dashboard.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('search')->defaultValue('@SonataAdmin/Core/search.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('list')->defaultValue('@SonataAdmin/CRUD/list.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('filter')->defaultValue('@SonataAdmin/Form/filter_admin_fields.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('show')->defaultValue('@SonataAdmin/CRUD/show.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('show_compare')->defaultValue('@SonataAdmin/CRUD/show_compare.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('edit')->defaultValue('@SonataAdmin/CRUD/edit.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('preview')->defaultValue('@SonataAdmin/CRUD/preview.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('history')->defaultValue('@SonataAdmin/CRUD/history.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('acl')->defaultValue('@SonataAdmin/CRUD/acl.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('history_revision_timestamp')->defaultValue('@SonataAdmin/CRUD/history_revision_timestamp.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('action')->defaultValue('@SonataAdmin/CRUD/action.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('select')->defaultValue('@SonataAdmin/CRUD/list__select.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('list_block')->defaultValue('@SonataAdmin/Block/block_admin_list.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('search_result_block')->defaultValue('@SonataAdmin/Block/block_search_result.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('short_object_description')->defaultValue('@SonataAdmin/Helper/short-object-description.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('delete')->defaultValue('@SonataAdmin/CRUD/delete.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('batch')->defaultValue('@SonataAdmin/CRUD/list__batch.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('batch_confirmation')->defaultValue('@SonataAdmin/CRUD/batch_confirmation.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('inner_list_row')->defaultValue('@SonataAdmin/CRUD/list_inner_row.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('outer_list_rows_mosaic')->defaultValue('@SonataAdmin/CRUD/list_outer_rows_mosaic.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('outer_list_rows_list')->defaultValue('@SonataAdmin/CRUD/list_outer_rows_list.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('outer_list_rows_tree')->defaultValue('@SonataAdmin/CRUD/list_outer_rows_tree.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('base_list_field')->defaultValue('@SonataAdmin/CRUD/base_list_field.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('pager_links')->defaultValue('@SonataAdmin/Pager/links.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('pager_results')->defaultValue('@SonataAdmin/Pager/results.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('tab_menu_template')->defaultValue('@SonataAdmin/Core/tab_menu_template.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('knp_menu_template')->defaultValue('@SonataAdmin/Menu/sonata_menu.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('action_create')->defaultValue('@SonataAdmin/CRUD/dashboard__action_create.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_acl')->defaultValue('@SonataAdmin/Button/acl_button.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_create')->defaultValue('@SonataAdmin/Button/create_button.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_edit')->defaultValue('@SonataAdmin/Button/edit_button.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_history')->defaultValue('@SonataAdmin/Button/history_button.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_list')->defaultValue('@SonataAdmin/Button/list_button.html.twig')->cannotBeEmpty()->end()
-                        ->scalarNode('button_show')->defaultValue('@SonataAdmin/Button/show_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('user_block')->defaultValue('@VivaceAdmin/Core/user_block.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('add_block')->defaultValue('@VivaceAdmin/Core/add_block.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('layout')->defaultValue('@VivaceAdmin/standard_layout.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('ajax')->defaultValue('@VivaceAdmin/ajax_layout.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('dashboard')->defaultValue('@VivaceAdmin/Core/dashboard.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('search')->defaultValue('@VivaceAdmin/Core/search.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('list')->defaultValue('@VivaceAdmin/CRUD/list.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('filter')->defaultValue('@VivaceAdmin/Form/filter_admin_fields.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('show')->defaultValue('@VivaceAdmin/CRUD/show.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('show_compare')->defaultValue('@VivaceAdmin/CRUD/show_compare.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('edit')->defaultValue('@VivaceAdmin/CRUD/edit.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('preview')->defaultValue('@VivaceAdmin/CRUD/preview.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('history')->defaultValue('@VivaceAdmin/CRUD/history.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('acl')->defaultValue('@VivaceAdmin/CRUD/acl.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('history_revision_timestamp')->defaultValue('@VivaceAdmin/CRUD/history_revision_timestamp.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('action')->defaultValue('@VivaceAdmin/CRUD/action.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('select')->defaultValue('@VivaceAdmin/CRUD/list__select.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('list_block')->defaultValue('@VivaceAdmin/Block/block_admin_list.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('search_result_block')->defaultValue('@VivaceAdmin/Block/block_search_result.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('short_object_description')->defaultValue('@VivaceAdmin/Helper/short-object-description.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('delete')->defaultValue('@VivaceAdmin/CRUD/delete.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('batch')->defaultValue('@VivaceAdmin/CRUD/list__batch.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('batch_confirmation')->defaultValue('@VivaceAdmin/CRUD/batch_confirmation.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('inner_list_row')->defaultValue('@VivaceAdmin/CRUD/list_inner_row.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('outer_list_rows_mosaic')->defaultValue('@VivaceAdmin/CRUD/list_outer_rows_mosaic.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('outer_list_rows_list')->defaultValue('@VivaceAdmin/CRUD/list_outer_rows_list.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('outer_list_rows_tree')->defaultValue('@VivaceAdmin/CRUD/list_outer_rows_tree.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('base_list_field')->defaultValue('@VivaceAdmin/CRUD/base_list_field.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('pager_links')->defaultValue('@VivaceAdmin/Pager/links.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('pager_results')->defaultValue('@VivaceAdmin/Pager/results.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('tab_menu_template')->defaultValue('@VivaceAdmin/Core/tab_menu_template.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('knp_menu_template')->defaultValue('@VivaceAdmin/Menu/vivace_menu.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('action_create')->defaultValue('@VivaceAdmin/CRUD/dashboard__action_create.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_acl')->defaultValue('@VivaceAdmin/Button/acl_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_create')->defaultValue('@VivaceAdmin/Button/create_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_edit')->defaultValue('@VivaceAdmin/Button/edit_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_history')->defaultValue('@VivaceAdmin/Button/history_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_list')->defaultValue('@VivaceAdmin/Button/list_button.html.twig')->cannotBeEmpty()->end()
+                        ->scalarNode('button_show')->defaultValue('@VivaceAdmin/Button/show_button.html.twig')->cannotBeEmpty()->end()
                         ->arrayNode('form_theme')
                             ->prototype('scalar')->end()
                         ->end()
@@ -654,8 +657,8 @@ final class Configuration implements ConfigurationInterface
                                 ->end()
                             ->end()
                             ->defaultValue(self::normalizeDefaultAssets([
-                                'bundles/sonataadmin/app.css',
-                                'bundles/sonataform/app.css',
+                                'bundles/vivaceadmin/app.css',
+                                'bundles/vivaceform/app.css',
                             ]))
                         ->end()
                         ->arrayNode('extra_stylesheets')
@@ -689,8 +692,8 @@ final class Configuration implements ConfigurationInterface
                                 ->always(static fn (array $value) => self::normalizeAssetList($value, 'javascripts'))
                             ->end()
                             ->defaultValue(self::normalizeDefaultAssets([
-                                'bundles/sonataadmin/app.js',
-                                'bundles/sonataform/app.js',
+                                'bundles/vivaceadmin/app.js',
+                                'bundles/vivaceform/app.js',
                             ]))
                             ->arrayPrototype()
                                 ->children()
@@ -778,7 +781,7 @@ final class Configuration implements ConfigurationInterface
                 ->end()
 
                 ->scalarNode('persist_filters')->defaultFalse()->end()
-                ->scalarNode('filter_persister')->defaultValue('sonata.admin.filter_persister.session')->end()
+                ->scalarNode('filter_persister')->defaultValue('vivace.admin.filter_persister.session')->end()
 
                 ->booleanNode('show_mosaic_button')
                     ->defaultTrue()
@@ -797,7 +800,7 @@ final class Configuration implements ConfigurationInterface
      *
      * @param array<mixed> $value
      *
-     * @return list<SonataAdminAsset>
+     * @return list<VivaceAdminAsset>
      */
     private static function normalizeAssetList(mixed $value, string $nodeName): array
     {
@@ -813,7 +816,7 @@ final class Configuration implements ConfigurationInterface
     }
 
     /**
-     * @return SonataAdminAsset
+     * @return VivaceAdminAsset
      */
     private static function normalizeAssetItem(mixed $item, string $nodeName): array
     {
@@ -849,7 +852,7 @@ final class Configuration implements ConfigurationInterface
      *
      * @param array<int, string> $assets
      *
-     * @return list<SonataAdminAsset>
+     * @return list<VivaceAdminAsset>
      */
     private static function normalizeDefaultAssets(array $assets): array
     {

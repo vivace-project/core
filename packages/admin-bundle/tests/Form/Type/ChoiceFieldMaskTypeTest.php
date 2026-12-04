@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Type;
+namespace Vivace\AdminBundle\Tests\Form\Type;
 
 use PHPUnit\Framework\Attributes\DataProvider;
-use Sonata\AdminBundle\Form\Type\ChoiceFieldMaskType;
 use Symfony\Component\Form\Extension\Core\Type\ChoiceType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\Form\Type\ChoiceFieldMaskType;
 
 final class ChoiceFieldMaskTypeTest extends TypeTestCase
 {
@@ -67,7 +70,7 @@ final class ChoiceFieldMaskTypeTest extends TypeTestCase
     public function testGetBlockPrefix(): void
     {
         $type = new ChoiceFieldMaskType();
-        static::assertSame('sonata_type_choice_field_mask', $type->getBlockPrefix());
+        static::assertSame('vivace_type_choice_field_mask', $type->getBlockPrefix());
     }
 
     public function testGetParent(): void

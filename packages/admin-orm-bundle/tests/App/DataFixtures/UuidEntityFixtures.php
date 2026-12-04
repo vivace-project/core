@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\App\DataFixtures;
+namespace Vivace\AdminORMBundle\Tests\App\DataFixtures;
 
 use Doctrine\Bundle\FixturesBundle\Fixture;
 use Doctrine\Common\DataFixtures\DependentFixtureInterface;
 use Doctrine\Persistence\ObjectManager;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\Car;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\UlidChildEntity;
-use Sonata\DoctrineORMAdminBundle\Tests\App\Entity\UuidEntity;
 use Symfony\Component\Uid\Uuid;
+use Vivace\AdminORMBundle\Tests\App\Entity\Car;
+use Vivace\AdminORMBundle\Tests\App\Entity\UlidChildEntity;
+use Vivace\AdminORMBundle\Tests\App\Entity\UuidEntity;
 
 final class UuidEntityFixtures extends Fixture implements DependentFixtureInterface
 {

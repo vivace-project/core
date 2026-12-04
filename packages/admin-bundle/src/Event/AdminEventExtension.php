@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Event;
+namespace Vivace\AdminBundle\Event;
 
-use Sonata\AdminBundle\Admin\AbstractAdminExtension;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Datagrid\DatagridMapper;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\Datagrid\ProxyQueryInterface;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Show\ShowMapper;
 use Symfony\Contracts\EventDispatcher\EventDispatcherInterface;
+use Vivace\AdminBundle\Admin\AbstractAdminExtension;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Datagrid\DatagridMapper;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Show\ShowMapper;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -38,7 +41,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new ConfigureEvent($form->getAdmin(), $form, ConfigureEvent::TYPE_FORM),
-            'sonata.admin.event.configure.form'
+            'vivace.admin.event.configure.form'
         );
     }
 
@@ -46,7 +49,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new ConfigureEvent($list->getAdmin(), $list, ConfigureEvent::TYPE_LIST),
-            'sonata.admin.event.configure.list'
+            'vivace.admin.event.configure.list'
         );
     }
 
@@ -54,7 +57,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new ConfigureEvent($filter->getAdmin(), $filter, ConfigureEvent::TYPE_DATAGRID),
-            'sonata.admin.event.configure.datagrid'
+            'vivace.admin.event.configure.datagrid'
         );
     }
 
@@ -62,7 +65,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new ConfigureEvent($show->getAdmin(), $show, ConfigureEvent::TYPE_SHOW),
-            'sonata.admin.event.configure.show'
+            'vivace.admin.event.configure.show'
         );
     }
 
@@ -70,7 +73,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new ConfigureQueryEvent($admin, $query, $context),
-            'sonata.admin.event.configure.query'
+            'vivace.admin.event.configure.query'
         );
     }
 
@@ -78,7 +81,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_PRE_UPDATE),
-            'sonata.admin.event.persistence.pre_update'
+            'vivace.admin.event.persistence.pre_update'
         );
     }
 
@@ -86,7 +89,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_POST_UPDATE),
-            'sonata.admin.event.persistence.post_update'
+            'vivace.admin.event.persistence.post_update'
         );
     }
 
@@ -94,7 +97,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_PRE_PERSIST),
-            'sonata.admin.event.persistence.pre_persist'
+            'vivace.admin.event.persistence.pre_persist'
         );
     }
 
@@ -102,7 +105,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_POST_PERSIST),
-            'sonata.admin.event.persistence.post_persist'
+            'vivace.admin.event.persistence.post_persist'
         );
     }
 
@@ -110,7 +113,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_PRE_REMOVE),
-            'sonata.admin.event.persistence.pre_remove'
+            'vivace.admin.event.persistence.pre_remove'
         );
     }
 
@@ -118,7 +121,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new PersistenceEvent($admin, $object, PersistenceEvent::TYPE_POST_REMOVE),
-            'sonata.admin.event.persistence.post_remove'
+            'vivace.admin.event.persistence.post_remove'
         );
     }
 
@@ -126,7 +129,7 @@ final class AdminEventExtension extends AbstractAdminExtension
     {
         $this->eventDispatcher->dispatch(
             new BatchActionEvent($admin, BatchActionEvent::TYPE_PRE_BATCH_ACTION, $actionName, $query, $idx, $allElements),
-            'sonata.admin.event.batch_action.pre_batch_action'
+            'vivace.admin.event.batch_action.pre_batch_action'
         );
     }
 }

@@ -3,28 +3,31 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Builder;
+namespace Vivace\AdminORMBundle\Tests\Builder;
 
 use Doctrine\ORM\Mapping\ClassMetadata;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\FieldDescription\TypeGuesserInterface;
-use Sonata\DoctrineORMAdminBundle\Builder\ShowBuilder;
-use Sonata\DoctrineORMAdminBundle\FieldDescription\FieldDescription;
 use Symfony\Component\Form\Guess\TypeGuess;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\FieldDescription\TypeGuesserInterface;
+use Vivace\AdminORMBundle\Builder\ShowBuilder;
+use Vivace\AdminORMBundle\FieldDescription\FieldDescription;
 
 /**
  * @author Marko Kunic <kunicmarko20@gmail.com>
@@ -51,10 +54,10 @@ final class ShowBuilderTest extends TestCase
             $this->guesser,
             [
                 'fakeTemplate' => 'fake',
-                FieldDescriptionInterface::TYPE_ONE_TO_ONE => '@SonataAdmin/CRUD/Association/show_one_to_one.html.twig',
-                FieldDescriptionInterface::TYPE_ONE_TO_MANY => '@SonataAdmin/CRUD/Association/show_one_to_many.html.twig',
-                FieldDescriptionInterface::TYPE_MANY_TO_ONE => '@SonataAdmin/CRUD/Association/show_many_to_one.html.twig',
-                FieldDescriptionInterface::TYPE_MANY_TO_MANY => '@SonataAdmin/CRUD/Association/show_many_to_many.html.twig',
+                FieldDescriptionInterface::TYPE_ONE_TO_ONE => '@VivaceAdmin/CRUD/Association/show_one_to_one.html.twig',
+                FieldDescriptionInterface::TYPE_ONE_TO_MANY => '@VivaceAdmin/CRUD/Association/show_one_to_many.html.twig',
+                FieldDescriptionInterface::TYPE_MANY_TO_ONE => '@VivaceAdmin/CRUD/Association/show_many_to_one.html.twig',
+                FieldDescriptionInterface::TYPE_MANY_TO_MANY => '@VivaceAdmin/CRUD/Association/show_many_to_many.html.twig',
             ]
         );
 
@@ -125,22 +128,22 @@ final class ShowBuilderTest extends TestCase
         yield 'one-to-one' => [
             FieldDescriptionInterface::TYPE_ONE_TO_ONE,
             ClassMetadata::ONE_TO_ONE,
-            '@SonataAdmin/CRUD/Association/show_one_to_one.html.twig',
+            '@VivaceAdmin/CRUD/Association/show_one_to_one.html.twig',
         ];
         yield 'many-to-one' => [
             FieldDescriptionInterface::TYPE_MANY_TO_ONE,
             ClassMetadata::MANY_TO_ONE,
-            '@SonataAdmin/CRUD/Association/show_many_to_one.html.twig',
+            '@VivaceAdmin/CRUD/Association/show_many_to_one.html.twig',
         ];
         yield 'one-to-many' => [
             FieldDescriptionInterface::TYPE_ONE_TO_MANY,
             ClassMetadata::ONE_TO_MANY,
-            '@SonataAdmin/CRUD/Association/show_one_to_many.html.twig',
+            '@VivaceAdmin/CRUD/Association/show_one_to_many.html.twig',
         ];
         yield 'many-to-many' => [
             FieldDescriptionInterface::TYPE_MANY_TO_MANY,
             ClassMetadata::MANY_TO_MANY,
-            '@SonataAdmin/CRUD/Association/show_many_to_many.html.twig',
+            '@VivaceAdmin/CRUD/Association/show_many_to_many.html.twig',
         ];
     }
 

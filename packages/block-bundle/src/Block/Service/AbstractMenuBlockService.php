@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Block\Service;
+namespace Vivace\BlockBundle\Block\Service;
 
 use Knp\Menu\ItemInterface;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Form\Mapper\FormMapper;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\Form\Type\ImmutableArrayType;
-use Sonata\Form\Validator\ErrorElement;
 use Symfony\Component\Form\Extension\Core\Type\CheckboxType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormTypeInterface;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Form\Mapper\FormMapper;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Type\ImmutableArrayType;
+use Vivace\Form\Validator\ErrorElement;
 
 abstract class AbstractMenuBlockService extends AbstractBlockService implements EditableBlockService
 {
@@ -50,7 +53,7 @@ abstract class AbstractMenuBlockService extends AbstractBlockService implements 
     {
         $form->add('settings', ImmutableArrayType::class, [
             'keys' => $this->getFormSettingsKeys(),
-            'translation_domain' => 'SonataBlockBundle',
+            'translation_domain' => 'VivaceBlockBundle',
         ]);
     }
 
@@ -62,7 +65,7 @@ abstract class AbstractMenuBlockService extends AbstractBlockService implements 
     {
         $resolver->setDefaults([
             'title' => '',
-            'template' => '@SonataBlock/Block/block_core_menu.html.twig',
+            'template' => '@VivaceBlock/Block/block_core_menu.html.twig',
             'safe_labels' => false,
             'current_class' => 'active',
             'first_class' => false,
@@ -80,32 +83,32 @@ abstract class AbstractMenuBlockService extends AbstractBlockService implements 
             ['title', TextType::class, [
                 'required' => false,
                 'label' => 'form.label_title',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
             ['safe_labels', CheckboxType::class, [
                 'required' => false,
                 'label' => 'form.label_safe_labels',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
             ['current_class', TextType::class, [
                 'required' => false,
                 'label' => 'form.label_current_class',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
             ['first_class', TextType::class, [
                 'required' => false,
                 'label' => 'form.label_first_class',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
             ['last_class', TextType::class, [
                 'required' => false,
                 'label' => 'form.label_last_class',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
             ['menu_template', TextType::class, [
                 'required' => false,
                 'label' => 'form.label_menu_template',
-                'translation_domain' => 'SonataBlockBundle',
+                'translation_domain' => 'VivaceBlockBundle',
             ]],
         ];
     }

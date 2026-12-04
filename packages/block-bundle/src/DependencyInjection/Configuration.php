@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\DependencyInjection;
+namespace Vivace\BlockBundle\DependencyInjection;
 
 use Symfony\Component\Config\Definition\Builder\TreeBuilder;
 use Symfony\Component\Config\Definition\ConfigurationInterface;
@@ -36,7 +39,7 @@ final class Configuration implements ConfigurationInterface
      */
     public function getConfigTreeBuilder(): TreeBuilder
     {
-        $treeBuilder = new TreeBuilder('sonata_block');
+        $treeBuilder = new TreeBuilder('vivace_block');
 
         $node = $treeBuilder->getRootNode();
 
@@ -61,7 +64,7 @@ final class Configuration implements ConfigurationInterface
                     ->addDefaultsIfNotSet()
                     ->children()
                         ->scalarNode('enabled')->defaultValue('%kernel.debug%')->end()
-                        ->scalarNode('template')->defaultValue('@SonataBlock/Profiler/block.html.twig')->end()
+                        ->scalarNode('template')->defaultValue('@VivaceBlock/Profiler/block.html.twig')->end()
                     ->end()
                 ->end()
 
@@ -69,14 +72,14 @@ final class Configuration implements ConfigurationInterface
                     ->prototype('scalar')->end()
                 ->end()
 
-                ->scalarNode('context_manager')->defaultValue('sonata.block.context_manager.default')->end()
+                ->scalarNode('context_manager')->defaultValue('vivace.block.context_manager.default')->end()
                 // NEXT_MAJOR: remove this on 6.x
                 ->booleanNode('http_cache')
                     ->defaultFalse()
                     ->setDeprecated(
-                        'sonata-project/block-bundle',
+                        'vivace-project/block-bundle',
                         '5.0',
-                        'The "http_cache" option is deprecated and not doing anything anymore since sonata-project/block-bundle 5.0. It will be removed in 6.0.',
+                        'The "http_cache" option is deprecated and not doing anything anymore since vivace-project/block-bundle 5.0. It will be removed in 6.0.',
                     )
                 ->end()
                 ->arrayNode('templates')
@@ -96,7 +99,7 @@ final class Configuration implements ConfigurationInterface
                         ->arrayNode('types')
                             ->info('container service ids')
                             // add default value to well know users of BlockBundle
-                            ->defaultValue(['sonata.block.service.container', 'sonata.page.block.container', 'sonata.dashboard.block.container', 'cmf.block.container', 'cmf.block.slideshow'])
+                            ->defaultValue(['vivace.block.service.container', 'sonata.page.block.container', 'sonata.dashboard.block.container', 'cmf.block.container', 'cmf.block.slideshow'])
                             ->prototype('scalar')->end()
                         ->end()
                         ->arrayNode('templates')
@@ -174,19 +177,19 @@ final class Configuration implements ConfigurationInterface
                             ->useAttributeAsKey('id')
                             ->prototype('scalar')->end()
                             ->defaultValue([
-                                'debug_only' => 'sonata.block.exception.filter.debug_only',
-                                'ignore_block_exception' => 'sonata.block.exception.filter.ignore_block_exception',
-                                'keep_all' => 'sonata.block.exception.filter.keep_all',
-                                'keep_none' => 'sonata.block.exception.filter.keep_none',
+                                'debug_only' => 'vivace.block.exception.filter.debug_only',
+                                'ignore_block_exception' => 'vivace.block.exception.filter.ignore_block_exception',
+                                'keep_all' => 'vivace.block.exception.filter.keep_all',
+                                'keep_none' => 'vivace.block.exception.filter.keep_none',
                             ])
                         ->end()
                         ->arrayNode('renderers')
                             ->useAttributeAsKey('id')
                             ->prototype('scalar')->end()
                             ->defaultValue([
-                                'inline' => 'sonata.block.exception.renderer.inline',
-                                'inline_debug' => 'sonata.block.exception.renderer.inline_debug',
-                                'throw' => 'sonata.block.exception.renderer.throw',
+                                'inline' => 'vivace.block.exception.renderer.inline',
+                                'inline_debug' => 'vivace.block.exception.renderer.inline_debug',
+                                'throw' => 'vivace.block.exception.renderer.throw',
                             ])
                         ->end()
                     ->end()

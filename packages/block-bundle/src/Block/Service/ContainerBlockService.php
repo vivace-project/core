@@ -3,29 +3,32 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Block\Service;
+namespace Vivace\BlockBundle\Block\Service;
 
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Form\Mapper\FormMapper;
-use Sonata\BlockBundle\Form\Type\ContainerTemplateType;
-use Sonata\BlockBundle\Meta\Metadata;
-use Sonata\BlockBundle\Meta\MetadataInterface;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\Form\Type\CollectionType;
-use Sonata\Form\Type\ImmutableArrayType;
-use Sonata\Form\Validator\ErrorElement;
 use Symfony\Component\Form\Extension\Core\Type\TextareaType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Form\Mapper\FormMapper;
+use Vivace\BlockBundle\Form\Type\ContainerTemplateType;
+use Vivace\BlockBundle\Meta\Metadata;
+use Vivace\BlockBundle\Meta\MetadataInterface;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Type\CollectionType;
+use Vivace\Form\Type\ImmutableArrayType;
+use Vivace\Form\Validator\ErrorElement;
 
 /**
  * Render children pages.
@@ -46,23 +49,23 @@ final class ContainerBlockService extends AbstractBlockService implements Editab
                 ['code', TextType::class, [
                     'required' => false,
                     'label' => 'form.label_code',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                 ]],
                 ['layout', TextareaType::class, [
                     'label' => 'form.label_layout',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                 ]],
                 ['class', TextType::class, [
                     'required' => false,
                     'label' => 'form.label_class',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                 ]],
                 ['template', ContainerTemplateType::class, [
                     'label' => 'form.label_template',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                 ]],
             ],
-            'translation_domain' => 'SonataBlockBundle',
+            'translation_domain' => 'VivaceBlockBundle',
         ]);
 
         $form->add('children', CollectionType::class);
@@ -89,13 +92,13 @@ final class ContainerBlockService extends AbstractBlockService implements Editab
             'code' => '',
             'layout' => '{{ CONTENT }}',
             'class' => '',
-            'template' => '@SonataBlock/Block/block_container.html.twig',
+            'template' => '@VivaceBlock/Block/block_container.html.twig',
         ]);
     }
 
     public function getMetadata(): MetadataInterface
     {
-        return new Metadata('sonata.block.service.container', null, null, 'SonataBlockBundle', [
+        return new Metadata('vivace.block.service.container', null, null, 'VivaceBlockBundle', [
             'class' => 'fa fa-square-o',
         ]);
     }

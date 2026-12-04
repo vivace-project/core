@@ -3,30 +3,33 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\FlashMessage;
+namespace Vivace\Twig\FlashMessage;
 
 interface FlashManagerInterface
 {
     /**
-     * Tells if class may handle $type for Sonata flash message type.
+     * Tells if class may handle $type for Vivace flash message type.
      */
     public function handlesType(string $type): bool;
 
     /**
-     * Returns the Sonata flash message CSS class.
+     * Returns the Vivace flash message CSS class.
      */
     public function getRenderedHtmlClassAttribute(string $type, string $default = ''): string;
 
     /**
-     * Returns Sonata flash message types.
+     * Returns Vivace flash message types.
      *
      * @return array<string, array<string>>
      */
@@ -40,7 +43,7 @@ interface FlashManagerInterface
     public function get(string $type): array;
 
     /**
-     * Gets handled Sonata flash message types.
+     * Gets handled Vivace flash message types.
      *
      * @return string[]
      */

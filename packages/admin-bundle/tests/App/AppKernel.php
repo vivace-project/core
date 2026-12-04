@@ -3,24 +3,21 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\App;
+namespace Vivace\AdminBundle\Tests\App;
 
 use Knp\Bundle\MenuBundle\KnpMenuBundle;
-use Sonata\AdminBundle\SonataAdminBundle;
-use Sonata\AdminBundle\Tests\App\Audit\BarAuditReader;
-use Sonata\AdminBundle\Tests\App\Model\Bar;
-use Sonata\BlockBundle\SonataBlockBundle;
 use Sonata\Doctrine\Bridge\Symfony\SonataDoctrineBundle;
-use Sonata\Form\Bridge\Symfony\SonataFormBundle;
-use Sonata\Twig\Bridge\Symfony\SonataTwigBundle;
 use Symfony\Bundle\FrameworkBundle\FrameworkBundle;
 use Symfony\Bundle\FrameworkBundle\Kernel\MicroKernelTrait;
 use Symfony\Bundle\SecurityBundle\SecurityBundle;
@@ -32,6 +29,12 @@ use Symfony\Component\HttpKernel\Kernel;
 use Symfony\Component\PropertyInfo\PropertyTypeExtractorInterface;
 use Symfony\Component\Routing\Loader\Configurator\RoutingConfigurator;
 use Symfony\UX\StimulusBundle\StimulusBundle;
+use Vivace\AdminBundle\Tests\App\Audit\BarAuditReader;
+use Vivace\AdminBundle\Tests\App\Model\Bar;
+use Vivace\AdminBundle\VivaceAdminBundle;
+use Vivace\BlockBundle\VivaceBlockBundle;
+use Vivace\Form\Bridge\Symfony\VivaceFormBundle;
+use Vivace\Twig\Bridge\Symfony\VivaceTwigBundle;
 
 final class AppKernel extends Kernel
 {
@@ -45,11 +48,11 @@ final class AppKernel extends Kernel
             new SecurityBundle(),
             new KnpMenuBundle(),
             new StimulusBundle(),
-            new SonataBlockBundle(),
+            new VivaceBlockBundle(),
             new SonataDoctrineBundle(),
-            new SonataAdminBundle(),
-            new SonataTwigBundle(),
-            new SonataFormBundle(),
+            new VivaceAdminBundle(),
+            new VivaceTwigBundle(),
+            new VivaceFormBundle(),
         ];
     }
 
@@ -79,7 +82,7 @@ final class AppKernel extends Kernel
         $container->addCompilerPass(new class implements CompilerPassInterface {
             public function process(ContainerBuilder $container): void
             {
-                $container->getDefinition('sonata.admin.audit.manager')
+                $container->getDefinition('vivace.admin.audit.manager')
                     ->addMethodCall('setReader', [BarAuditReader::class, [Bar::class]]);
             }
         });
@@ -121,14 +124,14 @@ final class AppKernel extends Kernel
             'providers' => ['in_memory' => ['memory' => null]],
         ]);
 
-        $containerBuilder->loadFromExtension('sonata_admin', [
-            'security' => ['handler' => 'sonata.admin.security.handler.noop'],
+        $containerBuilder->loadFromExtension('vivace_admin', [
+            'security' => ['handler' => 'vivace.admin.security.handler.noop'],
         ]);
 
         $containerBuilder->loadFromExtension('twig', [
             'default_path' => \sprintf('%s/templates', $this->getProjectDir()),
             'strict_variables' => true,
-            'form_themes' => ['@SonataAdmin/Form/form_admin_fields.html.twig'],
+            'form_themes' => ['@VivaceAdmin/Form/form_admin_fields.html.twig'],
         ]);
 
         $loader->load(\sprintf('%s/config/services.yml', $this->getProjectDir()));
@@ -140,6 +143,6 @@ final class AppKernel extends Kernel
 
     private function getBaseDir(): string
     {
-        return \sprintf('%s/sonata-admin-bundle/var/', sys_get_temp_dir());
+        return \sprintf('%s/vivace-admin-bundle/var/', sys_get_temp_dir());
     }
 }

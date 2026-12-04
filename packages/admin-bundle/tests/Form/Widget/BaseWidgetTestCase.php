@@ -3,18 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form\Widget;
+namespace Vivace\AdminBundle\Tests\Form\Widget;
 
-use Sonata\AdminBundle\Tests\Fixtures\StubTranslator;
-use Sonata\Form\Test\AbstractWidgetTestCase;
 use Symfony\Bridge\Twig\Extension\HttpKernelExtension;
 use Symfony\Bridge\Twig\Extension\RoutingExtension;
 use Symfony\Bridge\Twig\Extension\TranslationExtension;
@@ -23,6 +24,8 @@ use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
 use Symfony\UX\StimulusBundle\Helper\StimulusHelper;
 use Symfony\UX\StimulusBundle\Twig\StimulusTwigExtension;
 use Twig\Environment;
+use Vivace\AdminBundle\Tests\Fixtures\StubTranslator;
+use Vivace\Form\Test\AbstractWidgetTestCase;
 
 /**
  * Base class for tests checking rendering of form widgets with form_admin_fields.html.twig and
@@ -41,7 +44,7 @@ abstract class BaseWidgetTestCase extends AbstractWidgetTestCase
     /**
      * @var array<string, mixed>
      */
-    protected $sonataAdmin = [
+    protected $vivaceAdmin = [
         'name' => null,
         'admin' => null,
         'value' => null,
@@ -58,7 +61,7 @@ abstract class BaseWidgetTestCase extends AbstractWidgetTestCase
     protected function getEnvironment(): Environment
     {
         $environment = parent::getEnvironment();
-        $environment->addGlobal('sonata_admin', $this->getSonataAdmin());
+        $environment->addGlobal('vivace_admin', $this->getVivaceAdmin());
         $environment->addExtension(new RoutingExtension(static::createStub(UrlGeneratorInterface::class)));
         $environment->addExtension(new StimulusTwigExtension(new StimulusHelper(null)));
         $environment->addExtension(new HttpKernelExtension());
@@ -86,9 +89,9 @@ abstract class BaseWidgetTestCase extends AbstractWidgetTestCase
     /**
      * @return array<string, mixed>
      */
-    protected function getSonataAdmin(): array
+    protected function getVivaceAdmin(): array
     {
-        return $this->sonataAdmin;
+        return $this->vivaceAdmin;
     }
 
     protected function getTemplatePaths(): array

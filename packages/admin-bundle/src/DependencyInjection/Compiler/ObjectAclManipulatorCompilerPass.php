@@ -3,19 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\DependencyInjection\Compiler;
 
-use Sonata\AdminBundle\Util\ObjectAclManipulatorInterface;
 use Symfony\Component\DependencyInjection\Compiler\CompilerPassInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Vivace\AdminBundle\Util\ObjectAclManipulatorInterface;
 
 /**
  * This class injects available object ACL manipulators to services which depend on them.
@@ -28,14 +31,14 @@ final class ObjectAclManipulatorCompilerPass implements CompilerPassInterface
 {
     public function process(ContainerBuilder $container): void
     {
-        if (!$container->has('sonata.admin.command.generate_object_acl')) {
+        if (!$container->has('vivace.admin.command.generate_object_acl')) {
             return;
         }
 
         $availableManagers = [];
 
         foreach ($container->getServiceIds() as $id) {
-            if (!str_starts_with($id, 'sonata.admin.manipulator.acl.object.') || null === $class = $container->getDefinition($id)->getClass()) {
+            if (!str_starts_with($id, 'vivace.admin.manipulator.acl.object.') || null === $class = $container->getDefinition($id)->getClass()) {
                 continue;
             }
 
@@ -54,7 +57,7 @@ final class ObjectAclManipulatorCompilerPass implements CompilerPassInterface
             $availableManagers[$id] = $container->getDefinition($id);
         }
 
-        $generateAdminCommandDefinition = $container->getDefinition('sonata.admin.command.generate_object_acl');
+        $generateAdminCommandDefinition = $container->getDefinition('vivace.admin.command.generate_object_acl');
         $generateAdminCommandDefinition->replaceArgument(1, $availableManagers);
     }
 }

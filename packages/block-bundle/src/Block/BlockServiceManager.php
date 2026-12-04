@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Block;
+namespace Vivace\BlockBundle\Block;
 
 use Psr\Container\ContainerInterface;
-use Sonata\BlockBundle\Block\Service\BlockServiceInterface;
-use Sonata\BlockBundle\Block\Service\EditableBlockService;
-use Sonata\BlockBundle\Exception\BlockServiceNotFoundException;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\Form\Validator\ErrorElement;
+use Vivace\BlockBundle\Block\Service\BlockServiceInterface;
+use Vivace\BlockBundle\Block\Service\EditableBlockService;
+use Vivace\BlockBundle\Exception\BlockServiceNotFoundException;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Validator\ErrorElement;
 
 final class BlockServiceManager implements BlockServiceManagerInterface
 {

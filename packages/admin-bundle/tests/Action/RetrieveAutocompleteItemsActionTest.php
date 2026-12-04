@@ -3,33 +3,36 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Action;
+namespace Vivace\AdminBundle\Tests\Action;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\Stub;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Action\RetrieveAutocompleteItemsAction;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Datagrid\DatagridInterface;
-use Sonata\AdminBundle\Datagrid\PagerInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Filter\FilterInterface;
-use Sonata\AdminBundle\Object\MetadataInterface;
-use Sonata\AdminBundle\Request\AdminFetcherInterface;
-use Sonata\AdminBundle\Tests\Fixtures\Filter\FooFilter;
 use Symfony\Component\Form\Form;
 use Symfony\Component\Form\FormConfigInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Security\Core\Exception\AccessDeniedException;
+use Vivace\AdminBundle\Action\RetrieveAutocompleteItemsAction;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Datagrid\DatagridInterface;
+use Vivace\AdminBundle\Datagrid\PagerInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Filter\FilterInterface;
+use Vivace\AdminBundle\Object\MetadataInterface;
+use Vivace\AdminBundle\Request\AdminFetcherInterface;
+use Vivace\AdminBundle\Tests\Fixtures\Filter\FooFilter;
 
 final class RetrieveAutocompleteItemsActionTest extends TestCase
 {
@@ -56,7 +59,7 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     public function testRetrieveAutocompleteItemsActionNotGranted(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
 
         $this->admin->expects(static::atLeast(2))->method('hasAccess')->willReturnMap([
@@ -73,7 +76,7 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     {
         $object = new \stdClass();
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
             'field' => 'barField',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
 
@@ -101,7 +104,7 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     {
         $object = new \stdClass();
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
             'field' => 'barField',
             'q' => 'so',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
@@ -131,9 +134,9 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     public function testRetrieveAutocompleteItems(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
             'field' => 'barField',
-            'q' => 'sonata',
+            'q' => 'vivace',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
 
         $this->configureFormConfig('barField');
@@ -156,9 +159,9 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     public function testRetrieveAutocompleteItemsComplexPropertyArray(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
             'field' => 'barField',
-            'q' => 'sonata',
+            'q' => 'vivace',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
 
         $this->configureFormConfigComplexPropertyArray('barField');
@@ -200,9 +203,9 @@ final class RetrieveAutocompleteItemsActionTest extends TestCase
     public function testRetrieveAutocompleteItemsComplexProperty(): void
     {
         $request = new Request([
-            '_sonata_admin' => 'foo.admin',
+            '_vivace_admin' => 'foo.admin',
             'field' => 'barField',
-            'q' => 'sonata',
+            'q' => 'vivace',
         ], [], [], [], [], ['REQUEST_METHOD' => Request::METHOD_GET, 'HTTP_X_REQUESTED_WITH' => 'XMLHttpRequest']);
 
         $this->configureFormConfigComplexProperty('barField');

@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Test\Validator\Constraints;
+namespace Vivace\Form\Test\Validator\Constraints;
 
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\TestCase;
-use Sonata\Form\Validator\Constraints\InlineConstraint;
 use Symfony\Component\HttpKernel\Kernel;
+use Vivace\Form\Validator\Constraints\InlineConstraint;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -60,7 +63,7 @@ final class InlineConstraintTest extends TestCase
     public function testValidatedBy(): void
     {
         $constraint = new InlineConstraint(service: 'foo', method: 'bar');
-        static::assertSame('sonata.form.validator.inline', $constraint->validatedBy());
+        static::assertSame('vivace.form.validator.inline', $constraint->validatedBy());
     }
 
     public function testIsClosure(): void
@@ -104,7 +107,7 @@ final class InlineConstraintTest extends TestCase
         $constraint = new InlineConstraint(service: 'foo', method: static function (): void {
         }, serializingWarning: true);
 
-        $expected = 'O:50:"Sonata\Form\Validator\Constraints\InlineConstraint":0:{}';
+        $expected = 'O:50:"Vivace\Form\Validator\Constraints\InlineConstraint":0:{}';
 
         static::assertSame($expected, serialize($constraint));
 

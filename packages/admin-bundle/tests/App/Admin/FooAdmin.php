@@ -3,34 +3,37 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\App\Admin;
+namespace Vivace\AdminBundle\Tests\App\Admin;
 
 use Knp\Menu\ItemInterface as MenuItemInterface;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Form\Type\CollectionType;
-use Sonata\AdminBundle\Form\Type\ModelAutocompleteType;
-use Sonata\AdminBundle\Form\Type\TemplateType;
-use Sonata\AdminBundle\Show\ShowMapper;
-use Sonata\AdminBundle\Tests\App\Model\Bar;
-use Sonata\AdminBundle\Tests\App\Model\Foo;
-use Sonata\AdminBundle\Tests\Fixtures\Controller\BatchOtherController;
-use Sonata\Form\Type\ImmutableArrayType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Validator\Constraints\Collection;
 use Symfony\Component\Validator\Constraints\Count;
 use Symfony\Component\Validator\Constraints\NotBlank;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Form\Type\CollectionType;
+use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
+use Vivace\AdminBundle\Form\Type\TemplateType;
+use Vivace\AdminBundle\Show\ShowMapper;
+use Vivace\AdminBundle\Tests\App\Model\Bar;
+use Vivace\AdminBundle\Tests\App\Model\Foo;
+use Vivace\AdminBundle\Tests\Fixtures\Controller\BatchOtherController;
+use Vivace\Form\Type\ImmutableArrayType;
 
 /**
  * @phpstan-extends AbstractAdmin<Foo>
@@ -68,7 +71,7 @@ class FooAdmin extends AbstractAdmin
                     'property' => ['name', 'title'],
                 ],
                 [
-                    'admin_code' => 'sonata_bar_admin',
+                    'admin_code' => 'vivace_bar_admin',
                 ]
             )
             ->add(

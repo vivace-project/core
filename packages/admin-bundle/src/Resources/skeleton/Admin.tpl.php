@@ -4,11 +4,11 @@ declare(strict_types=1);
 
 namespace <?php echo $namespace; ?>;
 
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Datagrid\DatagridMapper;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\Form\FormMapper;
-use Sonata\AdminBundle\Show\ShowMapper;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Datagrid\DatagridMapper;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\Form\FormMapper;
+use Vivace\AdminBundle\Show\ShowMapper;
 
 final class <?php echo $class_name; ?> extends AbstractAdmin
 {

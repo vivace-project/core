@@ -3,26 +3,29 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests\Block\Service;
+namespace Vivace\BlockBundle\Tests\Block\Service;
 
 use PHPUnit\Framework\Attributes\AllowMockObjectsWithoutExpectations;
-use Sonata\BlockBundle\Block\BlockContext;
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Block\Service\TextBlockService;
-use Sonata\BlockBundle\Form\Mapper\FormMapper;
-use Sonata\BlockBundle\Model\Block;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\BlockBundle\Test\BlockServiceTestCase;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\BlockBundle\Block\BlockContext;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Block\Service\TextBlockService;
+use Vivace\BlockBundle\Form\Mapper\FormMapper;
+use Vivace\BlockBundle\Model\Block;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\BlockBundle\Test\BlockServiceTestCase;
 
 #[AllowMockObjectsWithoutExpectations]
 final class TextBlockServiceTest extends BlockServiceTestCase
@@ -57,14 +60,14 @@ final class TextBlockServiceTest extends BlockServiceTestCase
 
         $blockContext = static::createStub(BlockContextInterface::class);
         $blockContext->method('getTemplate')
-            ->willReturn('@SonataBlock/Block/block_core_text.html.twig');
+            ->willReturn('@VivaceBlock/Block/block_core_text.html.twig');
         $blockContext->method('getSettings')
             ->willReturn(['content' => 'foo']);
         $blockContext->method('getBlock')
             ->willReturn($block);
 
         $this->twig->expects(static::once())->method('render')
-            ->with('@SonataBlock/Block/block_core_text.html.twig', [
+            ->with('@VivaceBlock/Block/block_core_text.html.twig', [
                 'block' => $block,
                 'settings' => ['content' => 'foo'],
             ]);

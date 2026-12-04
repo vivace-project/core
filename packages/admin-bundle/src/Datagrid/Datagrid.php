@@ -3,20 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Datagrid;
+namespace Vivace\AdminBundle\Datagrid;
 
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Filter\FilterInterface;
-use Sonata\AdminBundle\Form\Type\Filter\FilterDataType;
 use Symfony\Component\Form\CallbackTransformer;
 use Symfony\Component\Form\Exception\UnexpectedTypeException;
 use Symfony\Component\Form\Extension\Core\Type\CollectionType;
@@ -24,6 +23,10 @@ use Symfony\Component\Form\Extension\Core\Type\HiddenType;
 use Symfony\Component\Form\FormBuilderInterface;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormTypeInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Filter\FilterInterface;
+use Vivace\AdminBundle\Form\Type\Filter\FilterDataType;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -333,7 +336,7 @@ final class Datagrid implements DatagridInterface
                     $labelTranslationParameters = $filter->getLabelTranslationParameters();
                 } else {
                     @trigger_error(
-                        'Not implementing "getLabelTranslationParameters()" is deprecated since sonata-project/admin-bundle 4.30'
+                        'Not implementing "getLabelTranslationParameters()" is deprecated since vivace-project/admin-bundle 4.30'
                         .' and will throw an error in 5.0.',
                         \E_USER_DEPRECATED
                     );
@@ -351,7 +354,7 @@ final class Datagrid implements DatagridInterface
                 $options = array_merge($defaultFormOptions, $filter->getFormOptions());
             } else {
                 @trigger_error(
-                    'Not implementing "getFormOptions()" is deprecated since sonata-project/admin-bundle 4.15'
+                    'Not implementing "getFormOptions()" is deprecated since vivace-project/admin-bundle 4.15'
                     .' and will throw an error in 5.0.',
                     \E_USER_DEPRECATED
                 );

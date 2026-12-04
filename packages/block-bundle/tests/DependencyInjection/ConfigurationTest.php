@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests;
+namespace Vivace\BlockBundle\Tests;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\DependencyInjection\Configuration;
 use Symfony\Component\Config\Definition\Processor;
+use Vivace\BlockBundle\DependencyInjection\Configuration;
 
 final class ConfigurationTest extends TestCase
 {
@@ -57,9 +60,9 @@ final class ConfigurationTest extends TestCase
             ],
             'profiler' => [
                 'enabled' => '%kernel.debug%',
-                'template' => '@SonataBlock/Profiler/block.html.twig',
+                'template' => '@VivaceBlock/Profiler/block.html.twig',
             ],
-            'context_manager' => 'sonata.block.context_manager.default',
+            'context_manager' => 'vivace.block.context_manager.default',
             'http_cache' => false,
             'templates' => [
                 'block_base' => null,
@@ -67,7 +70,7 @@ final class ConfigurationTest extends TestCase
             ],
             'container' => [
                 'types' => [
-                    0 => 'sonata.block.service.container',
+                    0 => 'vivace.block.service.container',
                     1 => 'sonata.page.block.container',
                     2 => 'sonata.dashboard.block.container',
                     3 => 'cmf.block.container',
@@ -82,15 +85,15 @@ final class ConfigurationTest extends TestCase
                     'renderer' => 'throw',
                 ],
                 'filters' => [
-                    'debug_only' => 'sonata.block.exception.filter.debug_only',
-                    'ignore_block_exception' => 'sonata.block.exception.filter.ignore_block_exception',
-                    'keep_all' => 'sonata.block.exception.filter.keep_all',
-                    'keep_none' => 'sonata.block.exception.filter.keep_none',
+                    'debug_only' => 'vivace.block.exception.filter.debug_only',
+                    'ignore_block_exception' => 'vivace.block.exception.filter.ignore_block_exception',
+                    'keep_all' => 'vivace.block.exception.filter.keep_all',
+                    'keep_none' => 'vivace.block.exception.filter.keep_none',
                 ],
                 'renderers' => [
-                    'inline' => 'sonata.block.exception.renderer.inline',
-                    'inline_debug' => 'sonata.block.exception.renderer.inline_debug',
-                    'throw' => 'sonata.block.exception.renderer.throw',
+                    'inline' => 'vivace.block.exception.renderer.inline',
+                    'inline_debug' => 'vivace.block.exception.renderer.inline_debug',
+                    'throw' => 'vivace.block.exception.renderer.throw',
                 ],
             ],
         ];

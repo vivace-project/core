@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Mapper;
+namespace Vivace\AdminBundle\Tests\Mapper;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Tests\Fixtures\Mapper\AbstractDummyGroupedMapper;
-use Sonata\AdminBundle\Translator\LabelTranslatorStrategyInterface;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Tests\Fixtures\Mapper\AbstractDummyGroupedMapper;
+use Vivace\AdminBundle\Translator\LabelTranslatorStrategyInterface;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>
@@ -40,7 +43,7 @@ final class BaseGroupedMapperTest extends TestCase
         $admin->setLabelTranslatorStrategy($labelStrategy);
 
         $container = new Container();
-        $container->setParameter('sonata.admin.configuration.translate_group_label', '');
+        $container->setParameter('vivace.admin.configuration.translate_group_label', '');
         $configurationPool = new Pool($container);
 
         $admin->setConfigurationPool($configurationPool);

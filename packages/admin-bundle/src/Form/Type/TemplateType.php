@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form\Type;
+namespace Vivace\AdminBundle\Form\Type;
 
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
 
 final class TemplateType extends AbstractType
 {
@@ -30,7 +33,7 @@ final class TemplateType extends AbstractType
 
         $parameters = [];
 
-        $fieldDescription = $view->vars['sonata_admin']['field_description'] ?? null;
+        $fieldDescription = $view->vars['vivace_admin']['field_description'] ?? null;
         if ($fieldDescription instanceof FieldDescriptionInterface) {
             $parameters['field_description'] = $fieldDescription;
             $parameters['admin'] = $fieldDescription->getAdmin();
@@ -56,6 +59,6 @@ final class TemplateType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_type_template';
+        return 'vivace_type_template';
     }
 }

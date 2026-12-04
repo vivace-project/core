@@ -15,9 +15,9 @@ services:
         autowire: true
         autoconfigure: true
 
-    Sonata\BlockBundle\Tests\App\Block\DemoBlockService:
-        tags: ['sonata.block']
+    Vivace\BlockBundle\Tests\App\Block\DemoBlockService:
+        tags: ['vivace.block']
 
-    Sonata\BlockBundle\Tests\App\Controller\DemoController:
+    Vivace\BlockBundle\Tests\App\Controller\DemoController:
         tags:
             - controller.service_arguments

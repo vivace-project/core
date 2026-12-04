@@ -3,25 +3,28 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests\Twig\Extension;
+namespace Vivace\BlockBundle\Tests\Twig\Extension;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\Templating\Helper\BlockHelper;
-use Sonata\BlockBundle\Twig\Extension\BlockExtension;
 use Twig\Environment;
 use Twig\Loader\LoaderInterface;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
 use Twig\TwigFunction;
+use Vivace\BlockBundle\Templating\Helper\BlockHelper;
+use Vivace\BlockBundle\Twig\Extension\BlockExtension;
 
 final class BlockExtensionTest extends TestCase
 {
@@ -52,19 +55,19 @@ final class BlockExtensionTest extends TestCase
      */
     public static function provideFunctionCases(): iterable
     {
-        yield ['sonata_block_exists', [
+        yield ['vivace_block_exists', [
             'block_name',    // arguments
         ], 'exists'];
-        yield ['sonata_block_render', [
+        yield ['vivace_block_render', [
             'foobar', ['bar' => 'foo'],    // arguments
         ], 'render'];
-        yield ['sonata_block_include_javascripts', [
+        yield ['vivace_block_include_javascripts', [
             'screen',                         // arguments
         ], 'includeJavascripts'];
-        yield ['sonata_block_include_stylesheets', [
+        yield ['vivace_block_include_stylesheets', [
             'foo',                            // arguments
         ], 'includeStylesheets'];
-        yield ['sonata_block_render_event', [
+        yield ['vivace_block_render_event', [
             'event.name', [],            // arguments
         ], 'renderEvent'];
     }

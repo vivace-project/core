@@ -3,31 +3,34 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Tests\Command;
+namespace Vivace\BlockBundle\Tests\Command;
 
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\TestCase;
-use Sonata\BlockBundle\Block\BlockServiceManagerInterface;
-use Sonata\BlockBundle\Block\Service\AbstractBlockService;
-use Sonata\BlockBundle\Block\Service\EditableBlockService;
-use Sonata\BlockBundle\Command\DebugBlocksCommand;
-use Sonata\BlockBundle\Form\Mapper\FormMapper;
-use Sonata\BlockBundle\Meta\Metadata;
-use Sonata\BlockBundle\Meta\MetadataInterface;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\Form\Validator\ErrorElement;
 use Symfony\Component\Console\Application;
 use Symfony\Component\Console\Tester\CommandTester;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Twig\Environment;
+use Vivace\BlockBundle\Block\BlockServiceManagerInterface;
+use Vivace\BlockBundle\Block\Service\AbstractBlockService;
+use Vivace\BlockBundle\Block\Service\EditableBlockService;
+use Vivace\BlockBundle\Command\DebugBlocksCommand;
+use Vivace\BlockBundle\Form\Mapper\FormMapper;
+use Vivace\BlockBundle\Meta\Metadata;
+use Vivace\BlockBundle\Meta\MetadataInterface;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Validator\ErrorElement;
 
 /**
  * @author Javier Spagnoletti <phansys@gmail.com>
@@ -58,9 +61,9 @@ final class DebugBlocksCommandTest extends TestCase
 
     public function testExecuteWithAlias(): void
     {
-        $command = $this->application->find('debug:sonata:block');
+        $command = $this->application->find('debug:vivace:block');
         $commandTester = new CommandTester($command);
-        $commandTester->execute(['command' => 'debug:sonata:block']);
+        $commandTester->execute(['command' => 'debug:vivace:block']);
 
         static::assertSame("done!\n", $commandTester->getDisplay());
     }
@@ -116,9 +119,9 @@ final class DebugBlocksCommandTest extends TestCase
         /* @phpstan-ignore method.notFound,method.dynamicName */
         $this->application->{$method}(new DebugBlocksCommand($blockManager));
 
-        $command = $this->application->find('debug:sonata:block');
+        $command = $this->application->find('debug:vivace:block');
         $commandTester = new CommandTester($command);
-        $commandTester->execute(['command' => 'debug:sonata:block']);
+        $commandTester->execute(['command' => 'debug:vivace:block']);
 
         $expected = <<<EOF
 

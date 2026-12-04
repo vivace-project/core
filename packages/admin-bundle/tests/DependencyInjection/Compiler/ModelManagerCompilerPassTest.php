@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\DependencyInjection\Compiler\ModelManagerCompilerPass;
-use Sonata\AdminBundle\Maker\AdminMaker;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
-use Sonata\AdminBundle\Tests\App\Model\ModelManager;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
 use Symfony\Component\DependencyInjection\Definition;
 use Symfony\Component\DependencyInjection\Exception\LogicException;
+use Vivace\AdminBundle\DependencyInjection\Compiler\ModelManagerCompilerPass;
+use Vivace\AdminBundle\Maker\AdminMaker;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
+use Vivace\AdminBundle\Tests\App\Model\ModelManager;
 
 /**
  * @author Gaurav Singh Faujdar <faujdar@gmail.com>
@@ -36,7 +39,7 @@ final class ModelManagerCompilerPassTest extends TestCase
         ]);
 
         $containerBuilder = new ContainerBuilder();
-        $containerBuilder->setDefinition('sonata.admin.maker', $adminMaker);
+        $containerBuilder->setDefinition('vivace.admin.maker', $adminMaker);
         $containerBuilder->setParameter('kernel.bundles', ['MakerBundle' => 'MakerBundle']);
 
         $compilerPass = new ModelManagerCompilerPass();
@@ -56,12 +59,12 @@ final class ModelManagerCompilerPassTest extends TestCase
         ]);
         $containerBuilder = new ContainerBuilder();
         $containerBuilder->setParameter('kernel.bundles', ['MakerBundle' => 'MakerBundle']);
-        $containerBuilder->setDefinition('sonata.admin.maker', $adminMaker);
+        $containerBuilder->setDefinition('vivace.admin.maker', $adminMaker);
 
         $managerDefinition = new Definition(ModelManager::class);
         $managerDefinition->addTag(ModelManagerCompilerPass::MANAGER_TAG);
 
-        $containerBuilder->setDefinition('sonata.admin.manager.test', $managerDefinition);
+        $containerBuilder->setDefinition('vivace.admin.manager.test', $managerDefinition);
 
         $compilerPass = new ModelManagerCompilerPass();
         $compilerPass->process($containerBuilder);
@@ -81,17 +84,17 @@ final class ModelManagerCompilerPassTest extends TestCase
 
         $containerBuilder = new ContainerBuilder();
         $containerBuilder->setParameter('kernel.bundles', ['MakerBundle' => 'MakerBundle']);
-        $containerBuilder->setDefinition('sonata.admin.maker', $adminMaker);
+        $containerBuilder->setDefinition('vivace.admin.maker', $adminMaker);
 
         $managerDefinition = new Definition(\stdClass::class);
         $managerDefinition->addTag(ModelManagerCompilerPass::MANAGER_TAG);
 
-        $containerBuilder->setDefinition('sonata.admin.manager.test', $managerDefinition);
+        $containerBuilder->setDefinition('vivace.admin.manager.test', $managerDefinition);
 
         $compilerPass = new ModelManagerCompilerPass();
 
         $this->expectException(LogicException::class);
-        $this->expectExceptionMessage(\sprintf('Service "sonata.admin.manager.test" must implement `%s`.', ModelManagerInterface::class));
+        $this->expectExceptionMessage(\sprintf('Service "vivace.admin.manager.test" must implement `%s`.', ModelManagerInterface::class));
 
         $compilerPass->process($containerBuilder);
     }

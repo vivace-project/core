@@ -3,27 +3,30 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Command;
+namespace Vivace\AdminBundle\Command;
 
-use Sonata\AdminBundle\Admin\Pool;
 use Symfony\Component\Console\Attribute\AsCommand;
 use Symfony\Component\Console\Command\Command;
 use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Output\OutputInterface;
+use Vivace\AdminBundle\Admin\Pool;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
  */
-#[AsCommand(name: 'sonata:admin:explain', description: 'Explain an admin service')]
+#[AsCommand(name: 'vivace:admin:explain', description: 'Explain an admin service')]
 final class ExplainAdminCommand extends Command
 {
     /**
@@ -65,7 +68,7 @@ final class ExplainAdminCommand extends Command
         $output->writeln('');
         $output->writeln('<info>Routes</info>');
         foreach ($admin->getRoutes()->getElements() as $route) {
-            $output->writeln(\sprintf('  - % -25s %s', $route->getDefault('_sonata_name'), $route->getPath()));
+            $output->writeln(\sprintf('  - % -25s %s', $route->getDefault('_vivace_name'), $route->getPath()));
         }
 
         $output->writeln('');

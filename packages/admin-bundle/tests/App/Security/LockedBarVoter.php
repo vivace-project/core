@@ -3,19 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\App\Security;
+namespace Vivace\AdminBundle\Tests\App\Security;
 
-use Sonata\AdminBundle\Tests\App\Model\Bar;
 use Symfony\Component\Security\Core\Authentication\Token\TokenInterface;
 use Symfony\Component\Security\Core\Authorization\Voter\Voter;
+use Vivace\AdminBundle\Tests\App\Model\Bar;
 
 /**
  * An object based voter: nobody may see the history of the bar "locked", even with the history
@@ -28,7 +31,7 @@ final class LockedBarVoter extends Voter
 {
     protected function supports(string $attribute, mixed $subject): bool
     {
-        return 'ROLE_SONATA_BAR_ADMIN_HISTORY' === $attribute && $subject instanceof Bar;
+        return 'ROLE_VIVACE_BAR_ADMIN_HISTORY' === $attribute && $subject instanceof Bar;
     }
 
     protected function voteOnAttribute(string $attribute, mixed $subject, TokenInterface $token, mixed ...$arguments): bool

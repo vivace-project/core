@@ -3,17 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Security\Handler;
+namespace Vivace\AdminBundle\Security\Handler;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
 use Symfony\Component\ExpressionLanguage\Expression;
 use Symfony\Component\Security\Acl\Domain\ObjectIdentity;
 use Symfony\Component\Security\Acl\Domain\RoleSecurityIdentity;
@@ -28,6 +30,7 @@ use Symfony\Component\Security\Core\Authentication\Token\Storage\TokenStorageInt
 use Symfony\Component\Security\Core\Authorization\AuthorizationCheckerInterface;
 use Symfony\Component\Security\Core\Exception\AuthenticationCredentialsNotFoundException;
 use Symfony\Component\Security\Core\User\UserInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -64,7 +67,7 @@ final class AclSecurityHandler implements AclSecurityHandlerInterface
         // NEXT_MAJOR: Keep only the elseif part and add typehint.
         if (\is_array($superAdminRoles)) {
             @trigger_error(\sprintf(
-                'Passing an array as argument 1 of "%s()" is deprecated since sonata-project/admin-bundle 4.6'
+                'Passing an array as argument 1 of "%s()" is deprecated since vivace-project/admin-bundle 4.6'
                 .' and will throw an error in 5.0. You MUST pass a string instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
@@ -106,7 +109,7 @@ final class AclSecurityHandler implements AclSecurityHandlerInterface
         // NEXT_MAJOR: Remove this and add string typehint to $attributes and rename it $attribute.
         if (\is_array($attributes)) {
             @trigger_error(\sprintf(
-                'Passing an array as argument 1 of "%s()" is deprecated since sonata-project/admin-bundle 4.6'
+                'Passing an array as argument 1 of "%s()" is deprecated since vivace-project/admin-bundle 4.6'
                 .' and will throw an error in 5.0. You MUST pass a string instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);

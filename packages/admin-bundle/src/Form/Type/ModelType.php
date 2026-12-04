@@ -3,21 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form\Type;
+namespace Vivace\AdminBundle\Form\Type;
 
-use Sonata\AdminBundle\Form\ChoiceList\ModelChoiceLoader;
-use Sonata\AdminBundle\Form\DataTransformer\ModelsToArrayTransformer;
-use Sonata\AdminBundle\Form\DataTransformer\ModelToIdTransformer;
-use Sonata\AdminBundle\Form\EventListener\MergeCollectionListener;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\ChoiceList\ChoiceListInterface;
 use Symfony\Component\Form\ChoiceList\Loader\ChoiceLoaderInterface;
@@ -29,6 +27,11 @@ use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\PropertyAccess\PropertyAccessorInterface;
+use Vivace\AdminBundle\Form\ChoiceList\ModelChoiceLoader;
+use Vivace\AdminBundle\Form\DataTransformer\ModelsToArrayTransformer;
+use Vivace\AdminBundle\Form\DataTransformer\ModelToIdTransformer;
+use Vivace\AdminBundle\Form\EventListener\MergeCollectionListener;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
 
 /**
  * This type define a standard select input with a + sign to add new associated object.
@@ -71,7 +74,7 @@ final class ModelType extends AbstractType
 
         // NEXT_MAJOR: Remove the btn_catalogue usage.
         $view->vars['btn_translation_domain'] =
-            'SonataAdminBundle' !== $options['btn_translation_domain']
+            'VivaceAdminBundle' !== $options['btn_translation_domain']
                 ? $options['btn_translation_domain']
                 : $options['btn_catalogue'];
         $view->vars['btn_catalogue'] = $options['btn_catalogue'];
@@ -108,8 +111,8 @@ final class ModelType extends AbstractType
             'btn_add' => 'link_add',
             'btn_list' => 'link_list',
             'btn_delete' => 'link_delete',
-            'btn_catalogue' => 'SonataAdminBundle', // NEXT_MAJOR: Remove this option
-            'btn_translation_domain' => 'SonataAdminBundle',
+            'btn_catalogue' => 'VivaceAdminBundle', // NEXT_MAJOR: Remove this option
+            'btn_translation_domain' => 'VivaceAdminBundle',
         ]));
 
         $resolver->setRequired(['model_manager', 'class']);
@@ -118,10 +121,10 @@ final class ModelType extends AbstractType
 
         $resolver->setDeprecated(
             'btn_catalogue',
-            'sonata-project/admin-bundle',
+            'vivace-project/admin-bundle',
             '4.9',
             static function (Options $options, mixed $value): string {
-                if ('SonataAdminBundle' !== $value) {
+                if ('VivaceAdminBundle' !== $value) {
                     return 'Passing a value to option "btn_catalogue" is deprecated! Use "btn_translation_domain" instead!';
                 }
 
@@ -140,6 +143,6 @@ final class ModelType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_type_model';
+        return 'vivace_type_model';
     }
 }

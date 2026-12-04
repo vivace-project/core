@@ -1,5 +1,5 @@
 {
-    "name": "sonata-project/form-extensions",
+    "name": "vivace-project/form-extensions",
     "description": "Symfony form extensions",
     "license": "MIT",
     "type": "symfony-bundle",
@@ -11,25 +11,25 @@
         {
             "name": "Thomas Rabaix",
             "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://sonata-project.org"
+            "homepage": "https://vivace-project.org"
         },
         {
             "name": "Sonata Community",
-            "homepage": "https://github.com/sonata-project/form-extensions/contributors"
+            "homepage": "https://github.com/vivace-project/form-extensions/contributors"
         }
     ],
-    "homepage": "https://docs.sonata-project.org/projects/form-extensions",
+    "homepage": "https://docs.vivace-project.org/projects/form-extensions",
     "require": {
         "php": "^8.2",
         "symfony/deprecation-contracts": "^3.6",
-        "symfony/event-dispatcher": "^6.4 || ^7.4 || ^8.1",
-        "symfony/form": "^6.4 || ^7.4 || ^8.1",
-        "symfony/options-resolver": "^6.4 || ^7.4 || ^8.1",
-        "symfony/property-access": "^6.4 || ^7.4 || ^8.1",
-        "symfony/security-csrf": "^6.4 || ^7.4 || ^8.1",
-        "symfony/translation": "^6.4 || ^7.4 || ^8.1",
+        "symfony/event-dispatcher": "^7.4 || ^8.1",
+        "symfony/form": "^7.4 || ^8.1",
+        "symfony/options-resolver": "^7.4 || ^8.1",
+        "symfony/property-access": "^7.4 || ^8.1",
+        "symfony/security-csrf": "^7.4 || ^8.1",
+        "symfony/translation": "^7.4 || ^8.1",
         "symfony/translation-contracts": "^2.5 || ^3.0",
-        "symfony/validator": "^6.4 || ^7.4 || ^8.1",
+        "symfony/validator": "^7.4 || ^8.1",
         "twig/twig": "^3.0"
     },
     "require-dev": {
@@ -44,24 +44,24 @@
         "phpstan/phpstan-symfony": "^1.0 || ^2.0",
         "phpunit/phpunit": "^11.5.38 || ^12.3.10",
         "rector/rector": "^1.1 || ^2.0",
-        "symfony/config": "^6.4 || ^7.4 || ^8.1",
-        "symfony/dependency-injection": "^6.4 || ^7.4 || ^8.1",
-        "symfony/framework-bundle": "^6.4 || ^7.4 || ^8.1",
-        "symfony/http-foundation": "^6.4 || ^7.4 || ^8.1",
-        "symfony/http-kernel": "^6.4 || ^7.4 || ^8.1",
+        "symfony/config": "^7.4 || ^8.1",
+        "symfony/dependency-injection": "^7.4 || ^8.1",
+        "symfony/framework-bundle": "^7.4 || ^8.1",
+        "symfony/http-foundation": "^7.4 || ^8.1",
+        "symfony/http-kernel": "^7.4 || ^8.1",
         "symfony/twig-bridge": "^6.4.3 || ^7.4 || ^8.1",
-        "symfony/twig-bundle": "^6.4 || ^7.4 || ^8.1"
+        "symfony/twig-bundle": "^7.4 || ^8.1"
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
     "autoload": {
         "psr-4": {
-            "Sonata\\Form\\": "src/"
+            "Vivace\\Form\\": "src/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Sonata\\Form\\Tests\\": "tests/"
+            "Vivace\\Form\\Tests\\": "tests/"
         }
     },
     "config": {

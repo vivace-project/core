@@ -3,23 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\BlockBundle\Block\Service;
+namespace Vivace\BlockBundle\Block\Service;
 
-use Sonata\BlockBundle\Block\BlockContextInterface;
-use Sonata\BlockBundle\Form\Mapper\FormMapper;
-use Sonata\BlockBundle\Meta\Metadata;
-use Sonata\BlockBundle\Meta\MetadataInterface;
-use Sonata\BlockBundle\Model\BlockInterface;
-use Sonata\Form\Type\ImmutableArrayType;
-use Sonata\Form\Validator\ErrorElement;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\Extension\Core\Type\UrlType;
 use Symfony\Component\HttpFoundation\Response;
@@ -27,6 +23,13 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
 use Symfony\Component\Validator\Constraints\Length;
 use Symfony\Component\Validator\Constraints\NotBlank;
 use Symfony\Component\Validator\Constraints\NotNull;
+use Vivace\BlockBundle\Block\BlockContextInterface;
+use Vivace\BlockBundle\Form\Mapper\FormMapper;
+use Vivace\BlockBundle\Meta\Metadata;
+use Vivace\BlockBundle\Meta\MetadataInterface;
+use Vivace\BlockBundle\Model\BlockInterface;
+use Vivace\Form\Type\ImmutableArrayType;
+use Vivace\Form\Validator\ErrorElement;
 
 /**
  * @author Thomas Rabaix <thomas.rabaix@sonata-project.org>
@@ -41,7 +44,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
             'translation_domain' => null,
             'icon' => 'fa fa-rss-square',
             'class' => null,
-            'template' => '@SonataBlock/Block/block_core_rss.html.twig',
+            'template' => '@VivaceBlock/Block/block_core_rss.html.twig',
         ]);
     }
 
@@ -58,30 +61,30 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
                     'required' => false,
                     'default_protocol' => 'https',
                     'label' => 'form.label_url',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                 ]],
                 ['title', TextType::class, [
                     'label' => 'form.label_title',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                     'required' => false,
                 ]],
                 ['translation_domain', TextType::class, [
                     'label' => 'form.label_translation_domain',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                     'required' => false,
                 ]],
                 ['icon', TextType::class, [
                     'label' => 'form.label_icon',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                     'required' => false,
                 ]],
                 ['class', TextType::class, [
                     'label' => 'form.label_class',
-                    'translation_domain' => 'SonataBlockBundle',
+                    'translation_domain' => 'VivaceBlockBundle',
                     'required' => false,
                 ]],
             ],
-            'translation_domain' => 'SonataBlockBundle',
+            'translation_domain' => 'VivaceBlockBundle',
         ]);
     }
 
@@ -108,7 +111,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
         if (\is_string($settings['url'])) {
             $options = [
                 'http' => [
-                    'user_agent' => 'Sonata/RSS Reader',
+                    'user_agent' => 'Vivace/RSS Reader',
                     'timeout' => 2,
                 ],
             ];
@@ -138,7 +141,7 @@ final class RssBlockService extends AbstractBlockService implements EditableBloc
 
     public function getMetadata(): MetadataInterface
     {
-        return new Metadata('sonata.block.service.rss', null, null, 'SonataBlockBundle', [
+        return new Metadata('vivace.block.service.rss', null, null, 'VivaceBlockBundle', [
             'class' => 'fa fa-rss-square',
         ]);
     }

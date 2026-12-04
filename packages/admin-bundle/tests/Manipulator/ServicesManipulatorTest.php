@@ -3,19 +3,22 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Manipulator;
+namespace Vivace\AdminBundle\Tests\Manipulator;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Manipulator\ServicesManipulator;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Manipulator\ServicesManipulator;
 
 /**
  * @author Marek Stipek <mario.dweller@seznam.cz>
@@ -49,9 +52,9 @@ final class ServicesManipulatorTest extends TestCase
         static::assertSame(
             "services:
     service_id:
-        class: Sonata\AdminBundle\Admin\AdminInterface
+        class: Vivace\AdminBundle\Admin\AdminInterface
         tags:
-            - { name: sonata.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }\n",
+            - { name: vivace.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }\n",
             file_get_contents($this->file)
         );
         $this->servicesManipulator->addResource(
@@ -64,14 +67,14 @@ final class ServicesManipulatorTest extends TestCase
         static::assertSame(
             "services:
     service_id:
-        class: Sonata\AdminBundle\Admin\AdminInterface
+        class: Vivace\AdminBundle\Admin\AdminInterface
         tags:
-            - { name: sonata.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }
+            - { name: vivace.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }
 
     another_service_id:
-        class: Sonata\AdminBundle\Admin\AdminInterface
+        class: Vivace\AdminBundle\Admin\AdminInterface
         tags:
-            - { name: sonata.admin, model_class: stdClass, controller: another_controller_name, manager_type: another_manager_type, group: admin, label: stdClass }\n",
+            - { name: vivace.admin, model_class: stdClass, controller: another_controller_name, manager_type: another_manager_type, group: admin, label: stdClass }\n",
             file_get_contents($this->file)
         );
     }
@@ -110,9 +113,9 @@ final class ServicesManipulatorTest extends TestCase
         static::assertSame(
             "services:
     service_id:
-        class: Sonata\AdminBundle\Admin\AdminInterface
+        class: Vivace\AdminBundle\Admin\AdminInterface
         tags:
-            - { name: sonata.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }\n",
+            - { name: vivace.admin, model_class: stdClass, controller: controller_name, manager_type: manager_type, group: admin, label: stdClass }\n",
             file_get_contents($this->file)
         );
     }

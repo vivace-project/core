@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use Knp\Menu\FactoryInterface;
 use Knp\Menu\Matcher\MatcherInterface;
@@ -19,12 +22,6 @@ use Knp\Menu\Provider\MenuProviderInterface;
 use PHPUnit\Framework\Attributes\CoversMethod;
 use PHPUnit\Framework\Attributes\DoesNotPerformAssertions;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AbstractAdmin;
-use Sonata\AdminBundle\Admin\AdminExtensionInterface;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
-use Sonata\AdminBundle\DependencyInjection\Compiler\ExtensionCompilerPass;
-use Sonata\AdminBundle\DependencyInjection\SonataAdminExtension;
 use Symfony\Bundle\FrameworkBundle\Translation\Translator;
 use Symfony\Component\Config\FileLocatorInterface;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
@@ -42,16 +39,22 @@ use Symfony\Component\Validator\ConstraintValidatorFactoryInterface;
 use Symfony\Component\Validator\Validator\ValidatorInterface;
 use Symfony\Contracts\Translation\TranslatorInterface;
 use Twig\Environment;
+use Vivace\AdminBundle\Admin\AbstractAdmin;
+use Vivace\AdminBundle\Admin\AdminExtensionInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\DependencyInjection\Admin\TaggedAdminInterface;
+use Vivace\AdminBundle\DependencyInjection\Compiler\ExtensionCompilerPass;
+use Vivace\AdminBundle\DependencyInjection\VivaceAdminExtension;
 
-#[CoversMethod(SonataAdminExtension::class, 'load')]
+#[CoversMethod(VivaceAdminExtension::class, 'load')]
 #[CoversMethod(ExtensionCompilerPass::class, 'flattenExtensionConfiguration')]
 #[CoversMethod(ExtensionCompilerPass::class, 'process')]
 final class ExtensionCompilerPassTest extends TestCase
 {
     // NEXT_MAJOR: Remove this constant, it only avoids the deprecation about the missing security handler.
-    private const SECURITY_CONFIG = ['security' => ['handler' => 'sonata.admin.security.handler.noop']];
+    private const SECURITY_CONFIG = ['security' => ['handler' => 'vivace.admin.security.handler.noop']];
 
-    private SonataAdminExtension $extension;
+    private VivaceAdminExtension $extension;
 
     /**
      * @var array<string, mixed>
@@ -65,7 +68,7 @@ final class ExtensionCompilerPassTest extends TestCase
 
     protected function setUp(): void
     {
-        $this->extension = new SonataAdminExtension();
+        $this->extension = new VivaceAdminExtension();
         $this->config = $this->getConfig();
         $this->root = TaggedAdminInterface::ADMIN_TAG;
     }
@@ -126,20 +129,20 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertArrayHasKey('admins', $extensionMap);
         static::assertCount(1, $extensionMap['admins']);
 
-        static::assertCount(1, $extensionMap['admins']['sonata_post_admin']);
-        static::assertArrayHasKey('sonata_extension_publish', $extensionMap['admins']['sonata_post_admin']);
+        static::assertCount(1, $extensionMap['admins']['vivace_post_admin']);
+        static::assertArrayHasKey('vivace_extension_publish', $extensionMap['admins']['vivace_post_admin']);
 
         // Excludes
         static::assertArrayHasKey('excludes', $extensionMap);
         static::assertCount(2, $extensionMap['excludes']);
 
-        static::assertArrayHasKey('sonata_article_admin', $extensionMap['excludes']);
-        static::assertCount(1, $extensionMap['excludes']['sonata_article_admin']);
-        static::assertArrayHasKey('sonata_extension_history', $extensionMap['excludes']['sonata_article_admin']);
+        static::assertArrayHasKey('vivace_article_admin', $extensionMap['excludes']);
+        static::assertCount(1, $extensionMap['excludes']['vivace_article_admin']);
+        static::assertArrayHasKey('vivace_extension_history', $extensionMap['excludes']['vivace_article_admin']);
 
-        static::assertArrayHasKey('sonata_post_admin', $extensionMap['excludes']);
-        static::assertCount(1, $extensionMap['excludes']['sonata_post_admin']);
-        static::assertArrayHasKey('sonata_extension_order', $extensionMap['excludes']['sonata_post_admin']);
+        static::assertArrayHasKey('vivace_post_admin', $extensionMap['excludes']);
+        static::assertCount(1, $extensionMap['excludes']['vivace_post_admin']);
+        static::assertArrayHasKey('vivace_extension_order', $extensionMap['excludes']['vivace_post_admin']);
 
         // Implements
         static::assertArrayHasKey('implements', $extensionMap);
@@ -147,8 +150,8 @@ final class ExtensionCompilerPassTest extends TestCase
 
         static::assertArrayHasKey(Publishable::class, $extensionMap['implements']);
         static::assertCount(2, $extensionMap['implements'][Publishable::class]);
-        static::assertArrayHasKey('sonata_extension_publish', $extensionMap['implements'][Publishable::class]);
-        static::assertArrayHasKey('sonata_extension_order', $extensionMap['implements'][Publishable::class]);
+        static::assertArrayHasKey('vivace_extension_publish', $extensionMap['implements'][Publishable::class]);
+        static::assertArrayHasKey('vivace_extension_order', $extensionMap['implements'][Publishable::class]);
 
         // Extends
         static::assertArrayHasKey('extends', $extensionMap);
@@ -156,7 +159,7 @@ final class ExtensionCompilerPassTest extends TestCase
 
         static::assertArrayHasKey(Post::class, $extensionMap['extends']);
         static::assertCount(1, $extensionMap['extends'][Post::class]);
-        static::assertArrayHasKey('sonata_extension_order', $extensionMap['extends'][Post::class]);
+        static::assertArrayHasKey('vivace_extension_order', $extensionMap['extends'][Post::class]);
 
         // Instanceof
         static::assertArrayHasKey('instanceof', $extensionMap);
@@ -164,7 +167,7 @@ final class ExtensionCompilerPassTest extends TestCase
 
         static::assertArrayHasKey(Post::class, $extensionMap['instanceof']);
         static::assertCount(1, $extensionMap['instanceof'][Post::class]);
-        static::assertArrayHasKey('sonata_extension_history', $extensionMap['instanceof'][Post::class]);
+        static::assertArrayHasKey('vivace_extension_history', $extensionMap['instanceof'][Post::class]);
 
         // Uses
         static::assertArrayHasKey('uses', $extensionMap);
@@ -172,7 +175,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertCount(1, $extensionMap['uses']);
         static::assertArrayHasKey(TimestampableTrait::class, $extensionMap['uses']);
         static::assertCount(1, $extensionMap['uses'][TimestampableTrait::class]);
-        static::assertArrayHasKey('sonata_extension_post', $extensionMap['uses'][TimestampableTrait::class]);
+        static::assertArrayHasKey('vivace_extension_post', $extensionMap['uses'][TimestampableTrait::class]);
     }
 
     public function testProcessWithInvalidExtensionId(): void
@@ -181,8 +184,8 @@ final class ExtensionCompilerPassTest extends TestCase
 
         $config = [
             'extensions' => [
-                'sonata_extension_unknown' => [
-                    'excludes' => ['sonata_article_admin'],
+                'vivace_extension_unknown' => [
+                    'excludes' => ['vivace_article_admin'],
                     'instanceof' => [Post::class],
                 ],
             ],
@@ -201,8 +204,8 @@ final class ExtensionCompilerPassTest extends TestCase
     {
         $config = [
             'extensions' => [
-                'sonata_extension_publish' => [
-                    'admins' => ['sonata_unknown_admin'],
+                'vivace_extension_publish' => [
+                    'admins' => ['vivace_unknown_admin'],
                     'implements' => [Publishable::class],
                 ],
             ],
@@ -215,7 +218,7 @@ final class ExtensionCompilerPassTest extends TestCase
         $extensionsPass->process($container);
         $container->compile();
 
-        // nothing should fail the extension just isn't added to the 'sonata_unknown_admin'
+        // nothing should fail the extension just isn't added to the 'vivace_unknown_admin'
     }
 
     public function testProcess(): void
@@ -227,36 +230,36 @@ final class ExtensionCompilerPassTest extends TestCase
         $extensionsPass->process($container);
         $container->compile();
 
-        static::assertTrue($container->hasDefinition('sonata_extension_global'));
-        static::assertTrue($container->hasDefinition('sonata_extension_publish'));
-        static::assertTrue($container->hasDefinition('sonata_extension_history'));
-        static::assertTrue($container->hasDefinition('sonata_extension_order'));
-        static::assertTrue($container->hasDefinition('sonata_extension_security'));
-        static::assertTrue($container->hasDefinition('sonata_extension_timestamp'));
-        static::assertTrue($container->hasDefinition('sonata_extension_admin_publish'));
-        static::assertTrue($container->hasDefinition('sonata_extension_admin_instanceof'));
-        static::assertTrue($container->hasDefinition('sonata_extension_admin_extends'));
-        static::assertTrue($container->hasDefinition('sonata_extension_admin_uses'));
+        static::assertTrue($container->hasDefinition('vivace_extension_global'));
+        static::assertTrue($container->hasDefinition('vivace_extension_publish'));
+        static::assertTrue($container->hasDefinition('vivace_extension_history'));
+        static::assertTrue($container->hasDefinition('vivace_extension_order'));
+        static::assertTrue($container->hasDefinition('vivace_extension_security'));
+        static::assertTrue($container->hasDefinition('vivace_extension_timestamp'));
+        static::assertTrue($container->hasDefinition('vivace_extension_admin_publish'));
+        static::assertTrue($container->hasDefinition('vivace_extension_admin_instanceof'));
+        static::assertTrue($container->hasDefinition('vivace_extension_admin_extends'));
+        static::assertTrue($container->hasDefinition('vivace_extension_admin_uses'));
 
-        static::assertTrue($container->hasDefinition('sonata_post_admin'));
-        static::assertTrue($container->hasDefinition('sonata_article_admin'));
-        static::assertTrue($container->hasDefinition('sonata_news_admin'));
-        static::assertTrue($container->hasDefinition('sonata_super_admin'));
-        static::assertTrue($container->hasDefinition('sonata_timestampable_admin'));
-        static::assertTrue($container->hasDefinition('sonata_publishable_admin'));
+        static::assertTrue($container->hasDefinition('vivace_post_admin'));
+        static::assertTrue($container->hasDefinition('vivace_article_admin'));
+        static::assertTrue($container->hasDefinition('vivace_news_admin'));
+        static::assertTrue($container->hasDefinition('vivace_super_admin'));
+        static::assertTrue($container->hasDefinition('vivace_timestampable_admin'));
+        static::assertTrue($container->hasDefinition('vivace_publishable_admin'));
 
-        $globalExtension = $container->get('sonata_extension_global');
-        $securityExtension = $container->get('sonata_extension_security');
-        $publishExtension = $container->get('sonata_extension_publish');
-        $historyExtension = $container->get('sonata_extension_history');
-        $orderExtension = $container->get('sonata_extension_order');
-        $filterExtension = $container->get('sonata_extension_filter');
-        $adminPublishExtension = $container->get('sonata_extension_admin_publish');
-        $adminInstanceOfExtension = $container->get('sonata_extension_admin_instanceof');
-        $adminExtendsExtension = $container->get('sonata_extension_admin_extends');
-        $adminUsesExtension = $container->get('sonata_extension_admin_uses');
+        $globalExtension = $container->get('vivace_extension_global');
+        $securityExtension = $container->get('vivace_extension_security');
+        $publishExtension = $container->get('vivace_extension_publish');
+        $historyExtension = $container->get('vivace_extension_history');
+        $orderExtension = $container->get('vivace_extension_order');
+        $filterExtension = $container->get('vivace_extension_filter');
+        $adminPublishExtension = $container->get('vivace_extension_admin_publish');
+        $adminInstanceOfExtension = $container->get('vivace_extension_admin_instanceof');
+        $adminExtendsExtension = $container->get('vivace_extension_admin_extends');
+        $adminUsesExtension = $container->get('vivace_extension_admin_uses');
 
-        $def = $container->get('sonata_post_admin');
+        $def = $container->get('vivace_post_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -268,7 +271,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertSame($publishExtension, $extensions[4]);
         static::assertSame($globalExtension, $extensions[6]);
 
-        $def = $container->get('sonata_article_admin');
+        $def = $container->get('vivace_article_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -281,7 +284,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertSame($orderExtension, $extensions[6]);
         static::assertSame($globalExtension, $extensions[7]);
 
-        $def = $container->get('sonata_news_admin');
+        $def = $container->get('vivace_news_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -294,7 +297,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertSame($orderExtension, $extensions[6]);
         static::assertSame($globalExtension, $extensions[7]);
 
-        $def = $container->get('sonata_super_admin');
+        $def = $container->get('vivace_super_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -304,7 +307,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertSame($adminExtendsExtension, $extensions[2]);
         static::assertSame($globalExtension, $extensions[4]);
 
-        $def = $container->get('sonata_timestampable_admin');
+        $def = $container->get('vivace_timestampable_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -314,7 +317,7 @@ final class ExtensionCompilerPassTest extends TestCase
         static::assertSame($filterExtension, $extensions[2]);
         static::assertSame($globalExtension, $extensions[4]);
 
-        $def = $container->get('sonata_publishable_admin');
+        $def = $container->get('vivace_publishable_admin');
         static::assertInstanceOf(AdminInterface::class, $def);
 
         $extensions = $def->getExtensions();
@@ -329,7 +332,7 @@ final class ExtensionCompilerPassTest extends TestCase
     {
         $config = [
             'extensions' => [
-                'sonata_extension_post' => [
+                'vivace_extension_post' => [
                     'uses' => [TimestampableTrait::class],
                 ],
             ],
@@ -351,38 +354,38 @@ final class ExtensionCompilerPassTest extends TestCase
         return [
             ...self::SECURITY_CONFIG,
             'extensions' => [
-                'sonata_extension_global' => [
+                'vivace_extension_global' => [
                     'global' => true,
                     'priority' => -255,
                 ],
-                'sonata_extension_publish' => [
-                    'admins' => ['sonata_post_admin'],
+                'vivace_extension_publish' => [
+                    'admins' => ['vivace_post_admin'],
                     'implements' => [Publishable::class],
                 ],
-                'sonata_extension_history' => [
-                    'excludes' => ['sonata_article_admin'],
+                'vivace_extension_history' => [
+                    'excludes' => ['vivace_article_admin'],
                     'instanceof' => [Post::class],
                     'priority' => 255,
                 ],
-                'sonata_extension_order' => [
-                    'excludes' => ['sonata_post_admin'],
+                'vivace_extension_order' => [
+                    'excludes' => ['vivace_post_admin'],
                     'extends' => [Post::class],
                     'implements' => [Publishable::class],
                     'priority' => -128,
                 ],
-                'sonata_extension_post' => [
+                'vivace_extension_post' => [
                     'uses' => [TimestampableTrait::class],
                 ],
-                'sonata_extension_admin_publish' => [
+                'vivace_extension_admin_publish' => [
                     'admin_implements' => [Publishable::class],
                 ],
-                'sonata_extension_admin_instanceof' => [
+                'vivace_extension_admin_instanceof' => [
                     'admin_instanceof' => [MockAdmin::class],
                 ],
-                'sonata_extension_admin_extends' => [
+                'vivace_extension_admin_extends' => [
                     'admin_extends' => [MockAdmin::class],
                 ],
-                'sonata_extension_admin_uses' => [
+                'vivace_extension_admin_uses' => [
                     'admin_uses' => [TimestampableTrait::class],
                 ],
             ],
@@ -398,7 +401,7 @@ final class ExtensionCompilerPassTest extends TestCase
         $container->setParameter('kernel.cache_dir', '/tmp');
         $container->setParameter('kernel.debug', true);
 
-        // Add dependencies for SonataAdminBundle (these services will never get called so dummy classes will do)
+        // Add dependencies for VivaceAdminBundle (these services will never get called so dummy classes will do)
         $container
             ->register('twig')
             ->setClass(Environment::class);
@@ -448,32 +451,32 @@ final class ExtensionCompilerPassTest extends TestCase
 
         // Add admin definition's
         $container
-            ->register('sonata_post_admin')
+            ->register('vivace_post_admin')
             ->setPublic(true)
             ->setClass(MockAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => Post::class]);
         $container
-            ->register('sonata_news_admin')
+            ->register('vivace_news_admin')
             ->setPublic(true)
             ->setClass(MockAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => News::class]);
         $container
-            ->register('sonata_article_admin')
+            ->register('vivace_article_admin')
             ->setPublic(true)
             ->setClass(MockAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => Article::class]);
         $container
-            ->register('sonata_super_admin')
+            ->register('vivace_super_admin')
             ->setPublic(true)
             ->setClass(SuperMockAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => \stdClass::class]);
         $container
-            ->register('sonata_timestampable_admin')
+            ->register('vivace_timestampable_admin')
             ->setPublic(true)
             ->setClass(TimestampableAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => \stdClass::class]);
         $container
-            ->register('sonata_publishable_admin')
+            ->register('vivace_publishable_admin')
             ->setPublic(true)
             ->setClass(PublishableAdmin::class)
             ->addTag(TaggedAdminInterface::ADMIN_TAG, ['model_class' => \stdClass::class]);
@@ -485,61 +488,61 @@ final class ExtensionCompilerPassTest extends TestCase
         $extensionClass = $this->createMock(AdminExtensionInterface::class)::class;
 
         $container
-            ->register('sonata_extension_global')
+            ->register('vivace_extension_global')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_publish')
+            ->register('vivace_extension_publish')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_history')
+            ->register('vivace_extension_history')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_order')
+            ->register('vivace_extension_order')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_post')
+            ->register('vivace_extension_post')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_timestamp')
+            ->register('vivace_extension_timestamp')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_admin_publish')
+            ->register('vivace_extension_admin_publish')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_admin_instanceof')
+            ->register('vivace_extension_admin_instanceof')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_admin_extends')
+            ->register('vivace_extension_admin_extends')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_admin_uses')
+            ->register('vivace_extension_admin_uses')
             ->setPublic(true)
             ->setClass($extensionClass);
         $container
-            ->register('sonata_extension_security')
+            ->register('vivace_extension_security')
             ->setPublic(true)
             ->setClass($extensionClass)
-            ->addTag('sonata.admin.extension', ['global' => true]);
+            ->addTag('vivace.admin.extension', ['global' => true]);
         $container
-            ->register('sonata_extension_filter')
+            ->register('vivace_extension_filter')
             ->setPublic(true)
             ->setClass($extensionClass)
-            ->addTag('sonata.admin.extension', ['global' => false])
-            ->addTag('sonata.admin.extension', ['target' => 'sonata_news_admin', 'priority' => 10])
-            ->addTag('sonata.admin.extension', ['target' => 'sonata_article_admin'])
-            ->addTag('sonata.admin.extension', ['implements' => Publishable::class])
-            ->addTag('sonata.admin.extension', ['admin_uses' => TimestampableTrait::class]);
+            ->addTag('vivace.admin.extension', ['global' => false])
+            ->addTag('vivace.admin.extension', ['target' => 'vivace_news_admin', 'priority' => 10])
+            ->addTag('vivace.admin.extension', ['target' => 'vivace_article_admin'])
+            ->addTag('vivace.admin.extension', ['implements' => Publishable::class])
+            ->addTag('vivace.admin.extension', ['admin_uses' => TimestampableTrait::class]);
 
-        // Add definitions for sonata.templating service
+        // Add definitions for vivace.templating service
         $container
             ->register('kernel')
             ->setClass(KernelInterface::class);

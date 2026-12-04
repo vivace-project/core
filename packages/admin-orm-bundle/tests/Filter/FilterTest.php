@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Filter;
+namespace Vivace\AdminORMBundle\Tests\Filter;
 
 use Doctrine\ORM\EntityManagerInterface;
 use Doctrine\ORM\Query\Expr;
 use PHPUnit\Framework\Attributes\DataProvider;
-use Sonata\AdminBundle\Filter\Model\FilterData;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQuery;
-use Sonata\DoctrineORMAdminBundle\Filter\Filter;
-use Sonata\DoctrineORMAdminBundle\Filter\StringFilter;
+use Vivace\AdminBundle\Filter\Model\FilterData;
+use Vivace\AdminORMBundle\Datagrid\ProxyQuery;
+use Vivace\AdminORMBundle\Filter\Filter;
+use Vivace\AdminORMBundle\Filter\StringFilter;
 
 final class FilterTest extends FilterTestCase
 {
@@ -46,7 +49,7 @@ final class FilterTest extends FilterTestCase
             )
             ->setParameter('parameter_1', 3);
 
-        static::assertSame('SELECT e FROM Sonata\DoctrineORMAdminBundle\Tests\Filter\MyEntity e WHERE 1 = 2 AND (:parameter_1 = 4 OR 5 = 6)', $queryBuilder->getDQL());
+        static::assertSame('SELECT e FROM Vivace\AdminORMBundle\Tests\Filter\MyEntity e WHERE 1 = 2 AND (:parameter_1 = 4 OR 5 = 6)', $queryBuilder->getDQL());
 
         $proxyQuery = new ProxyQuery($queryBuilder);
 
@@ -73,7 +76,7 @@ final class FilterTest extends FilterTestCase
     public static function provideOrExpressionCases(): iterable
     {
         yield 'Default behavior' => [
-            'SELECT e FROM Sonata\DoctrineORMAdminBundle\Tests\Filter\MyEntity e WHERE 1 = 2 AND (:parameter_1 = 4 OR 5 = 6)'
+            'SELECT e FROM Vivace\AdminORMBundle\Tests\Filter\MyEntity e WHERE 1 = 2 AND (:parameter_1 = 4 OR 5 = 6)'
             .' AND e.project LIKE :project_0 AND e.version LIKE :version_1 AND 7 = 8',
             [
                 [
@@ -84,7 +87,7 @@ final class FilterTest extends FilterTestCase
                     ],
                     'project',
                     FilterData::fromArray([
-                        'value' => 'sonata-project',
+                        'value' => 'vivace-project',
                     ]),
                 ],
                 [

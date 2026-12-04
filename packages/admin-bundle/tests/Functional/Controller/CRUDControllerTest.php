@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Functional\Controller;
+namespace Vivace\AdminBundle\Tests\Functional\Controller;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use Symfony\Bundle\FrameworkBundle\Test\WebTestCase;
@@ -35,7 +38,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.sonata-ba-list-field:contains("foo_name")')
+            $crawler->filter('.vivace-ba-list-field:contains("foo_name")')
         );
     }
 
@@ -47,11 +50,11 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.sonata-ba-collapsed-fields label:contains("Name")')
+            $crawler->filter('.vivace-ba-collapsed-fields label:contains("Name")')
         );
         static::assertCount(
             1,
-            $crawler->filter('.help-block.sonata-ba-field-help:contains("Help me!")')
+            $crawler->filter('.help-block.vivace-ba-field-help:contains("Help me!")')
         );
     }
 
@@ -66,7 +69,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.sonata-ba-field li:contains("This field is missing.")')
+            $crawler->filter('.vivace-ba-field li:contains("This field is missing.")')
         );
     }
 
@@ -80,7 +83,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.sonata-ba-field li:contains("This collection should contain 2 elements or more.")')
+            $crawler->filter('.vivace-ba-field li:contains("This collection should contain 2 elements or more.")')
         );
     }
 
@@ -95,7 +98,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.help-block.sonata-ba-field-help:contains("Elements main field help message")')
+            $crawler->filter('.help-block.vivace-ba-field-help:contains("Elements main field help message")')
         );
     }
 
@@ -110,7 +113,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.help-block.sonata-ba-field-help:contains("Elements sub field help message")')
+            $crawler->filter('.help-block.vivace-ba-field-help:contains("Elements sub field help message")')
         );
     }
 
@@ -152,7 +155,7 @@ final class CRUDControllerTest extends WebTestCase
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
         static::assertCount(
             1,
-            $crawler->filter('.sonata-ba-collapsed-fields label:contains("Name")')
+            $crawler->filter('.vivace-ba-collapsed-fields label:contains("Name")')
         );
     }
 
@@ -173,14 +176,14 @@ final class CRUDControllerTest extends WebTestCase
 
         static::assertSame(Response::HTTP_OK, $client->getResponse()->getStatusCode());
 
-        $csrfToken = $crawler->selectButton('OK')->form()->getValues()['_sonata_csrf_token'];
+        $csrfToken = $crawler->selectButton('OK')->form()->getValues()['_vivace_csrf_token'];
 
         $client->request(
             Request::METHOD_POST,
             '/admin/tests/app/foo/batch',
             [
                 'data' => json_encode(['action' => 'other', 'all_elements' => true]),
-                '_sonata_csrf_token' => $csrfToken,
+                '_vivace_csrf_token' => $csrfToken,
             ]
         );
 

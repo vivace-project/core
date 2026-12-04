@@ -3,22 +3,25 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Builder;
+namespace Vivace\AdminORMBundle\Builder;
 
 use Doctrine\ORM\Mapping\ClassMetadata;
-use Sonata\AdminBundle\Builder\ListBuilderInterface;
-use Sonata\AdminBundle\Datagrid\ListMapper;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionCollection;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\FieldDescription\TypeGuesserInterface;
+use Vivace\AdminBundle\Builder\ListBuilderInterface;
+use Vivace\AdminBundle\Datagrid\ListMapper;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionCollection;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\FieldDescription\TypeGuesserInterface;
 
 final class ListBuilder implements ListBuilderInterface
 {
@@ -95,25 +98,25 @@ final class ListBuilder implements ListBuilderInterface
                 switch ($fieldDescription->getMappingType()) {
                     case ClassMetadata::MANY_TO_ONE:
                         $fieldDescription->setTemplate(
-                            '@SonataAdmin/CRUD/Association/list_many_to_one.html.twig'
+                            '@VivaceAdmin/CRUD/Association/list_many_to_one.html.twig'
                         );
 
                         break;
                     case ClassMetadata::ONE_TO_ONE:
                         $fieldDescription->setTemplate(
-                            '@SonataAdmin/CRUD/Association/list_one_to_one.html.twig'
+                            '@VivaceAdmin/CRUD/Association/list_one_to_one.html.twig'
                         );
 
                         break;
                     case ClassMetadata::ONE_TO_MANY:
                         $fieldDescription->setTemplate(
-                            '@SonataAdmin/CRUD/Association/list_one_to_many.html.twig'
+                            '@VivaceAdmin/CRUD/Association/list_one_to_many.html.twig'
                         );
 
                         break;
                     case ClassMetadata::MANY_TO_MANY:
                         $fieldDescription->setTemplate(
-                            '@SonataAdmin/CRUD/Association/list_many_to_many.html.twig'
+                            '@VivaceAdmin/CRUD/Association/list_many_to_many.html.twig'
                         );
 
                         break;
@@ -129,14 +132,14 @@ final class ListBuilder implements ListBuilderInterface
     private function buildActionFieldDescription(FieldDescriptionInterface $fieldDescription): FieldDescriptionInterface
     {
         if (null === $fieldDescription->getTemplate()) {
-            $fieldDescription->setTemplate('@SonataAdmin/CRUD/list__action.html.twig');
+            $fieldDescription->setTemplate('@VivaceAdmin/CRUD/list__action.html.twig');
         }
 
         if (null !== $fieldDescription->getOption('actions')) {
             $actions = $fieldDescription->getOption('actions');
             foreach ($actions as $k => $action) {
                 if (!isset($action['template'])) {
-                    $actions[$k]['template'] = \sprintf('@SonataAdmin/CRUD/list__action_%s.html.twig', $k);
+                    $actions[$k]['template'] = \sprintf('@VivaceAdmin/CRUD/list__action_%s.html.twig', $k);
                 }
             }
 

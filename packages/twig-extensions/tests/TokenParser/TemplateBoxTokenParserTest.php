@@ -3,25 +3,28 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\Tests\TokenParser;
+namespace Vivace\Twig\Tests\TokenParser;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\Twig\Node\TemplateBoxNode;
-use Sonata\Twig\TokenParser\TemplateBoxTokenParser;
 use Twig\Environment;
 use Twig\Loader\ArrayLoader;
 use Twig\Node\Expression\ConstantExpression;
 use Twig\Parser;
 use Twig\Source;
+use Vivace\Twig\Node\TemplateBoxNode;
+use Vivace\Twig\TokenParser\TemplateBoxTokenParser;
 
 final class TemplateBoxTokenParserTest extends TestCase
 {
@@ -49,32 +52,32 @@ final class TemplateBoxTokenParserTest extends TestCase
     {
         yield [
             true,
-            '{% sonata_template_box %}',
+            '{% vivace_template_box %}',
             new TemplateBoxNode(
                 new ConstantExpression('Template information', 1),
                 true,
                 1,
-                'sonata_template_box'
+                'vivace_template_box'
             ),
         ];
         yield [
             true,
-            '{% sonata_template_box "This is the basket delivery address step page" %}',
+            '{% vivace_template_box "This is the basket delivery address step page" %}',
             new TemplateBoxNode(
                 new ConstantExpression('This is the basket delivery address step page', 1),
                 true,
                 1,
-                'sonata_template_box'
+                'vivace_template_box'
             ),
         ];
         yield [
             false,
-            '{% sonata_template_box "This is the basket delivery address step page" %}',
+            '{% vivace_template_box "This is the basket delivery address step page" %}',
             new TemplateBoxNode(
                 new ConstantExpression('This is the basket delivery address step page', 1),
                 false,
                 1,
-                'sonata_template_box'
+                'vivace_template_box'
             ),
         ];
     }

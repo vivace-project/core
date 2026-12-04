@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Filter;
+namespace Vivace\AdminORMBundle\Filter;
 
 use Doctrine\DBAL\Types\Types;
-use Sonata\AdminBundle\Filter\Model\FilterData;
-use Sonata\AdminBundle\Form\Type\Operator\DateOperatorType;
-use Sonata\AdminBundle\Form\Type\Operator\DateRangeOperatorType;
-use Sonata\DoctrineORMAdminBundle\Datagrid\ProxyQueryInterface;
+use Vivace\AdminBundle\Filter\Model\FilterData;
+use Vivace\AdminBundle\Form\Type\Operator\DateOperatorType;
+use Vivace\AdminBundle\Form\Type\Operator\DateRangeOperatorType;
+use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
 
 abstract class AbstractDateFilter extends Filter
 {

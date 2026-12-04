@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Twig\Extension;
+namespace Vivace\AdminBundle\Twig\Extension;
 
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
-use Sonata\AdminBundle\Twig\RenderElementRuntime;
 use Twig\Environment;
 use Twig\Extension\AbstractExtension;
 use Twig\TwigFilter;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
+use Vivace\AdminBundle\Twig\RenderElementRuntime;
 
 final class RenderElementExtension extends AbstractExtension
 {
@@ -71,7 +74,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use RenderElementRuntime::renderListElement() instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderListElement() instead
      *
      * render a list element from the FieldDescription.
      *
@@ -85,7 +88,7 @@ final class RenderElementExtension extends AbstractExtension
         array $params = [],
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -98,7 +101,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElement() instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElement() instead
      */
     public function renderViewElement(
         Environment $environment,
@@ -106,7 +109,7 @@ final class RenderElementExtension extends AbstractExtension
         object $object,
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -119,7 +122,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElementCompare() instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElementCompare() instead
      *
      * render a compared view element.
      */
@@ -130,7 +133,7 @@ final class RenderElementExtension extends AbstractExtension
         mixed $compareObject,
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -143,14 +146,14 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since sonata-project/admin-bundle version 4.7 use RenderElementRuntime::renderRelationElement() instead
+     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderRelationElement() instead
      *
      * @throws \RuntimeException
      */
     public function renderRelationElement(mixed $element, FieldDescriptionInterface $fieldDescription): mixed
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since sonata-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,

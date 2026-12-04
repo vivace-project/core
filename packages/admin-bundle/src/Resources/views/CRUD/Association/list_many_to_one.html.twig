@@ -1,11 +1,14 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
@@ -13,7 +16,7 @@ file that was distributed with this source code.
 
 {% block field %}
     {% if value %}
-        {% set route_name = field_description.option('route').name|default(sonata_config.getOption('default_admin_route')) %}
+        {% set route_name = field_description.option('route').name|default(vivace_config.getOption('default_admin_route')) %}
         {% set route_parameters = field_description.option('route').parameters|default([]) %}
 
         {% if not field_description.option('identifier', false)

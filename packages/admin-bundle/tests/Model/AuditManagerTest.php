@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Model;
+namespace Vivace\AdminBundle\Tests\Model;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Model\AuditManager;
-use Sonata\AdminBundle\Model\AuditReaderInterface;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Model\AuditManager;
+use Vivace\AdminBundle\Model\AuditReaderInterface;
 
 /**
  * @author Andrej Hudec <pulzarraider@gmail.com>

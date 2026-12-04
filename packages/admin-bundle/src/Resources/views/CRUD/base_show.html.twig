@@ -1,26 +1,29 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
 {% extends base_template %}
 
 {% block title %}
-    {{ 'title_show'|trans({'%name%': admin.toString(object)|u.truncate(15, '...') }, 'SonataAdminBundle') }}
+    {{ 'title_show'|trans({'%name%': admin.toString(object)|u.truncate(15, '...') }, 'VivaceAdminBundle') }}
 {% endblock %}
 
 {% block navbar_title %}
-    {{ 'title_show'|trans({'%name%': admin.toString(object)|u.truncate(100, '...') }, 'SonataAdminBundle') }}
+    {{ 'title_show'|trans({'%name%': admin.toString(object)|u.truncate(100, '...') }, 'VivaceAdminBundle') }}
 {% endblock %}
 
 {%- block actions -%}
-    {% include '@SonataAdmin/CRUD/action_buttons.html.twig' %}
+    {% include '@VivaceAdmin/CRUD/action_buttons.html.twig' %}
 {%- endblock -%}
 
 {% block tab_menu %}
@@ -31,9 +34,9 @@ file that was distributed with this source code.
 {% endblock %}
 
 {% block show %}
-    <div class="sonata-ba-view">
+    <div class="vivace-ba-view">
 
-        {{ sonata_block_render_event('sonata.admin.show.top', { 'admin': admin, 'object': object }) }}
+        {{ vivace_block_render_event('vivace.admin.show.top', { 'admin': admin, 'object': object }) }}
 
         {% set showtabs = admin.getshowtabs() %}
         {% set has_tab = (showtabs|length == 1 and showtabs|keys[0] != 'default') or showtabs|length > 1 %}
@@ -65,7 +68,7 @@ file that was distributed with this source code.
                             id="{{ _tab_name }}"
                         >
                             <div class="box-body  container-fluid">
-                                <div class="sonata-ba-collapsed-fields">
+                                <div class="vivace-ba-collapsed-fields">
                                     {% if show_tab.description != false %}
                                         <p>{{ show_tab.description|raw }}</p>
                                     {% endif %}
@@ -85,7 +88,7 @@ file that was distributed with this source code.
 
     </div>
 
-    {{ sonata_block_render_event('sonata.admin.show.bottom', { 'admin': admin, 'object': object }) }}
+    {{ vivace_block_render_event('vivace.admin.show.bottom', { 'admin': admin, 'object': object }) }}
 {% endblock %}
 
 {% block show_groups %}
@@ -112,7 +115,7 @@ file that was distributed with this source code.
                                 <tbody>
                                 {% for show_field_name in show_group.fields %}
                                     {% block show_field %}
-                                        <tr class="sonata-ba-view-container">
+                                        <tr class="vivace-ba-view-container">
                                             {% if elements[show_field_name] is defined %}
                                                 {{ elements[show_field_name]|render_view_element(object) }}
                                             {% endif %}

@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Twig;
+namespace Vivace\AdminBundle\Twig;
 
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\BreadcrumbsBuilderInterface;
 use Twig\Environment;
 use Twig\Extension\RuntimeExtensionInterface;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\BreadcrumbsBuilderInterface;
 
 final class BreadcrumbsRuntime implements RuntimeExtensionInterface
 {
@@ -39,7 +42,7 @@ final class BreadcrumbsRuntime implements RuntimeExtensionInterface
         AdminInterface $admin,
         string $action,
     ): string {
-        return $environment->render('@SonataAdmin/Breadcrumb/breadcrumb.html.twig', [
+        return $environment->render('@VivaceAdmin/Breadcrumb/breadcrumb.html.twig', [
             'items' => $this->breadcrumbsBuilder->getBreadcrumbs($admin, $action),
         ]);
     }
@@ -55,7 +58,7 @@ final class BreadcrumbsRuntime implements RuntimeExtensionInterface
         AdminInterface $admin,
         string $action,
     ): string {
-        return $environment->render('@SonataAdmin/Breadcrumb/breadcrumb_title.html.twig', [
+        return $environment->render('@VivaceAdmin/Breadcrumb/breadcrumb_title.html.twig', [
             'items' => $this->breadcrumbsBuilder->getBreadcrumbs($admin, $action),
         ]);
     }

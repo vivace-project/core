@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Admin;
+namespace Vivace\AdminBundle\Tests\Admin;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\Attributes\IgnoreDeprecations;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Exception\AdminCodeNotFoundException;
-use Sonata\AdminBundle\Exception\TooManyAdminClassException;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Exception\AdminCodeNotFoundException;
+use Vivace\AdminBundle\Exception\TooManyAdminClassException;
 
 /**
  * @phpstan-import-type Group from Pool
@@ -52,17 +55,17 @@ final class PoolTest extends TestCase
         $adminGroup3 = $this->createMock(AdminInterface::class);
         $adminGroup3->expects(static::once())->method('showIn')->willReturn(false);
 
-        $this->container->set('sonata.user.admin.group1', $adminGroup1);
-        $this->container->set('sonata.user.admin.group2', $adminGroup2);
-        $this->container->set('sonata.user.admin.group3', $adminGroup3);
+        $this->container->set('vivace.user.admin.group1', $adminGroup1);
+        $this->container->set('vivace.user.admin.group2', $adminGroup2);
+        $this->container->set('vivace.user.admin.group3', $adminGroup3);
 
         $pool = new Pool(
             $this->container,
-            ['sonata.user.admin.group1', 'sonata.user.admin.group2', 'sonata.user.admin.group3'],
+            ['vivace.user.admin.group1', 'vivace.user.admin.group2', 'vivace.user.admin.group3'],
             [
-                'adminGroup1' => $this->getGroupArray('sonata.user.admin.group1'),
-                'adminGroup2' => $this->getGroupArray('sonata.user.admin.group2'),
-                'adminGroup3' => $this->getGroupArray('sonata.user.admin.group3'),
+                'adminGroup1' => $this->getGroupArray('vivace.user.admin.group1'),
+                'adminGroup2' => $this->getGroupArray('vivace.user.admin.group2'),
+                'adminGroup3' => $this->getGroupArray('vivace.user.admin.group3'),
                 'adminGroup4' => $this->getGroupArray(),
             ]
         );
@@ -87,17 +90,17 @@ final class PoolTest extends TestCase
         $adminGroup3 = $this->createMock(NextMajorAdminInterface::class);
         $adminGroup3->expects(static::once())->method('showInDashboard')->willReturn(false);
 
-        $this->container->set('sonata.user.admin.group1', $adminGroup1);
-        $this->container->set('sonata.user.admin.group2', $adminGroup2);
-        $this->container->set('sonata.user.admin.group3', $adminGroup3);
+        $this->container->set('vivace.user.admin.group1', $adminGroup1);
+        $this->container->set('vivace.user.admin.group2', $adminGroup2);
+        $this->container->set('vivace.user.admin.group3', $adminGroup3);
 
         $pool = new Pool(
             $this->container,
-            ['sonata.user.admin.group1', 'sonata.user.admin.group2', 'sonata.user.admin.group3'],
+            ['vivace.user.admin.group1', 'vivace.user.admin.group2', 'vivace.user.admin.group3'],
             [
-                'adminGroup1' => $this->getGroupArray('sonata.user.admin.group1'),
-                'adminGroup2' => $this->getGroupArray('sonata.user.admin.group2'),
-                'adminGroup3' => $this->getGroupArray('sonata.user.admin.group3'),
+                'adminGroup1' => $this->getGroupArray('vivace.user.admin.group1'),
+                'adminGroup2' => $this->getGroupArray('vivace.user.admin.group2'),
+                'adminGroup3' => $this->getGroupArray('vivace.user.admin.group3'),
                 'adminGroup4' => $this->getGroupArray(),
             ]
         );
@@ -112,8 +115,8 @@ final class PoolTest extends TestCase
     {
         $class = \stdClass::class;
 
-        $pool = new Pool($this->container, ['sonata.user.admin.group1'], [], [
-            $class => ['sonata.user.admin.group1', 'sonata.user.admin.group2'],
+        $pool = new Pool($this->container, ['vivace.user.admin.group1'], [], [
+            $class => ['vivace.user.admin.group1', 'vivace.user.admin.group2'],
         ]);
 
         static::assertTrue($pool->hasAdminByClass($class));
@@ -127,10 +130,10 @@ final class PoolTest extends TestCase
     {
         $class = \stdClass::class;
 
-        $this->container->set('sonata.user.admin.group1', static::createStub(AdminInterface::class));
+        $this->container->set('vivace.user.admin.group1', static::createStub(AdminInterface::class));
 
-        $pool = new Pool($this->container, ['sonata.user.admin.group1'], [], [
-            $class => [Pool::DEFAULT_ADMIN_KEY => 'sonata.user.admin.group1', 'sonata.user.admin.group2'],
+        $pool = new Pool($this->container, ['vivace.user.admin.group1'], [], [
+            $class => [Pool::DEFAULT_ADMIN_KEY => 'vivace.user.admin.group1', 'vivace.user.admin.group2'],
         ]);
 
         static::assertTrue($pool->hasAdminByClass($class));
@@ -141,9 +144,9 @@ final class PoolTest extends TestCase
     {
         $class = \stdClass::class;
 
-        $this->container->set('sonata.user.admin.group1', static::createStub(AdminInterface::class));
+        $this->container->set('vivace.user.admin.group1', static::createStub(AdminInterface::class));
 
-        $pool = new Pool($this->container, ['sonata.user.admin.group1'], [], [$class => ['sonata.user.admin.group1']]);
+        $pool = new Pool($this->container, ['vivace.user.admin.group1'], [], [$class => ['vivace.user.admin.group1']]);
 
         static::assertTrue($pool->hasAdminByClass($class));
         static::assertInstanceOf(AdminInterface::class, $pool->getAdminByClass($class));
@@ -152,31 +155,31 @@ final class PoolTest extends TestCase
     public function testGetInstanceWithUndefinedServiceId(): void
     {
         $this->expectException(AdminCodeNotFoundException::class);
-        $this->expectExceptionMessage('Admin service "sonata.news.admin.post" not found in admin pool.');
+        $this->expectExceptionMessage('Admin service "vivace.news.admin.post" not found in admin pool.');
 
-        $this->pool->getInstance('sonata.news.admin.post');
+        $this->pool->getInstance('vivace.news.admin.post');
     }
 
     public function testGetInstanceWithUndefinedServiceIdAndExistsOther(): void
     {
         $pool = new Pool($this->container, [
-            'sonata.news.admin.post',
-            'sonata.news.admin.category',
+            'vivace.news.admin.post',
+            'vivace.news.admin.category',
         ]);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Admin service "sonata.news.admin.pos" not found in admin pool. Did you mean "sonata.news.admin.post" or one of those: [sonata.news.admin.category]?');
+        $this->expectExceptionMessage('Admin service "vivace.news.admin.pos" not found in admin pool. Did you mean "vivace.news.admin.post" or one of those: [vivace.news.admin.category]?');
 
-        $pool->getInstance('sonata.news.admin.pos');
+        $pool->getInstance('vivace.news.admin.pos');
     }
 
     public function testGetAdminByAdminCode(): void
     {
-        $this->container->set('sonata.news.admin.post', static::createStub(AdminInterface::class));
+        $this->container->set('vivace.news.admin.post', static::createStub(AdminInterface::class));
 
-        $pool = new Pool($this->container, ['sonata.news.admin.post']);
+        $pool = new Pool($this->container, ['vivace.news.admin.post']);
 
-        static::assertInstanceOf(AdminInterface::class, $pool->getAdminByAdminCode('sonata.news.admin.post'));
+        static::assertInstanceOf(AdminInterface::class, $pool->getAdminByAdminCode('vivace.news.admin.post'));
     }
 
     public function testGetAdminByAdminCodeForChildClass(): void
@@ -190,14 +193,14 @@ final class PoolTest extends TestCase
 
         $adminMock->expects(static::once())
             ->method('getChild')
-            ->with(static::equalTo('sonata.news.admin.comment'))
+            ->with(static::equalTo('vivace.news.admin.comment'))
             ->willReturn($childAdmin);
 
-        $this->container->set('sonata.news.admin.post', $adminMock);
+        $this->container->set('vivace.news.admin.post', $adminMock);
 
-        $pool = new Pool($this->container, ['sonata.news.admin.post', 'sonata.news.admin.comment']);
+        $pool = new Pool($this->container, ['vivace.news.admin.post', 'vivace.news.admin.comment']);
 
-        static::assertSame($childAdmin, $pool->getAdminByAdminCode('sonata.news.admin.post|sonata.news.admin.comment'));
+        static::assertSame($childAdmin, $pool->getAdminByAdminCode('vivace.news.admin.post|vivace.news.admin.comment'));
     }
 
     public function testGetAdminByAdminCodeWithInvalidCode(): void
@@ -207,13 +210,13 @@ final class PoolTest extends TestCase
             ->method('hasChild')
             ->willReturn(false);
 
-        $this->container->set('sonata.news.admin.post', $adminMock);
-        $pool = new Pool($this->container, ['sonata.news.admin.post']);
+        $this->container->set('vivace.news.admin.post', $adminMock);
+        $pool = new Pool($this->container, ['vivace.news.admin.post']);
 
         $this->expectException(\InvalidArgumentException::class);
-        $this->expectExceptionMessage('Argument 1 passed to Sonata\AdminBundle\Admin\Pool::getAdminByAdminCode() must contain a valid admin reference, "sonata.news.admin.invalid" found at "sonata.news.admin.post|sonata.news.admin.invalid".');
+        $this->expectExceptionMessage('Argument 1 passed to Vivace\AdminBundle\Admin\Pool::getAdminByAdminCode() must contain a valid admin reference, "vivace.news.admin.invalid" found at "vivace.news.admin.post|vivace.news.admin.invalid".');
 
-        $pool->getAdminByAdminCode('sonata.news.admin.post|sonata.news.admin.invalid');
+        $pool->getAdminByAdminCode('vivace.news.admin.post|vivace.news.admin.invalid');
     }
 
     public function testGetAdminByAdminCodeWithCodeNotChild(): void
@@ -224,15 +227,15 @@ final class PoolTest extends TestCase
             ->willReturn(false);
         $adminMock
             ->method('getCode')
-            ->willReturn('sonata.news.admin.post');
+            ->willReturn('vivace.news.admin.post');
 
-        $this->container->set('sonata.news.admin.post', $adminMock);
-        $pool = new Pool($this->container, ['sonata.news.admin.post', 'sonata.news.admin.valid']);
+        $this->container->set('vivace.news.admin.post', $adminMock);
+        $pool = new Pool($this->container, ['vivace.news.admin.post', 'vivace.news.admin.valid']);
 
         $this->expectException(AdminCodeNotFoundException::class);
-        $this->expectExceptionMessage('Argument 1 passed to Sonata\AdminBundle\Admin\Pool::getAdminByAdminCode() must contain a valid admin hierarchy, "sonata.news.admin.valid" is not a valid child for "sonata.news.admin.post"');
+        $this->expectExceptionMessage('Argument 1 passed to Vivace\AdminBundle\Admin\Pool::getAdminByAdminCode() must contain a valid admin hierarchy, "vivace.news.admin.valid" is not a valid child for "vivace.news.admin.post"');
 
-        $pool->getAdminByAdminCode('sonata.news.admin.post|sonata.news.admin.valid');
+        $pool->getAdminByAdminCode('vivace.news.admin.post|vivace.news.admin.valid');
     }
 
     #[DataProvider('provideGetAdminByAdminCodeWithInvalidRootCodeCases')]
@@ -256,7 +259,7 @@ final class PoolTest extends TestCase
     {
         yield [''];
         yield ['   '];
-        yield ['|sonata.news.admin.child_of_empty_code'];
+        yield ['|vivace.news.admin.child_of_empty_code'];
     }
 
     #[DataProvider('provideGetAdminByAdminCodeWithInvalidChildCodeCases')]
@@ -274,7 +277,7 @@ final class PoolTest extends TestCase
 
         $this->expectException(AdminCodeNotFoundException::class);
         $this->expectExceptionMessageMatches(\sprintf(
-            '{^Argument 1 passed to Sonata\\\AdminBundle\\\Admin\\\Pool::getAdminByAdminCode\(\) must contain a valid admin reference, "[^"]+" found at "%s"\.$}',
+            '{^Argument 1 passed to Vivace\\\AdminBundle\\\Admin\\\Pool::getAdminByAdminCode\(\) must contain a valid admin reference, "[^"]+" found at "%s"\.$}',
             $adminId
         ));
 
@@ -303,7 +306,7 @@ final class PoolTest extends TestCase
                 ->willReturn(true);
             $adminMock->expects(static::once())
                 ->method('getChild')
-                ->with(static::equalTo('sonata.news.admin.comment'))
+                ->with(static::equalTo('vivace.news.admin.comment'))
                 ->willReturn($childAdminMock);
         } else {
             $adminMock->expects(static::never())
@@ -312,9 +315,9 @@ final class PoolTest extends TestCase
                 ->method('getChild');
         }
 
-        $this->container->set('sonata.news.admin.post', $adminMock);
+        $this->container->set('vivace.news.admin.post', $adminMock);
 
-        $pool = new Pool($this->container, ['sonata.news.admin.post', 'sonata.news.admin.comment']);
+        $pool = new Pool($this->container, ['vivace.news.admin.post', 'vivace.news.admin.comment']);
 
         static::assertTrue($pool->hasAdminByAdminCode($adminId));
     }
@@ -324,8 +327,8 @@ final class PoolTest extends TestCase
      */
     public static function provideHasAdminByAdminCodeCases(): iterable
     {
-        yield ['sonata.news.admin.post'];
-        yield ['sonata.news.admin.post|sonata.news.admin.comment'];
+        yield ['vivace.news.admin.post'];
+        yield ['vivace.news.admin.post|vivace.news.admin.comment'];
     }
 
     #[DataProvider('provideHasAdminByAdminCodeWithInvalidCodesCases')]
@@ -348,12 +351,12 @@ final class PoolTest extends TestCase
     {
         yield [''];
         yield ['   '];
-        yield ['|sonata.news.admin.child_of_empty_code'];
+        yield ['|vivace.news.admin.child_of_empty_code'];
     }
 
     public function testHasAdminByAdminCodeWithNonExistentCode(): void
     {
-        static::assertFalse($this->pool->hasAdminByAdminCode('sonata.news.admin.nonexistent_code'));
+        static::assertFalse($this->pool->hasAdminByAdminCode('vivace.news.admin.nonexistent_code'));
     }
 
     #[DataProvider('provideHasAdminByAdminCodeWithInvalidChildCodesCases')]
@@ -366,7 +369,7 @@ final class PoolTest extends TestCase
         $adminMock->expects(static::never())
             ->method('getChild');
 
-        $this->container->set('sonata.news.admin.post', $adminMock);
+        $this->container->set('vivace.news.admin.post', $adminMock);
 
         static::assertFalse($this->pool->hasAdminByAdminCode($adminId));
     }
@@ -376,23 +379,23 @@ final class PoolTest extends TestCase
      */
     public static function provideHasAdminByAdminCodeWithInvalidChildCodesCases(): iterable
     {
-        yield ['sonata.news.admin.post|'];
-        yield ['sonata.news.admin.post|nonexistent_code'];
-        yield ['sonata.news.admin.post||admin3'];
+        yield ['vivace.news.admin.post|'];
+        yield ['vivace.news.admin.post|nonexistent_code'];
+        yield ['vivace.news.admin.post||admin3'];
     }
 
     public function testGetAdminClasses(): void
     {
         $class = \stdClass::class;
 
-        $pool = new Pool($this->container, [], [], [$class => ['sonata.user.admin.group1']]);
-        static::assertSame([$class => ['sonata.user.admin.group1']], $pool->getAdminClasses());
+        $pool = new Pool($this->container, [], [], [$class => ['vivace.user.admin.group1']]);
+        static::assertSame([$class => ['vivace.user.admin.group1']], $pool->getAdminClasses());
     }
 
     public function testGetAdminGroups(): void
     {
         $groups = [
-            'sonata.user.admin.group1' => [
+            'vivace.user.admin.group1' => [
                 'label' => 'label',
                 'icon' => 'icon',
                 'translation_domain' => 'admin_domain',
@@ -409,8 +412,8 @@ final class PoolTest extends TestCase
 
     public function testGetAdminServiceCodes(): void
     {
-        $pool = new Pool($this->container, ['sonata.user.admin.group1', 'sonata.user.admin.group2', 'sonata.user.admin.group3']);
-        static::assertSame(['sonata.user.admin.group1', 'sonata.user.admin.group2', 'sonata.user.admin.group3'], $pool->getAdminServiceCodes());
+        $pool = new Pool($this->container, ['vivace.user.admin.group1', 'vivace.user.admin.group2', 'vivace.user.admin.group3']);
+        static::assertSame(['vivace.user.admin.group1', 'vivace.user.admin.group2', 'vivace.user.admin.group3'], $pool->getAdminServiceCodes());
     }
 
     /**

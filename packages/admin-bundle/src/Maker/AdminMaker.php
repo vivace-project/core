@@ -3,19 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Maker;
+namespace Vivace\AdminBundle\Maker;
 
-use Sonata\AdminBundle\Command\Validators;
-use Sonata\AdminBundle\Manipulator\ServicesManipulator;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
 use Symfony\Bundle\MakerBundle\ConsoleStyle;
 use Symfony\Bundle\MakerBundle\DependencyBuilder;
 use Symfony\Bundle\MakerBundle\Generator;
@@ -28,6 +28,9 @@ use Symfony\Component\Console\Input\InputArgument;
 use Symfony\Component\Console\Input\InputInterface;
 use Symfony\Component\Console\Input\InputOption;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Command\Validators;
+use Vivace\AdminBundle\Manipulator\ServicesManipulator;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
 
 /**
  * @author Gaurav Singh Faujdar <faujdar@gmail.com>
@@ -90,7 +93,7 @@ final class AdminMaker extends AbstractMaker
 
     public static function getCommandName(): string
     {
-        return 'make:sonata:admin';
+        return 'make:vivace:admin';
     }
 
     public static function getCommandDescription(): string
@@ -113,7 +116,7 @@ final class AdminMaker extends AbstractMaker
 
     public function interact(InputInterface $input, ConsoleStyle $io, Command $command): void
     {
-        $io->section('Welcome to the Sonata Admin');
+        $io->section('Welcome to the Vivace Admin');
         $this->modelClass = $io->ask(
             'The fully qualified model class',
             $input->getArgument('model'),
@@ -230,7 +233,7 @@ final class AdminMaker extends AbstractMaker
                 $this->modelClass,
                 $adminClassFullName,
                 $controllerName,
-                substr($this->managerType, \strlen('sonata.admin.manager.'))
+                substr($this->managerType, \strlen('vivace.admin.manager.'))
             );
 
             $io->writeln(\sprintf(

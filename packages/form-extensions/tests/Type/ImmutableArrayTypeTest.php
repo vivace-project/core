@@ -3,17 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Tests\Type;
+namespace Vivace\Form\Tests\Type;
 
-use Sonata\Form\Type\ImmutableArrayType;
 use Symfony\Component\Form\Extension\Core\Type\FormType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -21,6 +23,7 @@ use Symfony\Component\Form\Test\FormBuilderInterface as TestFormBuilderInterface
 use Symfony\Component\Form\Test\TypeTestCase;
 use Symfony\Component\OptionsResolver\Exception\InvalidOptionsException;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\Form\Type\ImmutableArrayType;
 
 final class ImmutableArrayTypeTest extends TypeTestCase
 {
@@ -28,7 +31,7 @@ final class ImmutableArrayTypeTest extends TypeTestCase
     {
         $type = new ImmutableArrayType();
 
-        static::assertSame('sonata_type_immutable_array', $type->getBlockPrefix());
+        static::assertSame('vivace_type_immutable_array', $type->getBlockPrefix());
 
         static::assertSame(FormType::class, $type->getParent());
 

@@ -1,10 +1,13 @@
 /*!
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
 .form-horizontal .control-group {
@@ -55,7 +58,7 @@ div {
     }
   }
 
-  .sonata-ba-field-inline-table {
+  .vivace-ba-field-inline-table {
     input.title {
       width: 100px;
     }
@@ -66,27 +69,27 @@ div {
     }
   }
 
-  .sonata-actions {
+  .vivace-actions {
     float: right;
   }
 
-  &.sonata-ba-modal-edit-one-to-one {
-    td.sonata-ba-list-field-batch,
-    div.sonata-ba-list-actions,
-    th.sonata-ba-list-field-header-batch {
+  &.vivace-ba-modal-edit-one-to-one {
+    td.vivace-ba-list-field-batch,
+    div.vivace-ba-list-actions,
+    th.vivace-ba-list-field-header-batch {
       display: none;
     }
 
-    div.sonata-ba-list-actions {
+    div.vivace-ba-list-actions {
       display: none;
     }
   }
 }
 
 th {
-  &.sonata-ba-list-field-header-order-asc,
-  &.sonata-ba-list-field-header-order-desc {
-    &.sonata-ba-list-field-order-active a::after {
+  &.vivace-ba-list-field-header-order-asc,
+  &.vivace-ba-list-field-header-order-desc {
+    &.vivace-ba-list-field-order-active a::after {
       color: black;
       display: block;
       font-size: 20px;
@@ -104,26 +107,26 @@ th {
     }
   }
 
-  &.sonata-ba-list-field-order-active {
-    &.sonata-ba-list-field-header-order-asc a::after {
+  &.vivace-ba-list-field-order-active {
+    &.vivace-ba-list-field-header-order-asc a::after {
       content: '↓';
     }
 
-    &.sonata-ba-list-field-header-order-desc a::after {
+    &.vivace-ba-list-field-header-order-desc a::after {
       content: '↑';
     }
 
-    &.sonata-ba-list-field-header-order-asc a:hover::after {
+    &.vivace-ba-list-field-header-order-asc a:hover::after {
       content: '↑';
     }
 
-    &.sonata-ba-list-field-header-order-desc a:hover::after {
+    &.vivace-ba-list-field-header-order-desc a:hover::after {
       content: '↓';
     }
   }
 }
 
-.sonata-search-result-list {
+.vivace-search-result-list {
   > li {
     word-wrap: break-word;
   }
@@ -160,7 +163,7 @@ td {
     }
   }
 
-  &.sonata-ba-list-field.sonata-ba-list-field-boolean {
+  &.vivace-ba-list-field.vivace-ba-list-field-boolean {
     i {
       margin-right: 1ex;
     }
@@ -170,18 +173,18 @@ td {
     }
   }
 
-  &.sonata-ba-list-field.sonata-ba-list-field-currency,
-  &.sonata-ba-list-field.sonata-ba-list-field-percent,
-  &.sonata-ba-list-field.sonata-ba-list-field-integer {
+  &.vivace-ba-list-field.vivace-ba-list-field-currency,
+  &.vivace-ba-list-field.vivace-ba-list-field-percent,
+  &.vivace-ba-list-field.vivace-ba-list-field-integer {
     text-align: right;
   }
 
-  &.sonata-ba-list-field.sonata-ba-list-field-select {
+  &.vivace-ba-list-field.vivace-ba-list-field-select {
     text-align: center;
   }
 }
 
-.sonata-bc.sonata-ba-no-side-menu div.container-fluid > div.content {
+.vivace-bc.vivace-ba-no-side-menu div.container-fluid > div.content {
   margin-left: 0;
 }
 
@@ -189,24 +192,24 @@ h4.filter_legend table {
   margin: 10px 0;
 }
 
-table.sonata-ba-list td img {
+table.vivace-ba-list td img {
   vertical-align: bottom;
 }
 
-.sonata-ba-action.btn:not(:hover) {
+.vivace-ba-action.btn:not(:hover) {
   background: none;
   color: inherit;
 }
 
-.sonata-ba-list td.sonata-ba-list-field a.sonata-link-identifier {
+.vivace-ba-list td.vivace-ba-list-field a.vivace-link-identifier {
   font-weight: bold;
 }
 
-.sonata-ba-list-field-header-label-icon {
+.vivace-ba-list-field-header-label-icon {
   margin-right: 2px;
 }
 
-em.sonata-ba-field-help {
+em.vivace-ba-field-help {
   color: #999;
   display: block;
   margin-bottom: 10px;
@@ -216,16 +219,16 @@ fieldset legend {
   padding-left: 0;
 }
 
-textarea.sonata-medium {
+textarea.vivace-medium {
   height: 125px;
 }
 
-select.sonata-medium,
-textarea.sonata-medium,
-input.sonata-medium {
+select.vivace-medium,
+textarea.vivace-medium,
+input.vivace-medium {
   width: 400px;
 
-  .sonata-ba-field-inline-table & {
+  .vivace-ba-field-inline-table & {
     width: 150px;
   }
 }
@@ -234,12 +237,12 @@ input[type='file'] {
   height: 34px;
 }
 
-.sonata-ba-field-standard-natural .field-actions {
+.vivace-ba-field-standard-natural .field-actions {
   display: block;
   margin-top: 5px;
 }
 
-.sonata-ba-view-title {
+.vivace-ba-view-title {
   color: #404040;
   font-size: 19px;
   line-height: 1;
@@ -251,7 +254,7 @@ input[type='file'] {
   }
 }
 
-.sonata-ba-view-container {
+.vivace-ba-view-container {
   th {
     width: 130px;
   }
@@ -284,12 +287,12 @@ input[type='file'] {
   }
 }
 
-.table-striped tbody tr.sonata-ba-list-row-selected td,
-.table-striped tbody tr.sonata-ba-list-row-selected th {
+.table-striped tbody tr.vivace-ba-list-row-selected td,
+.table-striped tbody tr.vivace-ba-list-row-selected th {
   background-color: #e3f7fe;
 }
 
-.sonata-ba-view-container:nth-child(2n):hover {
+.vivace-ba-view-container:nth-child(2n):hover {
   td,
   th {
     background-color: #f5f5f5;
@@ -300,19 +303,19 @@ input[type='file'] {
   top: auto;
 }
 
-.sonata-action-element.btn-group {
+.vivace-action-element.btn-group {
   display: inline-block;
   padding: 4px 10px;
   vertical-align: middle;
 }
 
-.sonata-collection-add,
-.sonata-collection-delete {
+.vivace-collection-add,
+.vivace-collection-delete {
   box-shadow: none;
 }
 
-.no-js .sonata-collection-add,
-.no-js .sonata-collection-delete {
+.no-js .vivace-collection-add,
+.no-js .vivace-collection-delete {
   display: none;
 }
 
@@ -320,16 +323,16 @@ ul.inputs-list {
   padding-left: 150px;
 }
 
-legend + .sonata-ba-collapsed-fields {
+legend + .vivace-ba-collapsed-fields {
   margin-top: 18px;
   -webkit-margin-top-collapse: separate;
 }
 
-legend.sonata-ba-fieldset-collapsed-description + .sonata-ba-collapsed-fields {
+legend.vivace-ba-fieldset-collapsed-description + .vivace-ba-collapsed-fields {
   margin-top: 0;
 }
 
-.sonata-ba-collapsed-fields > p {
+.vivace-ba-collapsed-fields > p {
   margin-bottom: 18px;
 }
 
@@ -337,17 +340,17 @@ legend.sonata-ba-fieldset-collapsed-description + .sonata-ba-collapsed-fields {
   cursor: move;
 }
 
-.sonata-ba-fieldset-collapsed legend::before {
+.vivace-ba-fieldset-collapsed legend::before {
   content: '+ ';
 }
 
-.sonata-ba-collapsed-fields-close legend::before {
+.vivace-ba-collapsed-fields-close legend::before {
   content: '- ';
   padding-left: 5px;
 }
 
-.sonata-preview-form-container fieldset,
-.sonata-preview-form-container .tabbable {
+.vivace-preview-form-container fieldset,
+.vivace-preview-form-container .tabbable {
   display: none;
 }
 

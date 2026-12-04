@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Block;
+namespace Vivace\AdminBundle\Tests\Block;
 
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Block\AdminStatsBlockService;
-use Sonata\BlockBundle\Test\BlockServiceTestCase;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Block\AdminStatsBlockService;
+use Vivace\BlockBundle\Test\BlockServiceTestCase;
 
 /**
  * @author Sullivan Senechal <soullivaneuh@gmail.com>
@@ -45,7 +48,7 @@ final class AdminStatsBlockServiceTest extends BlockServiceTestCase
             'code' => false,
             'filters' => [],
             'limit' => 1000,
-            'template' => '@SonataAdmin/Block/block_stats.html.twig',
+            'template' => '@VivaceAdmin/Block/block_stats.html.twig',
         ], $blockContext);
     }
 }

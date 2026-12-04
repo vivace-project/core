@@ -3,21 +3,24 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Form;
+namespace Vivace\AdminBundle\Tests\Form;
 
 use PHPUnit\Framework\MockObject\Stub;
-use Sonata\AdminBundle\Admin\AdminInterface;
-use Sonata\AdminBundle\FieldDescription\FieldDescriptionInterface;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormError;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
 
 final class AdminLayoutTest extends AbstractLayoutTestCase
 {
@@ -82,10 +85,10 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
 
     public function testLabelWithAdminTranslationDomain(): void
     {
-        $fieldDescription = $this->createFieldDescriptionWithTranslationDomain('sonata_translation_domain');
+        $fieldDescription = $this->createFieldDescriptionWithTranslationDomain('vivace_translation_domain');
 
         $form = $this->factory->createNamed('name', TextType::class, null, [
-            'sonata_field_description' => $fieldDescription,
+            'vivace_field_description' => $fieldDescription,
         ]);
         $html = $this->renderLabel($form->createView());
 
@@ -93,7 +96,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
             /label
                 [@class="col-sm-3 control-label required"]
                 [@for="name"]
-                [.="[trans domain=sonata_translation_domain]Name[/trans]"]
+                [.="[trans domain=vivace_translation_domain]Name[/trans]"]
             EOD;
 
         self::assertMatchesXpath($html, $expression);
@@ -110,7 +113,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $expression = <<<'EOD'
             /div
                 [@id="name_help"]
-                [@class="help-block sonata-ba-field-help help-text"]
+                [@class="help-block vivace-ba-field-help help-text"]
                 [.="[trans]Help text test![/trans]"]
             EOD;
 
@@ -119,11 +122,11 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
 
     public function testHelpWithAdminTranslationDomain(): void
     {
-        $fieldDescription = $this->createFieldDescriptionWithTranslationDomain('sonata_translation_domain');
+        $fieldDescription = $this->createFieldDescriptionWithTranslationDomain('vivace_translation_domain');
 
         $form = $this->factory->createNamed('name', TextType::class, null, [
             'help' => 'Help text test!',
-            'sonata_field_description' => $fieldDescription,
+            'vivace_field_description' => $fieldDescription,
         ]);
         $view = $form->createView();
         $html = $this->renderHelp($view);
@@ -131,8 +134,8 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $expression = <<<'EOD'
             /div
                 [@id="name_help"]
-                [@class="help-block sonata-ba-field-help help-text"]
-                [.="[trans domain=sonata_translation_domain]Help text test![/trans]"]
+                [@class="help-block vivace-ba-field-help help-text"]
+                [.="[trans domain=vivace_translation_domain]Help text test![/trans]"]
             EOD;
 
         self::assertMatchesXpath($html, $expression);
@@ -145,7 +148,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $html = $this->renderRow($view);
 
         static::assertStringContainsString(
-            '<div id="sonata-ba-field-container-name" class="form-group">',
+            '<div id="vivace-ba-field-container-name" class="form-group">',
             $html
         );
     }
@@ -160,7 +163,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $html = $this->renderRow($view);
 
         static::assertStringContainsString(
-            '<div id="sonata-ba-field-container-name" class="form-group has-error">',
+            '<div id="vivace-ba-field-container-name" class="form-group has-error">',
             $html
         );
     }
@@ -213,7 +216,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $html = $this->renderRow($view);
 
         static::assertStringContainsString(
-            '<div class="foo form-group" data-value="bar" id="sonata-ba-field-container-name">',
+            '<div class="foo form-group" data-value="bar" id="vivace-ba-field-container-name">',
             $html
         );
     }
@@ -228,7 +231,7 @@ final class AdminLayoutTest extends AbstractLayoutTestCase
         $admin = static::createStub(AdminInterface::class);
         $admin
             ->method('getCode')
-            ->willReturn('sonata_code');
+            ->willReturn('vivace_code');
 
         $admin
             ->method('getTranslationDomain')

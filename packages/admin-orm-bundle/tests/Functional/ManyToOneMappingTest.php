@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\DoctrineORMAdminBundle\Tests\Functional;
+namespace Vivace\AdminORMBundle\Tests\Functional;
 
 use Symfony\Component\DomCrawler\Form;
 use Symfony\Component\HttpFoundation\Request;
@@ -32,7 +35,7 @@ final class ManyToOneMappingTest extends BasePantherTestCase
         $form[$attributeId] = 'book_new_id';
         $form[$attributeName] = 'A wonderful book';
 
-        $crawler->filter('.field-container .sonata-ba-action[title="Add new"]')->click();
+        $crawler->filter('.field-container .vivace-ba-action[title="Add new"]')->click();
         $crawler = $this->client->waitForVisibility('.author_name');
 
         $authorForm = $this->createAuthorForm($crawler);

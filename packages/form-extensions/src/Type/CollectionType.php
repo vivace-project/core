@@ -3,17 +3,19 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Type;
+namespace Vivace\Form\Type;
 
-use Sonata\Form\EventListener\ResizeFormListener;
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\TextType;
 use Symfony\Component\Form\FormBuilderInterface;
@@ -21,6 +23,7 @@ use Symfony\Component\Form\FormInterface;
 use Symfony\Component\Form\FormView;
 use Symfony\Component\OptionsResolver\Options;
 use Symfony\Component\OptionsResolver\OptionsResolver;
+use Vivace\Form\EventListener\ResizeFormListener;
 
 final class CollectionType extends AbstractType
 {
@@ -40,7 +43,7 @@ final class CollectionType extends AbstractType
 
         // NEXT_MAJOR: Remove the btn_catalogue usage.
         $view->vars['btn_translation_domain'] =
-            'SonataFormBundle' !== $options['btn_translation_domain']
+            'VivaceFormBundle' !== $options['btn_translation_domain']
                 ? $options['btn_translation_domain']
                 : $options['btn_catalogue'];
         $view->vars['btn_catalogue'] = $options['btn_catalogue'];
@@ -54,16 +57,16 @@ final class CollectionType extends AbstractType
             'type_options' => [],
             'pre_bind_data_callback' => null,
             'btn_add' => 'link_add',
-            'btn_catalogue' => 'SonataFormBundle', // NEXT_MAJOR: Remove this option.
-            'btn_translation_domain' => 'SonataFormBundle',
+            'btn_catalogue' => 'VivaceFormBundle', // NEXT_MAJOR: Remove this option.
+            'btn_translation_domain' => 'VivaceFormBundle',
         ]);
 
         $resolver->setDeprecated(
             'btn_catalogue',
-            'sonata-project/form-extensions',
+            'vivace-project/form-extensions',
             '2.1',
             static function (Options $options, mixed $value): string {
-                if ('SonataFormBundle' !== $value) {
+                if ('VivaceFormBundle' !== $value) {
                     return 'Passing a value to option "btn_catalogue" is deprecated! Use "btn_translation_domain" instead!';
                 }
 
@@ -82,6 +85,6 @@ final class CollectionType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_type_collection';
+        return 'vivace_type_collection';
     }
 }

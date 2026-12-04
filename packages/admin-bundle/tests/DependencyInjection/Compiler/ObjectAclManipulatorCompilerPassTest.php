@@ -3,24 +3,27 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\DependencyInjection\Compiler;
+namespace Vivace\AdminBundle\Tests\DependencyInjection\Compiler;
 
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Command\GenerateObjectAclCommand;
-use Sonata\AdminBundle\DependencyInjection\Compiler\ObjectAclManipulatorCompilerPass;
-use Sonata\AdminBundle\Util\ObjectAclManipulator;
 use Symfony\Component\DependencyInjection\Container;
 use Symfony\Component\DependencyInjection\ContainerBuilder;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Command\GenerateObjectAclCommand;
+use Vivace\AdminBundle\DependencyInjection\Compiler\ObjectAclManipulatorCompilerPass;
+use Vivace\AdminBundle\Util\ObjectAclManipulator;
 
 /**
  * @author Olivier Rey <olivier.rey@gmail.com>
@@ -34,7 +37,7 @@ final class ObjectAclManipulatorCompilerPassTest extends TestCase
 
         $objectAclManipulatorCompilerPass->process($containerBuilder);
 
-        $availableManagers = $containerBuilder->getDefinition('sonata.admin.command.generate_object_acl')->getArgument(1);
+        $availableManagers = $containerBuilder->getDefinition('vivace.admin.command.generate_object_acl')->getArgument(1);
 
         static::assertIsArray($availableManagers);
         static::assertArrayHasKey($serviceId, $availableManagers);
@@ -45,7 +48,7 @@ final class ObjectAclManipulatorCompilerPassTest extends TestCase
      */
     public static function provideAvailableManagerCases(): iterable
     {
-        $serviceId = 'sonata.admin.manipulator.acl.object.orm';
+        $serviceId = 'vivace.admin.manipulator.acl.object.orm';
         $container = static::createContainer();
         $container
             ->register($serviceId)
@@ -53,7 +56,7 @@ final class ObjectAclManipulatorCompilerPassTest extends TestCase
 
         yield [$container, $serviceId];
 
-        $parameterName = 'sonata.admin.manipulator.acl.object.orm.class';
+        $parameterName = 'vivace.admin.manipulator.acl.object.orm.class';
         $container = static::createContainer();
         $container->setParameter($parameterName, ObjectAclManipulator::class);
 
@@ -69,7 +72,7 @@ final class ObjectAclManipulatorCompilerPassTest extends TestCase
         $pool = new Pool(new Container());
         $container = new ContainerBuilder();
         $container
-            ->register('sonata.admin.command.generate_object_acl')
+            ->register('vivace.admin.command.generate_object_acl')
             ->setClass(GenerateObjectAclCommand::class)
             ->setArguments([$pool, []]);
 

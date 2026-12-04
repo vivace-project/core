@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Twig\FlashMessage;
+namespace Vivace\Twig\FlashMessage;
 
 use Symfony\Component\HttpFoundation\RequestStack;
 use Symfony\Component\HttpFoundation\Session\Session;
@@ -23,7 +26,7 @@ use Symfony\Component\HttpFoundation\Session\SessionInterface;
 final class FlashManager implements FlashManagerInterface
 {
     /**
-     * @param array<string, array<string>> $types      Sonata flash message types array (defined in configuration)
+     * @param array<string, array<string>> $types      Vivace flash message types array (defined in configuration)
      * @param array<string, string>        $cssClasses Css classes associated with $types
      */
     public function __construct(
@@ -34,7 +37,7 @@ final class FlashManager implements FlashManagerInterface
     }
 
     /**
-     * Returns Sonata flash message types.
+     * Returns Vivace flash message types.
      */
     public function getTypes(): array
     {
@@ -42,7 +45,7 @@ final class FlashManager implements FlashManagerInterface
     }
 
     /**
-     * Returns flash bag messages for correct type after renaming with Sonata flash message type.
+     * Returns flash bag messages for correct type after renaming with Vivace flash message type.
      */
     public function get(string $type): array
     {
@@ -52,7 +55,7 @@ final class FlashManager implements FlashManagerInterface
     }
 
     /**
-     * Gets handled Sonata flash message types.
+     * Gets handled Vivace flash message types.
      */
     public function getHandledTypes(): array
     {
@@ -92,9 +95,9 @@ final class FlashManager implements FlashManagerInterface
     }
 
     /**
-     * Process Sonata flash message type rename.
+     * Process Vivace flash message type rename.
      *
-     * @param string $type  Sonata flash message type
+     * @param string $type  Vivace flash message type
      * @param string $value Original flash message type
      */
     private function rename(string $type, string $value): void

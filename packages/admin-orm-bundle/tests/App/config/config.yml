@@ -31,13 +31,13 @@ doctrine:
         auto_mapping: true
         validate_xml_mapping: true
         mappings:
-            SonataORMTest:
+            VivaceAdminORMTest:
                 type: attribute
                 dir: "%kernel.project_dir%/Entity"
                 is_bundle: false
-                prefix: Sonata\DoctrineORMAdminBundle\Tests\App\Entity
+                prefix: Vivace\AdminORMBundle\Tests\App\Entity
 
-sonata_admin:
+vivace_admin:
     options:
         html5_validate: false
         use_stickyforms: false

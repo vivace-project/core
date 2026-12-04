@@ -3,20 +3,23 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\App\Audit;
+namespace Vivace\AdminBundle\Tests\App\Audit;
 
-use Sonata\AdminBundle\Model\AuditReaderInterface;
-use Sonata\AdminBundle\Model\Revision;
-use Sonata\AdminBundle\Tests\App\Model\Bar;
-use Sonata\AdminBundle\Tests\App\Model\BarRepository;
+use Vivace\AdminBundle\Model\AuditReaderInterface;
+use Vivace\AdminBundle\Model\Revision;
+use Vivace\AdminBundle\Tests\App\Model\Bar;
+use Vivace\AdminBundle\Tests\App\Model\BarRepository;
 
 /**
  * Pretends that every bar has the revisions 1 and 2, both returning the current object. It is only

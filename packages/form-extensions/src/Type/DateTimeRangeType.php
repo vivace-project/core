@@ -3,15 +3,18 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\Form\Type;
+namespace Vivace\Form\Type;
 
 use Symfony\Component\Form\AbstractType;
 use Symfony\Component\Form\Extension\Core\Type\DateTimeType;
@@ -27,7 +30,7 @@ class DateTimeRangeType extends AbstractType
         $options['field_options_start'] = array_merge(
             [
                 'label' => 'date_range_start',
-                'translation_domain' => 'SonataFormBundle',
+                'translation_domain' => 'VivaceFormBundle',
             ],
             $options['field_options_start']
         );
@@ -35,7 +38,7 @@ class DateTimeRangeType extends AbstractType
         $options['field_options_end'] = array_merge(
             [
                 'label' => 'date_range_end',
-                'translation_domain' => 'SonataFormBundle',
+                'translation_domain' => 'VivaceFormBundle',
             ],
             $options['field_options_end']
         );
@@ -59,7 +62,7 @@ class DateTimeRangeType extends AbstractType
 
     public function getBlockPrefix(): string
     {
-        return 'sonata_type_datetime_range';
+        return 'vivace_type_datetime_range';
     }
 
     public function configureOptions(OptionsResolver $resolver): void

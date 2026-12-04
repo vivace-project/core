@@ -1,15 +1,18 @@
 {#
 
-This file is part of the Sonata package.
+This file is part of the Vivace project.
 
+For the full copyright and license information, please view
+the LICENSE file that was distributed with this source code.
+
+---------------------------------------------------------------
+
+Originally part of the Sonata Project package.
 (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
-
-For the full copyright and license information, please view the LICENSE
-file that was distributed with this source code.
 
 #}
 
-{% extends sonata_block.templates.block_base %}
+{% extends vivace_block.templates.block_base %}
 
 {% set translation_domain = settings.translation_domain ?? admin.translationDomain %}
 
@@ -30,22 +33,22 @@ file that was distributed with this source code.
             </h3>
         </div>
         <div class="box-body {% if results_count > 0 %}table-responsive no-padding{% endif %}">
-            {{ sonata_block_render_event('sonata.admin.list.table.top', { 'admin': admin }) }}
+            {{ vivace_block_render_event('vivace.admin.list.table.top', { 'admin': admin }) }}
 
             {% block list_header %}{% endblock %}
 
             {% if results_count > 0 %}
-                <table class="table table-bordered table-striped table-hover sonata-ba-list">
+                <table class="table table-bordered table-striped table-hover vivace-ba-list">
                     {% block table_header %}
                         <thead>
-                            <tr class="sonata-ba-list-field-header">
+                            <tr class="vivace-ba-list-field-header">
                                 {% for field_description in admin.list.getElements() %}
-                                    {% if field_description.name == constant('Sonata\\AdminBundle\\Datagrid\\ListMapper::NAME_SELECT') %}
-                                        <th class="sonata-ba-list-field-header sonata-ba-list-field-header-select"></th>
+                                    {% if field_description.name == constant('Vivace\\AdminBundle\\Datagrid\\ListMapper::NAME_SELECT') %}
+                                        <th class="vivace-ba-list-field-header vivace-ba-list-field-header-select"></th>
                                     {% else %}
-                                        <th class="sonata-ba-list-field-header-{{ field_description.type}} {% if field_description.option('header_class') is not null %} {{ field_description.option('header_class') }}{% endif %}"{% if field_description.option('header_style') is not null %} style="{{ field_description.option('header_style') }}"{% endif %}>
+                                        <th class="vivace-ba-list-field-header-{{ field_description.type}} {% if field_description.option('header_class') is not null %} {{ field_description.option('header_class') }}{% endif %}"{% if field_description.option('header_style') is not null %} style="{{ field_description.option('header_style') }}"{% endif %}>
                                             {% if field_description.option('label_icon') %}
-                                                <span class="sonata-ba-list-field-header-label-icon">
+                                                <span class="vivace-ba-list-field-header-label-icon">
                                                         {{ field_description.option('label_icon')|parse_icon }}
                                                     </span>
                                             {% endif %}
@@ -73,7 +76,7 @@ file that was distributed with this source code.
                 <div class="box-footer">
                     {% if admin.hasAccess('list') %}
                         <a href="{{ admin.generateUrl('list', {filter: settings.filters}) }}" class="btn btn-primary btn-block">
-                            <i class="fas fa-list" aria-hidden="true"></i> {{ 'preview_view_more'|trans({}, 'SonataAdminBundle') }}
+                            <i class="fas fa-list" aria-hidden="true"></i> {{ 'preview_view_more'|trans({}, 'VivaceAdminBundle') }}
                         </a>
                     {% endif %}
                 </div>
@@ -81,13 +84,13 @@ file that was distributed with this source code.
                 {% block no_result_content %}
                     <div class="info-box">
                         <div class="info-box">
-                            <span class="info-box-text">{{ 'no_result'|trans({}, 'SonataAdminBundle') }}</span>
+                            <span class="info-box-text">{{ 'no_result'|trans({}, 'VivaceAdminBundle') }}</span>
                         </div><!-- /.info-box-content -->
                     </div>
                 {% endblock %}
             {% endif %}
 
-            {{ sonata_block_render_event('sonata.admin.list.table.bottom', { 'admin': admin }) }}
+            {{ vivace_block_render_event('vivace.admin.list.table.bottom', { 'admin': admin }) }}
         </div>
     </div>
 {% endblock %}

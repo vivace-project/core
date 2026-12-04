@@ -3,35 +3,38 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Tests\Twig;
+namespace Vivace\AdminBundle\Tests\Twig;
 
 use PHPUnit\Framework\TestCase;
-use Sonata\AdminBundle\Admin\Pool;
-use Sonata\AdminBundle\Tests\Admin\NextMajorAdminInterface;
-use Sonata\AdminBundle\Twig\GroupRuntime;
 use Symfony\Component\DependencyInjection\Container;
+use Vivace\AdminBundle\Admin\Pool;
+use Vivace\AdminBundle\Tests\Admin\NextMajorAdminInterface;
+use Vivace\AdminBundle\Twig\GroupRuntime;
 
 final class GroupRuntimeTest extends TestCase
 {
     public function testGetDashboardGroupsWithCreatableAdmins(): void
     {
         $container = new Container();
-        $pool = new Pool($container, ['sonata_admin_non_creatable', 'sonata_admin_creatable'], [
+        $pool = new Pool($container, ['vivace_admin_non_creatable', 'vivace_admin_creatable'], [
             'group_without_creatable' => [
                 'label' => 'non_creatable',
                 'translation_domain' => 'default',
                 'icon' => 'icon1',
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_non_creatable',
+                        'admin' => 'vivace_admin_non_creatable',
                         'label' => 'admin1',
                         'roles' => [],
                         'route' => 'foo',
@@ -49,7 +52,7 @@ final class GroupRuntimeTest extends TestCase
                 'icon' => 'icon2',
                 'items' => [
                     [
-                        'admin' => 'sonata_admin_creatable',
+                        'admin' => 'vivace_admin_creatable',
                         'label' => 'admin1',
                         'roles' => [],
                         'route' => 'foo',
@@ -68,8 +71,8 @@ final class GroupRuntimeTest extends TestCase
         $adminNonCreatable = $this->createMock(NextMajorAdminInterface::class);
         $adminCreatable = $this->createMock(NextMajorAdminInterface::class);
 
-        $container->set('sonata_admin_non_creatable', $adminNonCreatable);
-        $container->set('sonata_admin_creatable', $adminCreatable);
+        $container->set('vivace_admin_non_creatable', $adminNonCreatable);
+        $container->set('vivace_admin_creatable', $adminCreatable);
 
         $adminCreatable
             ->method('showInDashboard')

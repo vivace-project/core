@@ -3,23 +3,26 @@
 declare(strict_types=1);
 
 /*
- * This file is part of the Sonata Project package.
+ * This file is part of the Vivace project.
  *
+ * For the full copyright and license information, please view
+ * the LICENSE file that was distributed with this source code.
+ *
+ * ---------------------------------------------------------------
+ *
+ * Originally part of the Sonata Project package.
  * (c) Thomas Rabaix <thomas.rabaix@sonata-project.org>
- *
- * For the full copyright and license information, please view the LICENSE
- * file that was distributed with this source code.
  */
 
-namespace Sonata\AdminBundle\Form\DataTransformer;
+namespace Vivace\AdminBundle\Form\DataTransformer;
 
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
-use Sonata\AdminBundle\Model\ModelManagerInterface;
 use Symfony\Component\Form\DataTransformerInterface;
 use Symfony\Component\Form\Exception\InvalidArgumentException;
 use Symfony\Component\Form\Exception\TransformationFailedException;
 use Symfony\Component\Form\Exception\UnexpectedTypeException;
+use Vivace\AdminBundle\Model\ModelManagerInterface;
 
 /**
  * Transform object to ID and property label.
@@ -114,7 +117,7 @@ final class ModelToIdPropertyTransformer implements DataTransformerInterface
 
     /**
      * NEXT_MAJOR: Change array shape to array{labels: array<string>, ids: array<int|string>}
-     * and update the sonata_type_model_autocomplete.html.twig template.
+     * and update the vivace_type_model_autocomplete.html.twig template.
      *
      * @param object|array<object>|\Traversable<object>|null $value
      *
