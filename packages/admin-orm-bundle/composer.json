@@ -70,7 +70,7 @@
     },
     "conflict": {
         "sonata-project/entity-audit-bundle": ">=2.0",
-        "symfony/security-acl": "<3.0 >=4.0"
+        "symfony/security-acl": "<3.0 || >=4.0"
     },
     "provide": {
         "vivace-project/admin-bundle-persistence-layer": "1.0.0"
