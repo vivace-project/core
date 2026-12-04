@@ -2,3 +2,7 @@ parameters:
     ignoreErrors:
         - #https://github.com/phpstan/phpstan/issues/12951
             message: '#of internal class Symfony\\Polyfill#'
+        - # The callback is an array PHPStan cannot prove callable; the constraint validates it.
+            identifier: argument.type
+            path: src/Validator/InlineValidator.php
+            count: 1

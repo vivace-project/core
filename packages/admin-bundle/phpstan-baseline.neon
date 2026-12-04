@@ -9,3 +9,11 @@ parameters:
         - # The phpstan-param is less precise than the psalm-param https://github.com/phpstan/phpstan/issues/4703
             message: '#^Parameter \#1 \$value of method Vivace\\AdminBundle\\Form\\DataTransformer\\ModelsToArrayTransformer\<T of object\>\:\:reverseTransform\(\) expects array\<int\|string\>\|null, array\<mixed, array\<string\>\|int\|string\> given\.$#'
             path: src/Form/DataTransformer/ModelToIdPropertyTransformer.php
+        - # The current PHPStan infers the method calls more precisely than the declared return type.
+            identifier: return.type
+            path: src/DependencyInjection/Compiler/AddDependencyCallsCompilerPass.php
+            count: 1
+        - # The array shape of the test's groups is stricter than the groups it builds.
+            identifier: return.type
+            path: tests/Admin/PoolTest.php
+            count: 1
