@@ -1,25 +1,26 @@
 {
     "name": "vivace-project/twig-extensions",
-    "description": "Sonata twig extensions",
+    "description": "Twig extensions used by the Vivace admin",
     "license": "MIT",
     "type": "library",
     "keywords": [
+        "symfony",
         "twig",
         "twig-extensions",
-        "sonata"
+        "vivace"
     ],
     "authors": [
         {
-            "name": "Thomas Rabaix",
-            "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://vivace-project.org"
-        },
-        {
-            "name": "Sonata Community",
-            "homepage": "https://github.com/vivace-project/twig-extensions/contributors"
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/core/graphs/contributors"
         }
     ],
-    "homepage": "https://docs.vivace-project.org/projects/twig-extensions",
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/core/issues",
+        "source": "https://github.com/vivace-project/core/tree/main/packages/twig-extensions",
+        "security": "https://github.com/vivace-project/core/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "symfony/config": "^7.4 || ^8.1",
@@ -64,5 +65,10 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }

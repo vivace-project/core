@@ -1,6 +1,6 @@
 {
     "name": "vivace-project/admin-orm-bundle",
-    "description": "Integrate Doctrine ORM into the VivaceAdminBundle",
+    "description": "Doctrine ORM integration for the Vivace admin",
     "license": "MIT",
     "type": "symfony-bundle",
     "keywords": [
@@ -9,30 +9,30 @@
         "bundle",
         "doctrine",
         "orm",
-        "sonata",
-        "symfony"
+        "symfony",
+        "vivace"
     ],
     "authors": [
         {
-            "name": "Thomas Rabaix",
-            "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://vivace-project.org"
-        },
-        {
-            "name": "Sonata Community",
-            "homepage": "https://github.com/sonata-project/SonataDoctrineORMAdminBundle/contributors"
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/core/graphs/contributors"
         }
     ],
-    "homepage": "https://docs.vivace-project.org/projects/VivaceAdminORMBundle",
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/core/issues",
+        "source": "https://github.com/vivace-project/core/tree/main/packages/admin-orm-bundle",
+        "security": "https://github.com/vivace-project/core/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "doctrine/dbal": "^3.4 || ^4.0",
         "doctrine/doctrine-bundle": "^2.17 || ^3.0",
         "doctrine/orm": "^2.20 || ^3.3",
         "doctrine/persistence": "^3.0.2 || ^4.0",
-        "vivace-project/admin-bundle": "^4.39.0",
-        "vivace-project/exporter": "^3.0",
-        "vivace-project/form-extensions": "^2.0",
+        "vivace-project/admin-bundle": "^1.0",
+        "vivace-project/exporter": "^1.0",
+        "vivace-project/form-extensions": "^1.0",
         "symfony/config": "^7.4 || ^8.1",
         "symfony/console": "^7.4 || ^8.1",
         "symfony/dependency-injection": "^7.4 || ^8.1",
@@ -59,7 +59,7 @@
         "phpstan/phpstan-symfony": "^1.0 || ^2.0",
         "phpunit/phpunit": "^11.5.38 || ^12.3.10",
         "rector/rector": "^1.1 || ^2.0",
-        "vivace-project/block-bundle": "^5.0",
+        "vivace-project/block-bundle": "^1.0",
         "sonata-project/entity-audit-bundle": "^1.1",
         "symfony/browser-kit": "^7.4 || ^8.1",
         "symfony/css-selector": "^7.4 || ^8.1",
@@ -69,7 +69,6 @@
         "symfony/yaml": "^7.4 || ^8.1"
     },
     "conflict": {
-        "vivace-project/block-bundle": "<4.2",
         "sonata-project/entity-audit-bundle": ">=2.0",
         "symfony/security-acl": "<3.0 >=4.0"
     },
@@ -100,7 +99,7 @@
     },
     "extra": {
         "branch-alias": {
-            "dev-master": "4.x-dev"
+            "dev-main": "1.x-dev"
         }
     }
 }

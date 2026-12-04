@@ -1,0 +1,28 @@
+{
+    "name": "vivace-project/core",
+    "description": "Monorepo of the Vivace Core packages, for local development; every package is split into its own read-only repository",
+    "license": "MIT",
+    "type": "project",
+    "require": {
+        "vivace-project/admin-bundle": "^1.0",
+        "vivace-project/admin-orm-bundle": "^1.0",
+        "vivace-project/block-bundle": "^1.0",
+        "vivace-project/exporter": "^1.0",
+        "vivace-project/form-extensions": "^1.0",
+        "vivace-project/twig-extensions": "^1.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "packages/*",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    }
+}

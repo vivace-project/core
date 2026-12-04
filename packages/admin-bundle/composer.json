@@ -1,6 +1,6 @@
 {
     "name": "vivace-project/admin-bundle",
-    "description": "The missing Symfony Admin Generator",
+    "description": "Admin framework for Symfony: extensible administration interfaces for your models",
     "license": "MIT",
     "type": "symfony-bundle",
     "keywords": [
@@ -8,21 +8,22 @@
         "admin-generator",
         "admin-lte",
         "bundle",
-        "sonata",
-        "symfony"
+        "crud",
+        "symfony",
+        "vivace"
     ],
     "authors": [
         {
-            "name": "Thomas Rabaix",
-            "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://vivace-project.org"
-        },
-        {
-            "name": "Sonata Community",
-            "homepage": "https://github.com/sonata-project/SonataAdminBundle/contributors"
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/core/graphs/contributors"
         }
     ],
-    "homepage": "https://docs.vivace-project.org/projects/VivaceAdminBundle",
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/core/issues",
+        "source": "https://github.com/vivace-project/core/tree/main/packages/admin-bundle",
+        "security": "https://github.com/vivace-project/core/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "doctrine/collections": "^2.0 || ^3.0",
@@ -30,10 +31,10 @@
         "knplabs/knp-menu-bundle": "^3.0",
         "psr/container": "^1.0 || ^2.0",
         "psr/log": "^2.0 || ^3.0",
-        "vivace-project/block-bundle": "^5.0",
-        "vivace-project/exporter": "^3.1.1",
-        "vivace-project/form-extensions": "^2.0",
-        "vivace-project/twig-extensions": "^2.0",
+        "vivace-project/block-bundle": "^1.0",
+        "vivace-project/exporter": "^1.0",
+        "vivace-project/form-extensions": "^1.0",
+        "vivace-project/twig-extensions": "^1.0",
         "symfony/asset": "^7.4 || ^8.1",
         "symfony/config": "^7.4 || ^8.1",
         "symfony/console": "^7.4 || ^8.1",
@@ -109,5 +110,10 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }

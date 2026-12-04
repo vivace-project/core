@@ -1,30 +1,32 @@
 {
     "name": "vivace-project/block-bundle",
-    "description": "Symfony VivaceBlockBundle",
+    "description": "Block infrastructure for Symfony applications, used by the Vivace admin",
     "license": "MIT",
     "type": "symfony-bundle",
     "keywords": [
-        "sonata",
-        "block"
+        "block",
+        "bundle",
+        "symfony",
+        "vivace"
     ],
     "authors": [
         {
-            "name": "Thomas Rabaix",
-            "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://vivace-project.org"
-        },
-        {
-            "name": "Sonata Community",
-            "homepage": "https://github.com/sonata-project/SonataBlockBundle/contributors"
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/core/graphs/contributors"
         }
     ],
-    "homepage": "https://docs.vivace-project.org/projects/VivaceBlockBundle",
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/core/issues",
+        "source": "https://github.com/vivace-project/core/tree/main/packages/block-bundle",
+        "security": "https://github.com/vivace-project/core/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "doctrine/collections": "^2.0 || ^3.0",
         "psr/container": "^1.0 || ^2.0",
         "psr/log": "^2.0 || ^3.0",
-        "vivace-project/form-extensions": "^2.0",
+        "vivace-project/form-extensions": "^1.0",
         "symfony/asset": "^7.4 || ^8.1",
         "symfony/config": "^7.4 || ^8.1",
         "symfony/console": "^7.4 || ^8.1",
@@ -81,5 +83,10 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }

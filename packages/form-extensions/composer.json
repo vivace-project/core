@@ -1,24 +1,26 @@
 {
     "name": "vivace-project/form-extensions",
-    "description": "Symfony form extensions",
+    "description": "Symfony form types and extensions used by the Vivace admin",
     "license": "MIT",
     "type": "symfony-bundle",
     "keywords": [
+        "bundle",
+        "form",
         "symfony",
-        "form"
+        "vivace"
     ],
     "authors": [
         {
-            "name": "Thomas Rabaix",
-            "email": "thomas.rabaix@sonata-project.org",
-            "homepage": "https://vivace-project.org"
-        },
-        {
-            "name": "Sonata Community",
-            "homepage": "https://github.com/vivace-project/form-extensions/contributors"
+            "name": "Vivace contributors",
+            "homepage": "https://github.com/vivace-project/core/graphs/contributors"
         }
     ],
-    "homepage": "https://docs.vivace-project.org/projects/form-extensions",
+    "homepage": "https://vivace-project.org/",
+    "support": {
+        "issues": "https://github.com/vivace-project/core/issues",
+        "source": "https://github.com/vivace-project/core/tree/main/packages/form-extensions",
+        "security": "https://github.com/vivace-project/core/security/policy"
+    },
     "require": {
         "php": "^8.2",
         "symfony/deprecation-contracts": "^3.6",
@@ -70,5 +72,10 @@
             "phpstan/extension-installer": true
         },
         "sort-packages": true
+    },
+    "extra": {
+        "branch-alias": {
+            "dev-main": "1.x-dev"
+        }
     }
 }
