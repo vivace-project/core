@@ -16,10 +16,6 @@ import '../scss/app.scss';
 // Require jQuery normally
 import $ from 'jquery';
 
-// jQuery scrollTo is not directly used in VivaceAdmin
-// but it is used on SonataPage, SonataArticle and SonataDashboard
-import 'jquery.scrollto';
-
 // Only using sortable widget from jQuery UI library
 import 'jquery-ui/ui/widget';
 import 'jquery-ui/ui/widgets/sortable';

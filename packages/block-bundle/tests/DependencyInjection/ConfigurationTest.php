@@ -30,8 +30,7 @@ final class ConfigurationTest extends TestCase
     public function testOptions(array $contexts): void
     {
         $defaultTemplates = [
-            '@SonataPage/Block/block_container.html.twig' => 'SonataPageBundle template',
-            '@SonataSeo/Block/block_social_container.html.twig' => 'SonataSeoBundle (to contain social buttons)',
+            '@VivaceBlock/Block/block_container.html.twig' => 'VivaceBlockBundle default template',
         ];
 
         $processor = new Processor();
@@ -71,7 +70,6 @@ final class ConfigurationTest extends TestCase
             'container' => [
                 'types' => [
                     0 => 'vivace.block.service.container',
-                    1 => 'sonata.page.block.container',
                 ],
                 'templates' => $defaultTemplates,
             ],
@@ -105,6 +103,6 @@ final class ConfigurationTest extends TestCase
     {
         yield [[]];
         yield [['cms']];
-        yield [['cms', 'sonata_page_bundle']];
+        yield [['cms', 'sidebar']];
     }
 }

@@ -36,21 +36,9 @@ final class VivaceBlockExtension extends Extension
      */
     public function getConfiguration(array $config, ContainerBuilder $container): ConfigurationInterface
     {
-        /** @var array<string, mixed> $bundles */
-        $bundles = $container->getParameter('kernel.bundles');
-
-        $defaultTemplates = [];
-        if (isset($bundles['SonataPageBundle'])) {
-            $defaultTemplates['SonataPageBundle default template'] = '@SonataPage/Block/block_container.html.twig';
-        } else {
-            $defaultTemplates['VivaceBlockBundle default template'] = '@VivaceBlock/Block/block_container.html.twig';
-        }
-
-        if (isset($bundles['SonataSeoBundle'])) {
-            $defaultTemplates['SonataSeoBundle (to contain social buttons)'] = '@SonataSeo/Block/block_social_container.html.twig';
-        }
-
-        return new Configuration($defaultTemplates);
+        return new Configuration([
+            'VivaceBlockBundle default template' => '@VivaceBlock/Block/block_container.html.twig',
+        ]);
     }
 
     public function load(array $configs, ContainerBuilder $container): void
@@ -82,13 +70,8 @@ final class VivaceBlockExtension extends Extension
         $this->configureException($container, $config);
 
         if (null === $config['templates']['block_base']) {
-            if (isset($bundles['SonataPageBundle'])) {
-                $config['templates']['block_base'] = '@SonataPage/Block/block_base.html.twig';
-                $config['templates']['block_container'] = '@SonataPage/Block/block_container.html.twig';
-            } else {
-                $config['templates']['block_base'] = '@VivaceBlock/Block/block_base.html.twig';
-                $config['templates']['block_container'] = '@VivaceBlock/Block/block_container.html.twig';
-            }
+            $config['templates']['block_base'] = '@VivaceBlock/Block/block_base.html.twig';
+            $config['templates']['block_container'] = '@VivaceBlock/Block/block_container.html.twig';
         }
 
         $container->getDefinition('vivace.block.twig.global')->replaceArgument(0, $config['templates']);
