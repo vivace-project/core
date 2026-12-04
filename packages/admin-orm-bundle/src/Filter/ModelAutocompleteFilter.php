@@ -25,7 +25,7 @@ use Vivace\AdminORMBundle\Datagrid\ProxyQueryInterface;
 /**
  * NEXT_MAJOR: Remove this filter.
  *
- * @deprecated since vivace-project/admin-orm-bundle version 4.1 and will be removed in 5.0.
+ * @deprecated since vivace-project/admin-orm-bundle version 1.0 and will be removed in 2.0.
  *             use the ModelFilter instead with the option `'field_type' => ModelAutocompleteType::class`
  */
 final class ModelAutocompleteFilter extends Filter

@@ -74,7 +74,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderListElement() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use RenderElementRuntime::renderListElement() instead
      *
      * render a list element from the FieldDescription.
      *
@@ -88,7 +88,7 @@ final class RenderElementExtension extends AbstractExtension
         array $params = [],
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -101,7 +101,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElement() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use RenderElementRuntime::renderViewElement() instead
      */
     public function renderViewElement(
         Environment $environment,
@@ -109,7 +109,7 @@ final class RenderElementExtension extends AbstractExtension
         object $object,
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -122,7 +122,7 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderViewElementCompare() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use RenderElementRuntime::renderViewElementCompare() instead
      *
      * render a compared view element.
      */
@@ -133,7 +133,7 @@ final class RenderElementExtension extends AbstractExtension
         mixed $compareObject,
     ): string {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,
@@ -146,14 +146,14 @@ final class RenderElementExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use RenderElementRuntime::renderRelationElement() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use RenderElementRuntime::renderRelationElement() instead
      *
      * @throws \RuntimeException
      */
     public function renderRelationElement(mixed $element, FieldDescriptionInterface $fieldDescription): mixed
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             RenderElementRuntime::class,

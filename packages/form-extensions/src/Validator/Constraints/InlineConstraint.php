@@ -43,7 +43,7 @@ final class InlineConstraint extends Constraint
         if (\is_array($service) || \is_array($options)) {
             trigger_deprecation(
                 'vivace-project/form-extensions',
-                '2.6.0',
+                '1.0',
                 'Passing an array of options to configure the "%s" constraint is deprecated. Use named arguments instead.',
                 self::class,
             );

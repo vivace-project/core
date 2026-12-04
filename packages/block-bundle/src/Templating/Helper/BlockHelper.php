@@ -41,7 +41,7 @@ use Vivace\BlockBundle\Model\BlockInterface;
  *
  * NEXT_MAJOR: Change this class to final.
  *
- * @final since 5.2.0
+ * @final since 1.0
  */
 class BlockHelper
 {

@@ -68,12 +68,12 @@ final class XEditableExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use XEditableRuntime::getXEditableType() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use XEditableRuntime::getXEditableType() instead
      */
     public function getXEditableType(?string $type): string|bool
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             XEditableRuntime::class,
@@ -86,7 +86,7 @@ final class XEditableExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use XEditableRuntime::getXEditableChoices() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use XEditableRuntime::getXEditableChoices() instead
      *
      * Return xEditable choices based on the field description choices options & catalogue options.
      * With the following choice options:
@@ -99,7 +99,7 @@ final class XEditableExtension extends AbstractExtension
     public function getXEditableChoices(FieldDescriptionInterface $fieldDescription): array
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             XEditableRuntime::class,

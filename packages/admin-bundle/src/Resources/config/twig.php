@@ -54,7 +54,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.vivace_admin_runtime', VivaceAdminRuntime::class)
@@ -75,7 +75,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.template_registry_runtime', TemplateRegistryRuntime::class)
@@ -97,7 +97,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.group_runtime', GroupRuntime::class)
@@ -131,7 +131,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.security_runtime', SecurityRuntime::class)
@@ -152,7 +152,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.canonicalize_runtime', CanonicalizeRuntime::class)
@@ -173,7 +173,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.xeditable_runtime', XEditableRuntime::class)
@@ -195,7 +195,7 @@ return static function (ContainerConfigurator $containerConfigurator): void {
         ->deprecate(
             'vivace-project/admin-bundle',
             '4.7',
-            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The "%alias_id%" alias is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
         )
 
         ->set('vivace.admin.twig.render_element_runtime', RenderElementRuntime::class)

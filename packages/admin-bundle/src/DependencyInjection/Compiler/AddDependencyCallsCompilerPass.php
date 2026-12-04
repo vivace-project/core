@@ -84,7 +84,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                 // NEXT_MAJOR: Remove deprecation error with the exception below.
                 @trigger_error(\sprintf(
                     'Found multiple vivace.admin tags in service %s. Tagging a service with vivace.admin more
-                    than once is not supported, and will result in a RuntimeException in 5.0.',
+                    than once is not supported, and will result in a RuntimeException in 2.0.',
                     $id
                 ), \E_USER_DEPRECATED);
 
@@ -168,7 +168,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                 if (isset($attributes['label_catalogue'])) {
                     @trigger_error(
                         'The "label_catalogue" attribute is deprecated'
-                        .' since vivace-project/admin-bundle 4.9 and will throw an error in 5.0.',
+                        .' since vivace-project/admin-bundle 1.0 and will throw an error in 2.0.',
                         \E_USER_DEPRECATED
                     );
                 }
@@ -394,7 +394,7 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
         if (null === $modelClass) {
             @trigger_error(
                 'Not setting the "model_class" attribute is deprecated'
-                .' since vivace-project/admin-bundle 4.8 and will throw an error in 5.0.',
+                .' since vivace-project/admin-bundle 1.0 and will throw an error in 2.0.',
                 \E_USER_DEPRECATED
             );
 

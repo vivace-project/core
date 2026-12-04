@@ -42,12 +42,12 @@ final class IconExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use IconRuntime::parseIcon() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use IconRuntime::parseIcon() instead
      */
     public function parseIcon(string $icon): string
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             IconRuntime::class,

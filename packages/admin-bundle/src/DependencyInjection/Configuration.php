@@ -360,7 +360,7 @@ final class Configuration implements ConfigurationInterface
                                     if (null === $value) {
                                         @trigger_error(
                                             'Not setting the "vivace_admin.options.default_translation_domain" config option is deprecated'
-                                            .' since vivace-project/admin-bundle 4.9. In 5.0, it will default to "messages".',
+                                            .' since vivace-project/admin-bundle 1.0. In 2.0, it will default to "messages".',
                                             \E_USER_DEPRECATED
                                         );
                                     }
@@ -465,13 +465,13 @@ final class Configuration implements ConfigurationInterface
                                                         // NEXT_MAJOR: Remove this check
                                                         if ('' === $item['admin']) {
                                                             @trigger_error(
-                                                                'Configuring an item with an empty admin is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                'Configuring an item with an empty admin is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.',
                                                                 \E_USER_DEPRECATED
                                                             );
                                                         } else {
                                                             if (isset($item['route'])) {
                                                                 @trigger_error(
-                                                                    'Configuring a route for an item with an admin key is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                    'Configuring a route for an item with an admin key is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.',
                                                                     \E_USER_DEPRECATED
                                                                 );
 
@@ -481,7 +481,7 @@ final class Configuration implements ConfigurationInterface
 
                                                             if (isset($item['label'])) {
                                                                 @trigger_error(
-                                                                    'Configuring a label for an item with an admin key is deprecated since vivace-project/admin-bundle 4.9 and will be removed in 5.0.',
+                                                                    'Configuring a label for an item with an admin key is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.',
                                                                     \E_USER_DEPRECATED
                                                                 );
 

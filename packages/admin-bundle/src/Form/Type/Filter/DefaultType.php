@@ -26,7 +26,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  *
  * NEXT_MAJOR: Remove this form.
  *
- * @deprecated since vivace-project/admin-bundle version 4.14 use the FilterDataType instead
+ * @deprecated since vivace-project/admin-bundle version 1.0 use the FilterDataType instead
  */
 final class DefaultType extends AbstractType
 {

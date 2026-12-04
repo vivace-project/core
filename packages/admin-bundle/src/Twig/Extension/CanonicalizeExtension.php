@@ -46,7 +46,7 @@ final class CanonicalizeExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7
+     * @deprecated since vivace-project/admin-bundle version 1.0
      *
      * @phpstan-ignore return.unusedType
      */
@@ -54,8 +54,8 @@ final class CanonicalizeExtension extends AbstractExtension
     {
         trigger_deprecation(
             'vivace-project/admin-bundle',
-            '4.7.0',
-            'Method "%s" is deprecated and no-op. It always returns null and will be removed in 5.0.',
+            '1.0',
+            'Method "%s" is deprecated and no-op. It always returns null and will be removed in 2.0.',
             __METHOD__,
         );
 
@@ -65,7 +65,7 @@ final class CanonicalizeExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use CanonicalizeRuntime::getCanonicalizedLocaleForSelect2() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use CanonicalizeRuntime::getCanonicalizedLocaleForSelect2() instead
      *
      * Returns a canonicalized locale for "select2" NPM library,
      * or `null` if the locale's language is "en", which doesn't require localization.
@@ -73,7 +73,7 @@ final class CanonicalizeExtension extends AbstractExtension
     public function getCanonicalizedLocaleForSelect2(): ?string
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             CanonicalizeRuntime::class,

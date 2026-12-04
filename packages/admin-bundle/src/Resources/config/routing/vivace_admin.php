@@ -26,8 +26,8 @@ return static function (RoutingConfigurator $routes) {
 
             if (false !== $realpath && __DIR__ === dirname($realpath)) {
                 @trigger_error(
-                    'The "vivace_admin.xml" routing configuration is deprecated since vivace-project/admin-bundle 4.39'
-                    .' and will throw an error in 5.0. Import "vivace_admin.php" instead.',
+                    'The "vivace_admin.xml" routing configuration is deprecated since vivace-project/admin-bundle 1.0'
+                    .' and will throw an error in 2.0. Import "vivace_admin.php" instead.',
                     \E_USER_DEPRECATED
                 );
 

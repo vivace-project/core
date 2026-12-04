@@ -23,7 +23,7 @@ use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
  *
  * NEXT_MAJOR: Remove this interface
  *
- * @deprecated since vivace-project/admin-bundle version 4.1 and will be removed in 5.0.
+ * @deprecated since vivace-project/admin-bundle version 1.0 and will be removed in 2.0.
  */
 interface BuilderInterface
 {

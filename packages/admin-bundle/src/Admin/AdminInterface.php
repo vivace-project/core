@@ -285,7 +285,7 @@ interface AdminInterface extends TaggedAdminInterface, AccessRegistryInterface, 
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use showInDashboard instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use showInDashboard instead
      */
     public function showIn(string $context): bool;
 

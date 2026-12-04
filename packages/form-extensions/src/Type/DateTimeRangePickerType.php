@@ -23,7 +23,7 @@ use Symfony\Component\OptionsResolver\OptionsResolver;
  *
  * NEXT_MAJOR: Declare the class as final.
  *
- * @final since 2.5.0.
+ * @final since 1.0.
  */
 class DateTimeRangePickerType extends DateTimeRangeType
 {

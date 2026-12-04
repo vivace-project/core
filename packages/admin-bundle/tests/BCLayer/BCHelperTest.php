@@ -36,7 +36,7 @@ final class BCHelperTest extends TestCase
     {
         $this->expectUserDeprecationMessage(\sprintf(
             'Using proxy class "%s" without a model manager which implements %s is deprecated'
-            .' since vivace-project/admin-bundle version 4.17 and will not work in 5.0 version.',
+            .' since vivace-project/admin-bundle version 1.0 and will not work in 2.0 version.',
             Proxy::class,
             ProxyResolverInterface::class
         ));

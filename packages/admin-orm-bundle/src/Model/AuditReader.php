@@ -56,7 +56,7 @@ final class AuditReader implements AuditReaderInterface
         if (null === $offset) {
             @trigger_error(
                 'Using a null offset when retrieving the revision history is deprecated'
-                .'since vivace-project/admin-orm-bundle 4.9 and will throw an error in 5.0.',
+                .'since vivace-project/admin-orm-bundle 1.0 and will throw an error in 2.0.',
                 \E_USER_DEPRECATED
             );
             $offset = 0;

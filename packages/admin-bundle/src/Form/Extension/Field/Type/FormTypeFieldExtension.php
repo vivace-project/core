@@ -200,7 +200,7 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.3 and will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle version 1.0 and will be removed in 2.0.
      *
      * return the value related to FieldDescription, if the associated object does no
      * exists => a temporary one is created.
@@ -208,7 +208,7 @@ final class FormTypeFieldExtension extends AbstractTypeExtension
     public function getValueFromFieldDescription(?object $object, FieldDescriptionInterface $fieldDescription): mixed
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.3 and will be removed in 5.0.',
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.',
             __METHOD__
         ), \E_USER_DEPRECATED);
 

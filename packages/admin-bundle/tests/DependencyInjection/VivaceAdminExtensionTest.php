@@ -493,9 +493,9 @@ final class VivaceAdminExtensionTest extends AbstractExtensionTestCase
     {
         $this->expectUserDeprecationMessage(
             'Not setting the "vivace_admin.security.handler" option is deprecated since'
-            .' vivace-project/admin-bundle 4.x. It falls back to "vivace.admin.security.handler.noop", which'
+            .' vivace-project/admin-bundle 1.0. It falls back to "vivace.admin.security.handler.noop", which'
             .' grants every admin action to everybody passing the firewall, and will default to'
-            .' "vivace.admin.security.handler.role" in 5.0. Set the option explicitly to keep the current behavior.'
+            .' "vivace.admin.security.handler.role" in 2.0. Set the option explicitly to keep the current behavior.'
         );
 
         $this->container->setParameter('kernel.bundles', []);

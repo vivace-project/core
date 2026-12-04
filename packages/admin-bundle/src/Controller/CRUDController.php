@@ -464,10 +464,10 @@ class CRUDController extends AbstractController
         $isRelevantAction = \sprintf('batchAction%sIsRelevant', $camelizedAction);
 
         if (method_exists($this, $isRelevantAction)) {
-            // NEXT_MAJOR: Remove if above in vivace-project/admin-bundle 5.0
+            // NEXT_MAJOR: Remove if above in vivace-project/admin-bundle 2.0
             @trigger_error(\sprintf(
-                'The is relevant hook via "%s()" is deprecated since vivace-project/admin-bundle 4.12'
-                .' and will not be call in 5.0. Move the logic to your controller.',
+                'The is relevant hook via "%s()" is deprecated since vivace-project/admin-bundle 1.0'
+                .' and will not be call in 2.0. Move the logic to your controller.',
                 $isRelevantAction,
             ), \E_USER_DEPRECATED);
             $nonRelevantMessage = $this->$isRelevantAction($idx, $allElements, $forwardedRequest);
@@ -1003,7 +1003,7 @@ class CRUDController extends AbstractController
      * @param string               $view       The view name
      * @param array<string, mixed> $parameters An array of parameters to pass to the view
      *
-     * @deprecated since vivace-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 1.0
      *
      *  NEXT_MAJOR: Remove this method
      */
@@ -1017,7 +1017,7 @@ class CRUDController extends AbstractController
      *
      * @return array<string, mixed>
      *
-     * @deprecated since vivace-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 1.0
      *
      * NEXT_MAJOR: Remove this method
      */
@@ -1070,7 +1070,7 @@ class CRUDController extends AbstractController
      *
      * @return string The template name
      *
-     * @deprecated since vivace-project/admin-bundle version 4.x
+     * @deprecated since vivace-project/admin-bundle version 1.0
      *
      *  NEXT_MAJOR: Remove this method
      */
@@ -1100,7 +1100,7 @@ class CRUDController extends AbstractController
         }
 
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 3.107 and will be removed in 5.0.',
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.',
             __METHOD__
         ), \E_USER_DEPRECATED);
 

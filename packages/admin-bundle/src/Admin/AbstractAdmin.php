@@ -129,7 +129,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     private const DEFAULT_LIST_PER_PAGE_OPTIONS = [10, 25, 50, 100, 250];
 
     /**
-     * @deprecated since vivace-project/admin-bundle 4.15, will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle 1.0, will be removed in 2.0.
      *
      * The base route name used to generate the routing information.
      *
@@ -138,7 +138,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     protected $baseRouteName;
 
     /**
-     * @deprecated since vivace-project/admin-bundle 4.15, will be removed in 5.0.
+     * @deprecated since vivace-project/admin-bundle 1.0, will be removed in 2.0.
      *
      * The base route pattern used to generate the routing information.
      *
@@ -1546,14 +1546,14 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use showInDashboard instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use showInDashboard instead
      */
     final public function showIn(string $context): bool
     {
         if ('vivace_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
             @trigger_error(\sprintf(
-                'The "%s()" method is deprecated since vivace-project/admin-bundle version 4.7 and will be'
-                .' removed in 5.0 version. Use showInDashboard() instead.',
+                'The "%s()" method is deprecated since vivace-project/admin-bundle version 1.0 and will be'
+                .' removed in 2.0 version. Use showInDashboard() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
         }
@@ -1575,8 +1575,8 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         if (\is_array($name)) {
             @trigger_error(
                 \sprintf(
-                    'Passing an array as argument 1 of "%s()" is deprecated since vivace-project/admin-bundle 4.6'
-                    .' and will throw an error in 5.0. You MUST pass a string instead.',
+                    'Passing an array as argument 1 of "%s()" is deprecated since vivace-project/admin-bundle 1.0'
+                    .' and will throw an error in 2.0. You MUST pass a string instead.',
                     __METHOD__
                 ),
                 \E_USER_DEPRECATED
@@ -1855,7 +1855,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         // NEXT_MAJOR: Remove this code
         if (null !== $this->baseRoutePattern) {
             @trigger_error(\sprintf(
-                'Overriding the baseRoutePattern property is deprecated since vivace-project/admin-bundle 4.15.'
+                'Overriding the baseRoutePattern property is deprecated since vivace-project/admin-bundle 1.0.'
                 .' You MUST override the method %s() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
@@ -1889,7 +1889,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
         // NEXT_MAJOR: Remove this code
         if (null !== $this->baseRouteName) {
             @trigger_error(\sprintf(
-                'Overriding the baseRouteName property is deprecated since vivace-project/admin-bundle 4.15.'
+                'Overriding the baseRouteName property is deprecated since vivace-project/admin-bundle 1.0.'
                 .' You MUST override the method %s() instead.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
@@ -2227,7 +2227,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
      *
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7
+     * @deprecated since vivace-project/admin-bundle version 1.0
      *
      * @return string[]
      */
@@ -2235,8 +2235,8 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
     {
         if ('vivace_deprecation_mute' !== (\func_get_args()[1] ?? null)) {
             @trigger_error(\sprintf(
-                'The "%s()" method is deprecated since vivace-project/admin-bundle version 4.7 and will be'
-                .' removed in 5.0 version.',
+                'The "%s()" method is deprecated since vivace-project/admin-bundle version 1.0 and will be'
+                .' removed in 2.0 version.',
                 __METHOD__
             ), \E_USER_DEPRECATED);
         }
@@ -2531,7 +2531,7 @@ abstract class AbstractAdmin extends BaseAbstractAdmin implements AdminInterface
 
         if ($this->hasRequest()
             && $this->getRequest()->isXmlHttpRequest()
-            && $this->getRequest()->query->getBoolean('select', true) // NEXT_MAJOR: Change the default value to `false` in version 5
+            && $this->getRequest()->query->getBoolean('select', true) // NEXT_MAJOR: Change the default value to `false` in version 2
         ) {
             $mapper->add(ListMapper::NAME_SELECT, ListMapper::TYPE_SELECT, [
                 'label' => false,

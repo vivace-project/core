@@ -40,7 +40,7 @@ final class GetShortObjectDescriptionAction
         if (null === $requestStack) {
             @trigger_error(\sprintf(
                 'Not passing an instance of %s as argument 3 of "%s()" is deprecated since'
-                .' vivace-project/admin-bundle 4.x and will throw an error in 5.0.',
+                .' vivace-project/admin-bundle 1.0 and will throw an error in 2.0.',
                 RequestStack::class,
                 __METHOD__
             ), \E_USER_DEPRECATED);

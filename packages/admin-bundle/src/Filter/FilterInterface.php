@@ -127,7 +127,7 @@ interface FilterInterface
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.15 use getFormOptions() instead.
+     * @deprecated since vivace-project/admin-bundle version 1.0 use getFormOptions() instead.
      *
      * Returns the main widget used to render the filter.
      *

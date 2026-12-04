@@ -336,8 +336,8 @@ final class Datagrid implements DatagridInterface
                     $labelTranslationParameters = $filter->getLabelTranslationParameters();
                 } else {
                     @trigger_error(
-                        'Not implementing "getLabelTranslationParameters()" is deprecated since vivace-project/admin-bundle 4.30'
-                        .' and will throw an error in 5.0.',
+                        'Not implementing "getLabelTranslationParameters()" is deprecated since vivace-project/admin-bundle 1.0'
+                        .' and will throw an error in 2.0.',
                         \E_USER_DEPRECATED
                     );
 
@@ -354,8 +354,8 @@ final class Datagrid implements DatagridInterface
                 $options = array_merge($defaultFormOptions, $filter->getFormOptions());
             } else {
                 @trigger_error(
-                    'Not implementing "getFormOptions()" is deprecated since vivace-project/admin-bundle 4.15'
-                    .' and will throw an error in 5.0.',
+                    'Not implementing "getFormOptions()" is deprecated since vivace-project/admin-bundle 1.0'
+                    .' and will throw an error in 2.0.',
                     \E_USER_DEPRECATED
                 );
 

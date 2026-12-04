@@ -73,13 +73,13 @@ final class Configuration implements ConfigurationInterface
                 ->end()
 
                 ->scalarNode('context_manager')->defaultValue('vivace.block.context_manager.default')->end()
-                // NEXT_MAJOR: remove this on 6.x
+                // NEXT_MAJOR: remove this on 2.x
                 ->booleanNode('http_cache')
                     ->defaultFalse()
                     ->setDeprecated(
                         'vivace-project/block-bundle',
                         '5.0',
-                        'The "http_cache" option is deprecated and not doing anything anymore since vivace-project/block-bundle 5.0. It will be removed in 6.0.',
+                        'The "http_cache" option is deprecated and not doing anything anymore since vivace-project/block-bundle 1.0. It will be removed in 2.0.',
                     )
                 ->end()
                 ->arrayNode('templates')

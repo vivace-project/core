@@ -57,7 +57,7 @@ final class VivaceAdminExtension extends AbstractExtension
     /**
      * NEXT_MAJOR: Remove this method.
      *
-     * @deprecated since vivace-project/admin-bundle version 4.7 use VivaceAdminRuntime::getUrlSafeIdentifier() instead
+     * @deprecated since vivace-project/admin-bundle version 1.0 use VivaceAdminRuntime::getUrlSafeIdentifier() instead
      *
      * Get the identifiers as a string that is safe to use in a url.
      *
@@ -70,7 +70,7 @@ final class VivaceAdminExtension extends AbstractExtension
     public function getUrlSafeIdentifier(object $model, ?AdminInterface $admin = null): ?string
     {
         @trigger_error(\sprintf(
-            'The method "%s()" is deprecated since vivace-project/admin-bundle 4.7 and will be removed in 5.0.'
+            'The method "%s()" is deprecated since vivace-project/admin-bundle 1.0 and will be removed in 2.0.'
             .'  Use "%s::%s()" instead.',
             __METHOD__,
             VivaceAdminRuntime::class,
