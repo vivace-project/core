@@ -25,6 +25,12 @@ use Vivace\BlockBundle\Templating\Helper\BlockHelper;
  */
 final class BlockContextErrorTest extends KernelTestCase
 {
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        restore_exception_handler();
+    }
+
     public function testStoredBlockWithUnknownTypeDoesNotBreakThePage(): void
     {
         $block = new Block();
