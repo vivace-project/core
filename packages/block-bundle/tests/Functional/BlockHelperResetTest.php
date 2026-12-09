@@ -22,6 +22,12 @@ use Vivace\BlockBundle\Templating\Helper\BlockHelper;
 
 final class BlockHelperResetTest extends KernelTestCase
 {
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        restore_exception_handler();
+    }
+
     public function testTracesAreClearedWhenServicesAreReset(): void
     {
         $container = static::getContainer();

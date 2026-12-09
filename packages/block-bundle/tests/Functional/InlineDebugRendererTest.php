@@ -22,6 +22,12 @@ use Vivace\BlockBundle\Model\Block;
 
 final class InlineDebugRendererTest extends KernelTestCase
 {
+    protected function tearDown(): void
+    {
+        parent::tearDown();
+        restore_exception_handler();
+    }
+
     public function testRendersExceptionDetailsInDebugMode(): void
     {
         static::bootKernel(['debug' => true]);
