@@ -5,6 +5,17 @@ This chapter sets up the admin in your application. At its end, you see an
 empty dashboard; the :doc:`next chapter </getting_started/creating_an_admin>`
 adds the first admin to it.
 
+.. note::
+
+    For a new application, the `Vivace CLI`_ does the steps of this chapter in
+    one command: it creates a Symfony project with the admin, the Doctrine ORM,
+    the AdminLTE theme and a login page. Continue with the
+    :doc:`next chapter </getting_started/creating_an_admin>` then.
+
+    .. code-block:: terminal
+
+        $ vivace new my-admin
+
 Installing the Packages
 -----------------------
 
@@ -135,3 +146,4 @@ first one in the :doc:`next chapter </getting_started/creating_an_admin>`.
 .. _`Databases and the Doctrine ORM`: https://symfony.com/doc/current/doctrine.html
 .. _`Symfony Security`: https://symfony.com/doc/current/security.html
 .. _`Translations`: https://symfony.com/doc/current/translation.html
+.. _`Vivace CLI`: https://docs.vivace-project.org/cli/
