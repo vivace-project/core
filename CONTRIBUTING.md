@@ -28,6 +28,17 @@ Commit messages follow the Symfony convention: the affected package in square br
 
 Breaking changes and new packages need an RFC first, see [GOVERNANCE.md](GOVERNANCE.md).
 
+## Trying a change in an application
+
+To try a change in an application before it is released, link your checkout into the application with the [Vivace CLI](https://docs.vivace-project.org/cli/). The CLI expects this repository in a directory named `core` of your workspace, next to the other Vivace repositories you work on:
+
+```bash
+vivace dev:link admin-bundle --workspace=~/Projects/vivace
+vivace dev:unlink
+```
+
+The application then uses `packages/admin-bundle` of your checkout in place of the release, without a change to its `composer.json` or `composer.lock`, and `dev:unlink` switches back. [The development mode](https://docs.vivace-project.org/cli/stable/development-mode.html) explains the details.
+
 ## File headers
 
 New PHP files start with:
