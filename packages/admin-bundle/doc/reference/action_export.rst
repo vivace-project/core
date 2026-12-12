@@ -22,23 +22,28 @@ Register its bundle to enable the export (see the
 The list then has a "Download" menu with the export formats. Without the
 bundle, the menu is missing.
 
-The bundle provides the formats ``csv``, ``json``, ``xls``, ``xml`` and
-``xlsx``. The ``xlsx`` format needs PhpSpreadsheet:
+The bundle provides the formats ``csv``, ``json``, ``xls`` and ``xml``, and
+the spreadsheet formats ``xlsx`` and ``ods`` with OpenSpout or PhpSpreadsheet
+(``ods`` with PhpSpreadsheet 5.10 or later). OpenSpout exports any number of
+rows with little memory:
 
 .. code-block:: terminal
 
-    $ composer require phpoffice/phpspreadsheet
+    $ composer require openspout/openspout
 
-The option ``vivace_exporter.exporter.default_writers`` chooses the formats
-of all admins. The `exporter`_ documentation describes its options, for
-example the delimiter of CSV files, and how to add your own writers:
+The list offers ``xlsx`` as soon as one of the two libraries is installed,
+and ``ods`` when you add it to the option
+``vivace_exporter.exporter.default_writers``, which chooses the formats of
+all admins. The `exporter`_ documentation describes the options, for example
+the delimiter of CSV files or the library of the spreadsheet formats, and how
+to add your own writers:
 
 .. code-block:: yaml
 
     # config/packages/vivace_exporter.yaml
     vivace_exporter:
         exporter:
-            default_writers: [csv, xlsx]
+            default_writers: [csv, xlsx, ods]
 
 The name of the downloaded file consists of the class name of the model and
 the time, for example ``export_customer_2026_12_06_14_30_00.csv``.
@@ -67,7 +72,8 @@ Choosing the Formats of an Admin
 --------------------------------
 
 To offer other formats in one admin, override ``getExportFormats()`` in the
-admin class. The formats must be ones the exporter provides::
+admin class. The formats must be ones the exporter provides, so ``ods`` must
+be in ``default_writers`` as well::
 
     // src/Admin/CustomerAdmin.php
 
@@ -148,11 +154,56 @@ Exporting Values Entered by Users
 The writers write the values as they are. If users can enter the exported
 values, keep in mind that spreadsheet applications treat a value that starts
 with ``=``, ``+``, ``-`` or ``@`` in a ``csv`` or ``xls`` file as a formula
-when the file is opened (CSV injection). The ``json``, ``xml`` and ``xlsx``
-formats are not affected. If such values can be exported, limit the formats
+when the file is opened (CSV injection). The ``json``, ``xml``, ``xlsx`` and
+``ods`` formats are not affected: their writers store such a value as text. If such values can be exported, limit the formats
 with ``getExportFormats()`` (see above), or neutralize the values, for example
 with a getter in ``configureExportFields()`` that puts a ``'`` in front of
 them.
+
+Large Exports
+-------------
+
+The export streams the rows from the database to the file: the Doctrine ORM
+data source reads the objects one by one and clears the entity manager every
+100 rows. Memory is used elsewhere:
+
+* **The spreadsheet library.** PhpSpreadsheet keeps the whole spreadsheet in
+  memory, about 0.7 KB per cell; OpenSpout only the current row. With both
+  installed, ``xlsx`` uses PhpSpreadsheet unless you choose OpenSpout:
+
+  .. code-block:: yaml
+
+      # config/packages/vivace_exporter.yaml
+      vivace_exporter:
+          writers:
+              xlsx:
+                  engine: openspout
+
+  OpenSpout writes the rows to the temporary directory of the system until
+  the export is finished, about 0.5 KB per row for ``xlsx`` and 1.6 KB for
+  ``ods`` with ten columns. The option ``temporary_directory`` of the writer
+  sets another directory, for example if ``/tmp`` is small or a ``tmpfs``.
+* **The database driver.** ``pdo_mysql`` loads the whole result of a query
+  into memory by default (buffered queries), and so does ``pdo_pgsql``. With
+  MySQL, a connection without buffered queries for the export avoids it.
+* **The development environment.** The profiler and the query log keep every
+  query. Try large exports in the ``prod`` environment.
+
+Two more things limit large exports:
+
+* **Time.** ``xlsx`` and ``ods`` files are zip archives, which are complete
+  only at the end: the browser gets the first byte when the export is
+  finished. The export must end within ``max_execution_time`` of PHP (30
+  seconds by default) and the timeout of a proxy in front of PHP, such as
+  ``fastcgi_read_timeout`` of nginx (60 seconds by default). A ``csv`` export
+  sends each row right away.
+* **Related objects.** After each clear of the entity manager, Doctrine loads
+  the related objects of the export fields again, such as the customer of
+  ``customer.name``, with a query each. A data source of your own (see below)
+  that fetch-joins them makes the export faster. The data source of
+  VivaceAdminORMBundle selects only the objects of the admin, so such a data
+  source creates the ``Vivace\Exporter\Source\DoctrineORMQuerySourceIterator``
+  itself.
 
 Customizing the Query of the Export
 -----------------------------------
