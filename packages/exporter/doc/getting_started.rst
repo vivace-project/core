@@ -60,11 +60,15 @@ Memory
 ------
 
 The handler reads one row from the source and passes it to the writer before
-it reads the next, and most writers write each row right away. Two parts keep
-more in memory:
+it reads the next, and most writers write each row right away. The writers of
+OpenSpout keep only the current row in memory and write the others to a
+temporary file, which ``close()`` copies to the target. Two parts keep more in
+memory:
 
-* the XLSX writer builds the whole spreadsheet in memory and saves it when the
-  export is finished;
+* ``XlsxWriter`` and ``PhpSpreadsheetOdsWriter`` build the whole spreadsheet
+  in memory with PhpSpreadsheet and save it when the export is finished; for
+  large exports, use ``OpenSpoutXlsxWriter`` or ``OpenSpoutOdsWriter`` (see
+  :doc:`/reference/outputs`);
 * the Doctrine ORM source keeps the objects it has read in the entity manager
   until it clears it, every 100 rows by default (see :doc:`/reference/sources`).
 
