@@ -22,8 +22,12 @@ use Symfony\Component\Form\PreloadedExtension;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
 use Twig\Environment;
+use Twig\Loader\ArrayLoader;
+use Twig\Loader\ChainLoader;
 use Twig\Loader\FilesystemLoader;
 use Twig\RuntimeLoader\FactoryRuntimeLoader;
+use Vivace\AdminBundle\Admin\AdminInterface;
+use Vivace\AdminBundle\FieldDescription\FieldDescriptionInterface;
 use Vivace\AdminBundle\Form\Type\ModelAutocompleteType;
 use Vivace\AdminBundle\Model\ModelManagerInterface;
 use Vivace\AdminBundle\Twig\CanonicalizeRuntime;
@@ -82,6 +86,25 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
         static::assertStringContainsString('value: el.id }));', $html);
     }
 
+    public function testCreatingAnObjectAddsItsHiddenInputOnce(): void
+    {
+        $form = $this->factory->create(ModelAutocompleteType::class, null, [
+            'model_manager' => $this->modelManager,
+            'class' => \stdClass::class,
+            'property' => 'name',
+            'multiple' => true,
+        ]);
+        $view = $form->createView();
+        $view->vars['vivace_admin'] = ['field_description' => $this->createFieldDescriptionWithCreateRoute()] + $this->vivaceAdmin;
+
+        $html = $this->cleanHtmlWhitespace($this->renderWidget($view));
+
+        // The object created in the modal is selected with an event for it alone, and the handler of that event adds
+        // its hidden input; adding one more after the event gave every created object two.
+        static::assertSame(1, substr_count($html, "append($('<input>', { type: 'hidden'"));
+        static::assertStringContainsString('data: { id: String(xhr.responseJSON.objectId), text: item.text, element: item }', $html);
+    }
+
     protected function getEnvironment(): Environment
     {
         $environment = parent::getEnvironment();
@@ -89,6 +112,14 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
         $loader = $environment->getLoader();
         static::assertInstanceOf(FilesystemLoader::class, $loader);
         $loader->addPath(\sprintf('%s/../../../src/Resources/views', __DIR__), 'VivaceAdmin');
+        // The modal of the add button is not relevant here and needs a lot of unrelated Twig functions.
+        $environment->setLoader(new ChainLoader([
+            new ArrayLoader([
+                '@VivaceAdmin/CRUD/Association/edit_modal.html.twig' => '',
+                '@VivaceAdmin/CRUD/Association/edit_many_script.html.twig' => '',
+            ]),
+            $loader,
+        ]));
 
         $requestStack = new RequestStack();
         $requestStack->push(new Request());
@@ -109,5 +140,21 @@ final class FormModelAutocompleteWidgetTest extends BaseWidgetTestCase
         return [
             new PreloadedExtension([new ModelAutocompleteType()], []),
         ];
+    }
+
+    private function createFieldDescriptionWithCreateRoute(): FieldDescriptionInterface
+    {
+        $associationAdmin = static::createStub(AdminInterface::class);
+        $associationAdmin->method('hasRoute')->willReturn(true);
+        $associationAdmin->method('hasAccess')->willReturn(true);
+        $associationAdmin->method('isGranted')->willReturn(true);
+        $associationAdmin->method('generateUrl')->willReturn('/create');
+
+        $fieldDescription = static::createStub(FieldDescriptionInterface::class);
+        $fieldDescription->method('hasAssociationAdmin')->willReturn(true);
+        $fieldDescription->method('getAssociationAdmin')->willReturn($associationAdmin);
+        $fieldDescription->method('getOption')->willReturnArgument(1);
+
+        return $fieldDescription;
     }
 }
