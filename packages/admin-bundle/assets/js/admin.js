@@ -273,7 +273,11 @@ const Admin = {
   switch_inline_form_errors(subject) {
     Admin.log('[core|switch_inline_form_errors] switch_inline_form_errors', subject);
 
-    const row = subject.closest('.vivace-ba-field-inline-table');
+    // the row of the checkbox; the whole field only in a template without table rows
+    let row = subject.closest('tr');
+    if (row.length === 0) {
+      row = subject.closest('.vivace-ba-field-inline-table');
+    }
     const errors = row.find('.vivace-ba-field-error-messages');
     if (subject.is(':checked')) {
       row.find('[required]').removeAttr('required').attr('data-required', 'required');
