@@ -220,7 +220,7 @@
       </trans-unit>
       <trans-unit id="message_batch_confirmation">
         <source>message_batch_confirmation</source>
-        <target>Bu işlemi onaylıyor musunuz?|Bu işlemi %count% kayıt için onaylıyor musunuz?</target>
+        <target>Bu işlemi %count% kayıt için onaylıyor musunuz?</target>
       </trans-unit>
       <trans-unit id="message_batch_all_confirmation">
         <source>message_batch_all_confirmation</source>
@@ -352,7 +352,7 @@
       </trans-unit>
       <trans-unit id="list_results_count">
         <source>list_results_count</source>
-        <target>1 sonuç|%count% sonuç</target>
+        <target>%count% sonuç</target>
       </trans-unit>
       <trans-unit id="label_export_download">
         <source>label_export_download</source>
