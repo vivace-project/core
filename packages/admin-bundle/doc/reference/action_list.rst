@@ -528,6 +528,14 @@ the column, the ``field_description`` and the ``admin``:
 Extending ``base_list_field`` keeps the table cell, the link of identifier
 columns and the inline editing of editable columns.
 
+The inline editor reads its settings from the data attributes of the
+``field_span_attributes`` block, for example the choices from
+``data-source``. If your template sets such an attribute to a list or an
+object, encode it as JSON with Twig's ``json_encode`` filter, as the
+templates of the bundle do. The editor only parses JSON and takes any other
+value, such as a JavaScript literal like ``[{value: 0, text: 'no'}]``, as
+plain text, so a select would offer no choices.
+
 Customizing the Query
 ---------------------
 
@@ -583,6 +591,15 @@ size the list starts with. All keys are optional::
 
 Users then sort by a column with a click on its header and pick the page
 size below the list (10, 25, 50, 100, 250 or the size you configured).
+
+The column to sort by comes with the request, as the parameter
+``filter[_sort_by]`` of the list URL, or from the persisted filters. The list
+only accepts a column of the list or the default sort field from
+``configureDefaultSortValues()``; for any other field it ignores the
+parameter and sorts by the default field, because the order of the rows would
+reveal the values of a field the list does not show. To sort by such a field,
+for example in a link of your own, add it to the list, or set the sort field
+in ``configureFilterParameters()`` of the admin, which is not limited.
 
 The list sorts by one column at a time. With Doctrine ORM, the orderings you
 add in ``configureQuery()`` follow the column the user sorts by, and the
@@ -882,9 +899,10 @@ Selecting a Range of Rows
 
 .. tip::
 
-    To select several rows for a batch action, check the box of the first
-    row, then hold Shift and check the box of a row further down: the rows
-    in between are checked as well.
+    To select several rows for a batch action, check the box of one row,
+    then hold Shift and check the box of another row, above or below it: the
+    rows in between are checked as well. Unchecking with Shift unchecks the
+    rows in between.
 
 .. _`Symfony data transformer`: https://symfony.com/doc/current/form/data_transformers.html
 .. _`vivace-project/admin-orm-bundle`: https://github.com/vivace-project/admin-orm-bundle

@@ -581,14 +581,18 @@ When a row was added with ``edit: inline``, the jQuery event
 .. tip::
 
     In a table, check or uncheck a range of checkboxes (for example the
-    delete checkboxes) by clicking the first one and then the last one with
-    the Shift key pressed.
+    delete checkboxes) by clicking one of them and then another one, above or
+    below it, with the Shift key pressed.
 
 .. caution::
 
-    With the role security handler, users need the ``CREATE`` permission in
-    the admin of the related model to add rows, and the ``DELETE`` permission
-    to delete them. See :doc:`/reference/security`.
+    Users need the ``CREATE`` permission in the admin of the related model to
+    add rows, and the ``DELETE`` permission on the object of a row to delete
+    it; without them, the add button and the delete checkbox are missing.
+    Both permissions are also checked when the form is submitted, so a
+    request that adds or removes rows without them is denied. The ``EDIT``
+    permission of the related admin is not checked for the existing rows.
+    See :doc:`/reference/security`.
 
 CollectionType for Other Collections
 ------------------------------------

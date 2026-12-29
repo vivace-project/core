@@ -396,6 +396,26 @@ Objects created outside the admin, for example in a command or an import,
 have no ACL. Create it with ``vivace:admin:generate-object-acl``, or in your
 code with the ``createObjectSecurity()`` method of the admin.
 
+The same goes for deleting: the admin deletes the ACL of an object it
+deletes, but an object deleted elsewhere keeps its ACL. A new object that
+later gets the same identifier inherits its entries, including the old
+owner. So when your code deletes objects outside the admin, delete their ACL
+as well, with the ``deleteAcl()`` method of the ACL security handler (the
+service ``vivace.admin.security.handler.acl``). Build the object identity
+before you delete the object, because Doctrine resets a generated identifier
+once the object is deleted::
+
+    // src/Catalog/ProductRemover.php
+    use Symfony\Component\Security\Acl\Domain\ObjectIdentity;
+
+    // ...
+    $objectIdentity = ObjectIdentity::fromDomainObject($product);
+
+    $this->entityManager->remove($product);
+    $this->entityManager->flush();
+
+    $this->aclSecurityHandler->deleteAcl($objectIdentity);
+
 The list shows all objects of an admin; the access control lists apply to the
 actions on single objects. To show a user only some objects, restrict the
 query of the list in the ``configureQuery()`` method of the admin.

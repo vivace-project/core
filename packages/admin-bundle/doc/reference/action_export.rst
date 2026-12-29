@@ -155,10 +155,10 @@ The writers write the values as they are. If users can enter the exported
 values, keep in mind that spreadsheet applications treat a value that starts
 with ``=``, ``+``, ``-`` or ``@`` in a ``csv`` or ``xls`` file as a formula
 when the file is opened (CSV injection). The ``json``, ``xml``, ``xlsx`` and
-``ods`` formats are not affected: their writers store such a value as text. If such values can be exported, limit the formats
-with ``getExportFormats()`` (see above), or neutralize the values, for example
-with a getter in ``configureExportFields()`` that puts a ``'`` in front of
-them.
+``ods`` formats are not affected: their writers store such a value as text.
+If such values can be exported, limit the formats with ``getExportFormats()``
+(see above), or neutralize the values, for example with a getter in
+``configureExportFields()`` that puts a ``'`` in front of them.
 
 Large Exports
 -------------

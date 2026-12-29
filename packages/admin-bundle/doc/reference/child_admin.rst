@@ -7,10 +7,15 @@ to a playlist. If you declare the ``VideoAdmin`` as a child of the
 ``PlaylistAdmin``, the admin creates routes like
 ``/app/playlist/{id}/video/list`` for the videos of one playlist, and:
 
-* the list shows only the videos of that playlist;
+* the list, the export and the batch actions include only the videos of that
+  playlist;
 * a new video belongs to the playlist;
 * the edit, show and delete pages refuse a video that does not belong to the
   playlist in the URL.
+
+If the playlist in the URL does not exist, the pages of the child admin answer
+with "404 Not Found", and so do the pages of a video that belongs to another
+playlist.
 
 Declaring a Child Admin
 -----------------------
@@ -39,8 +44,10 @@ The property can also be a path through other objects, like
 ``playlist.channel``, if the child model refers to the parent model only
 indirectly. The association can be a many-to-one or a many-to-many
 association. If you leave out the second argument, the admin still creates the
-routes of the child admin, but it neither filters the list nor sets the parent
-on new objects.
+routes of the child admin, but it does not filter the list, the export or the
+batch actions, does not set the parent on new objects and does not check
+whether an object belongs to the parent in the URL; it only checks that the
+parent exists.
 
 ``show_in_dashboard: false`` keeps the child admin out of the menu and the
 dashboard: its pages only make sense for one playlist.
@@ -171,3 +178,30 @@ You can nest admins as deep as you need. To add comments to the videos, add a
 ``CommentAdmin`` as a child of the ``VideoAdmin`` in the same way. The id of
 the playlist is then the route parameter ``id``, the id of the video
 ``childId`` and the id of the comment ``childChildId``.
+
+The checks apply to every level of the URL: the pages of a comment answer with
+"404 Not Found" if the comment does not belong to the video or the video does
+not belong to the playlist. The list and the create page of the comments, and
+their export and batch actions, check the video and the playlist in the same
+way.
+
+Actions of Your Own
+-------------------
+
+The checks are part of the actions of the CRUD controller. In an action of
+your own in the controller of a child admin (see
+:doc:`/cookbook/recipe_custom_action`), call ``assertObjectExists()``, which
+answers with "404 Not Found" if an object in the URL does not exist, and
+``checkParentChildAssociation()``, which does the same if the object does not
+belong to its parents::
+
+    // src/Controller/VideoAdminController.php
+    public function publishAction(Request $request): Response
+    {
+        $video = $this->assertObjectExists($request, true);
+        \assert($video instanceof Video);
+        $this->checkParentChildAssociation($request, $video);
+        $this->admin->checkAccess('publish', $video);
+
+        // ...
+    }
