@@ -262,7 +262,8 @@ const Admin = {
       Admin.switch_inline_form_errors(jQuery(element));
     });
 
-    jQuery(subject).on('change', deleteCheckboxSelector, (event) => {
+    // iCheck changes the checkbox without a change event, only with its own events
+    jQuery(subject).on('ifChanged change', deleteCheckboxSelector, (event) => {
       Admin.switch_inline_form_errors(jQuery(event.target));
     });
   },
