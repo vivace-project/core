@@ -58,6 +58,13 @@ jobs:
           composer config minimum-stability dev
           composer config prefer-stable true
 
+      # Composer installs no version of OpenSpout on PHP 8.2: all of them have a security
+      # advisory. The exporter is tested there without it, like an application on PHP 8.2,
+      # and the tests of its OpenSpout writers are skipped.
+      - name: Leave out OpenSpout on PHP 8.2
+        if: matrix.setup.php == '8.2' && matrix.package == 'exporter'
+        run: composer remove --dev --no-update --no-interaction openspout/openspout
+
       - name: Install dependencies
         env:
           COMPOSER_ROOT_VERSION: 1.x-dev
