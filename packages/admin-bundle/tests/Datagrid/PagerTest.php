@@ -36,9 +36,6 @@ final class PagerTest extends TestCase
     {
         self::$countResults = 0;
 
-        /*
-         * @phpstan-ignore assign.propertyType
-         */
         $this->pager = new class extends Pager {
             private int $count = 0;
 
