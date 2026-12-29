@@ -15,8 +15,21 @@ The default strategy uses the filter ``debug_only`` and the renderer
 production, the block stays empty and the rest of the page is rendered.
 
 The strategy covers the rendering of a block (the methods ``load()`` and
-``execute()`` of its block service). Errors before that, such as a block type
-that does not exist or an invalid setting passed in Twig, are thrown directly.
+``execute()`` of its block service). The bundle also logs the following
+errors and hands them to the strategy:
+
+* a block that is rendered inside itself, directly or through its children,
+  and a block nested more than 50 levels deep: the bundle does not render
+  such a block and passes a ``RuntimeException`` instead, so that the
+  structure cannot take the PHP process down;
+* for a block object, such as a block your application stores, the errors
+  while its settings are resolved, for example when the block service of its
+  type no longer exists.
+
+For a block given as an array in a template, errors before the rendering,
+such as a block type that does not exist or an invalid setting passed in
+Twig, are thrown directly: a developer wrote that template and should see
+them.
 
 Filters
 -------
@@ -40,21 +53,20 @@ Renderers
 The bundle has three renderers:
 
 * ``inline``: renders ``@VivaceBlock/Block/block_exception.html.twig`` in
-  place of the block, with the name of the block and the message of the
-  exception. `VivaceAdminlteThemeBundle`_ replaces this template with an alert
+  place of the block, with the name of the block and, in debug mode only, the
+  message of the exception. Outside debug mode, it shows "An error occurred
+  while rendering this block." instead, because exception messages often
+  contain internal details such as SQL errors or file paths. The template gets
+  the variables ``block``, ``exception`` and ``debug`` (whether the
+  application runs in debug mode), so a template of your own can decide what
+  to show. `VivaceAdminlteThemeBundle`_ replaces this template with an alert
   of AdminLTE 4;
 * ``inline_debug``: renders ``@VivaceBlock/Block/block_exception_debug.html.twig``
-  in place of the block, in debug mode only; outside debug mode, the block
-  stays empty;
+  in place of the block, with the class, the message and the stack trace of
+  the exception, in debug mode only; outside debug mode, the block stays
+  empty;
 * ``throw``: throws the exception on, so that Symfony handles it (the
   default).
-
-.. caution::
-
-    In this version, the template of ``inline_debug`` includes
-    ``@Twig/Exception/exception.html.twig``, which TwigBundle no longer
-    provides. Rendering it fails with a Twig error, so use ``throw`` or
-    ``inline`` to see exceptions while developing.
 
 Choosing the Filter and the Renderer
 ------------------------------------

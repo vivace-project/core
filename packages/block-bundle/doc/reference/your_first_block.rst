@@ -74,8 +74,9 @@ The settings of the example are:
   setting; ``$blockContext->getTemplate()`` returns it.
 
 The block context holds the block and its resolved settings: the defaults of
-``configureSettings()``, overridden by the settings of the block and by the
-settings passed in Twig.
+``configureSettings()``, overridden by the default settings of the
+:doc:`configuration </reference/configuration>`, by the settings of the block
+and by the settings passed in Twig.
 
 The Template
 ------------
