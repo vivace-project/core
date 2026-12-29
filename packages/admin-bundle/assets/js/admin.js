@@ -262,7 +262,8 @@ const Admin = {
       Admin.switch_inline_form_errors(jQuery(element));
     });
 
-    jQuery(subject).on('change', deleteCheckboxSelector, (event) => {
+    // iCheck changes the checkbox without a change event, only with its own events
+    jQuery(subject).on('ifChanged change', deleteCheckboxSelector, (event) => {
       Admin.switch_inline_form_errors(jQuery(event.target));
     });
   },
@@ -273,7 +274,11 @@ const Admin = {
   switch_inline_form_errors(subject) {
     Admin.log('[core|switch_inline_form_errors] switch_inline_form_errors', subject);
 
-    const row = subject.closest('.vivace-ba-field-inline-table');
+    // the row of the checkbox; the whole field only in a template without table rows
+    let row = subject.closest('tr');
+    if (row.length === 0) {
+      row = subject.closest('.vivace-ba-field-inline-table');
+    }
     const errors = row.find('.vivace-ba-field-error-messages');
     if (subject.is(':checked')) {
       row.find('[required]').removeAttr('required').attr('data-required', 'required');
@@ -327,14 +332,14 @@ const Admin = {
           '[setup_sortable_select2] error: sortable requires all option labels to be unique'
         );
       }
-      idLookupTable[data[i].label] = data[i].data;
+      idLookupTable[data[i].label] = data[i].value;
 
       const item = {
-        id: data[i].data,
+        id: data[i].value,
         text: data[i].label,
       };
 
-      const selectedIndex = selectedIds.indexOf(data[i].data);
+      const selectedIndex = selectedIds.indexOf(data[i].value);
       if (selectedIndex !== -1) {
         selectedItems[selectedIndex] = item;
       } else {

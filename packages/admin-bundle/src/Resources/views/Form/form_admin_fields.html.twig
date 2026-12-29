@@ -547,7 +547,7 @@ Originally part of the Sonata Project package.
 
             {% block vivace_type_model_autocomplete_select2_options_js %}{% endblock %}
 
-            Admin.setup_sortable_select2(jQuery('#{{ id }}'), {{ form.vars.choices|json_encode|raw }}, options);
+            Admin.setup_sortable_select2(jQuery('#{{ id }}'), {{ sortable_choices|json_encode|raw }}, options);
         });
     </script>
 {% endblock %}

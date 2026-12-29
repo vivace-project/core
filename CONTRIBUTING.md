@@ -28,6 +28,21 @@ Commit messages follow the Symfony convention: the affected package in square br
 
 Breaking changes and new packages need an RFC first, see [GOVERNANCE.md](GOVERNANCE.md).
 
+## Fixes from Sonata
+
+The core packages started as a fork of six Sonata packages and still share much of their code. A fix made for Sonata can be taken over in a pull request here, like any other change: adapt it to the names of Vivace and to the code as it is now, add a test where one can reach the change, and follow the commit convention above. When the commit takes over code from a Sonata pull request, its body says so and names the author. In any case, a trailer at the end of the message names the pull request, together with the merged commit once there is one:
+
+```text
+[AdminBundle] Fix association modal links firing once per opening
+
+<why the change is needed>
+
+Taken from sonata-project/SonataAdminBundle#8442 by <author>.
+
+Sonata-PR: https://github.com/sonata-project/SonataAdminBundle/pull/8442
+Sonata-Commit: sonata-project/SonataAdminBundle@<sha>
+```
+
 ## Trying a change in an application
 
 To try a change in an application before it is released, link your checkout into the application with the [Vivace CLI](https://docs.vivace-project.org/cli/). The CLI expects this repository in a directory named `core` of your workspace, next to the other Vivace repositories you work on:
