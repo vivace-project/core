@@ -45,10 +45,13 @@ Render a block object:
     {{ vivace_block_render(block) }}
 
 A type that no block service has is an error, and so is a setting in the
-arguments that the block service does not define. A block object whose stored
+arguments that the block service does not define. For a block given as an
+array, the error is thrown; for a block object, the bundle logs it and hands
+it to the :doc:`exception strategy </reference/exceptions>`, so that a broken
+stored block does not take the whole page down. A block object whose stored
 settings don't fit its block service is still rendered: the bundle logs an
-error and uses the defaults of the block service instead of the stored
-settings (it keeps a stored ``template``).
+error and uses the defaults instead of the stored settings (it keeps a stored
+``template``).
 
 vivace_block_render_event()
 ---------------------------

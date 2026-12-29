@@ -28,20 +28,8 @@ Configuration
             enabled: '%kernel.debug%'
             template: '@VivaceBlock/Profiler/block.html.twig'
 
-``enabled`` set to ``false`` removes the panel. ``template`` is the template
-of the toolbar item and the panel.
-
-.. note::
-
-    In this version, the default ``'%kernel.debug%'`` is not resolved, so the
-    panel is registered in every environment unless you set ``enabled``
-    yourself. It only appears where the Symfony profiler runs. To register it
-    only in debug mode, set the value in your configuration, where Symfony
-    resolves the parameter:
-
-    .. code-block:: yaml
-
-        # config/packages/vivace_block.yaml
-        vivace_block:
-            profiler:
-                enabled: '%kernel.debug%'
+``enabled`` decides whether the bundle registers the panel. The default
+``'%kernel.debug%'`` registers it in debug mode only; ``false`` removes it, and
+``true`` registers it in every environment. The panel only appears where the
+Symfony profiler runs. ``template`` is the template of the toolbar item and
+the panel.

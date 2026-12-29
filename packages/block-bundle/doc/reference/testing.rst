@@ -6,7 +6,8 @@ tests of block services. It prepares a mocked Twig environment
 (``$this->twig``) and a block context manager, and has two helpers:
 
 * ``getBlockContext()`` resolves the settings of a block service, as the bundle
-  does for a block without settings of its own, and returns the block context;
+  does for a block without settings of its own and without default settings in
+  the configuration, and returns the block context;
 * ``assertSettings()`` compares the settings of a block context with the
   expected ones. It adds the setting ``attr``, which every block has.
 

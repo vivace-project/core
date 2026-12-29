@@ -42,11 +42,13 @@ VivaceBlockBundle requires the following:
 
 * PHP 8.2 or higher;
 * Symfony 7.4, or Symfony 8.1 or higher;
-* Twig 3.
+* Twig 3.27 or higher.
 
 Composer installs `Vivace Form Extensions`_ with it, for the forms of editable
 blocks. The menu block needs `KnpMenuBundle`_ 3.x (``knplabs/knp-menu-bundle``);
-without it, the bundle registers no menu block.
+without it, the bundle registers no menu block. The RSS block limits its
+downloads completely only with the PHP extension ``curl``, see
+:doc:`Provided Blocks </reference/provided_blocks>`.
 
 Installation
 ------------

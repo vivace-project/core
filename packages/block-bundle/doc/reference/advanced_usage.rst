@@ -15,13 +15,17 @@ When a template calls ``vivace_block_render()``, the bundle:
    ``execute()`` method with the context;
 #. returns the content of the ``Response`` that ``execute()`` returned. If the
    block service throws an exception, the
-   :doc:`exception strategy </reference/exceptions>` decides what happens.
+   :doc:`exception strategy </reference/exceptions>` decides what happens. It
+   also handles the errors of the first step for a block object, and a block
+   that is rendered inside itself.
 
 ``execute()`` works like a small controller: it can use any service it gets
 injected, and it renders a template. ``load()`` runs before it; override it in
 a block service to prepare the block, for example to load data the block
 refers to. ``BlockServiceInterface`` also has ``getCacheKeys()``, which
 ``AbstractBlockService`` implements; the bundle itself does not call it.
+
+.. _block-settings:
 
 How Settings Are Resolved
 -------------------------
@@ -30,10 +34,10 @@ The settings of a block come from several places. In ascending order of
 precedence:
 
 #. the settings every block has: ``attr`` (an empty array) and ``template``;
+#. the defaults of the block service (``configureSettings()``);
 #. the default settings of the configuration, for the block type
    (``vivace_block.blocks``) and the block class
-   (``vivace_block.blocks_by_class``);
-#. the defaults of the block service (``configureSettings()``);
+   (``vivace_block.blocks_by_class``, which wins over the type);
 #. the settings of the block: those stored in a block object, or the key
    ``settings`` of the array passed to ``vivace_block_render()``;
 #. the settings passed as second argument of ``vivace_block_render()``.

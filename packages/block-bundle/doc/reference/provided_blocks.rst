@@ -50,6 +50,24 @@ Without a template, it renders ``@VivaceBlock/Block/block_template.html.twig``,
 a short help text. The template block is handy while a page is still static,
 see :doc:`Rapid Prototyping </cookbook/rapid_prototyping>`.
 
+The edit form of the template block has a text field for the template, so
+whoever edits a stored block can choose any template that Twig finds. To
+limit the choice, list the templates in the configuration, each with the name
+that the form shows:
+
+.. code-block:: yaml
+
+    # config/packages/vivace_block.yaml
+    vivace_block:
+        blocks:
+            vivace.block.service.template:
+                templates:
+                    - { name: 'Opening hours', template: 'block/opening_hours.html.twig' }
+                    - { name: 'Contact', template: 'block/contact.html.twig' }
+
+The edit form then offers only these templates, and the validation of the
+block rejects any other. The list does not apply to templates passed in Twig.
+
 RSS Block
 ---------
 
@@ -66,7 +84,10 @@ with their title, link and description:
 
 Settings:
 
-* ``url`` (default: ``false``): the URL of the feed;
+* ``url`` (default: ``false``): the URL of the feed. The block only fetches
+  URLs that start with ``http://`` or ``https://`` followed by a host and
+  treats any other value like an empty URL; the validation of the block
+  rejects such a value in the edit form;
 * ``title`` (default: ``null``): the title above the items, translated in
   ``translation_domain`` if you set one;
 * ``translation_domain`` (default: ``null``);
@@ -75,10 +96,38 @@ Settings:
 * ``class`` (default: ``null``): CSS classes for the box;
 * ``template`` (default: ``@VivaceBlock/Block/block_core_rss.html.twig``).
 
-The block downloads the feed each time it is rendered, while the page waits,
-and gives up after two seconds without an answer. If the download fails, the
-block shows "No feeds available.". On pages with many visitors, write a block
-of your own that caches the feed.
+A feed is content of a third party, so the template does not render it as
+HTML: it removes the tags from the description of an item and escapes it like
+any other value, and it links the title only when the link of the item starts
+with ``http://`` or ``https://``; otherwise, it shows the title without a
+link. The formatting of the feed is lost. To show the HTML of a feed you
+trust, override the template and pass the description through the
+``sanitize_html`` filter of Symfony's `HTML Sanitizer`_.
+
+The block downloads the feed each time it is rendered, while the page waits.
+It uses the ``http_client`` service of the application if there is one, and a
+client of its own otherwise, and limits the download:
+
+* at most 5 seconds for the whole request, including the connection, the
+  redirects and the response, and at most 2 seconds without data;
+* at most 2 MB of feed; for a compressed response, the size after
+  decompression counts;
+* at most 5 redirects, and only to ``http`` and ``https`` URLs.
+
+The limits are not settings, so that whoever edits a block cannot raise them;
+``Vivace\BlockBundle\Block\Service\RssBlockService`` takes them as the
+constructor arguments ``$maxFeedSize`` (in bytes) and ``$maxFetchDuration``
+(in seconds).
+
+With the PHP extension ``curl``, the 5 seconds include the DNS lookup, and the
+client refuses oversized response headers. Without it, Symfony's HttpClient
+falls back to the HTTP stream wrapper of PHP, which does not limit slow or
+very large response headers, so install ``curl`` on servers that render the
+block.
+
+If the download fails, reaches one of the limits or ends with a status code of
+300 or higher, the block shows "No feeds available.". On pages with many
+visitors, write a block of your own that caches the feed.
 
 The template of the bundle uses the markup of Bootstrap 3 (a panel). With
 `VivaceAdminlteThemeBundle`_, the block is an AdminLTE 4 card instead.
@@ -154,5 +203,6 @@ the latest revisions of EntityAudit (``vivace.admin_orm.block.audit``). Their
 documentation describes them. See `Vivace Core`_.
 
 .. _`VivaceAdminlteThemeBundle`: https://github.com/vivace-project/adminlte-theme-bundle
+.. _`HTML Sanitizer`: https://symfony.com/doc/current/html_sanitizer.html
 .. _`KnpMenuBundle`: https://github.com/KnpLabs/KnpMenuBundle
 .. _`Vivace Core`: https://github.com/vivace-project/core

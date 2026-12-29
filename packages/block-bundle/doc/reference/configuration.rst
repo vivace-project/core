@@ -63,8 +63,20 @@ repeat the tag for several contexts:
                 - { name: vivace.block, context: sidebar }
                 - { name: vivace.block, context: dashboard }
 
-A block service whose tags name no context gets the contexts of
-``default_contexts``:
+For a block service whose tags name no context, such as the blocks of this
+bundle and of the Vivace admin, set its contexts in the configuration under
+``blocks``:
+
+.. code-block:: yaml
+
+    # config/packages/vivace_block.yaml
+    vivace_block:
+        blocks:
+            vivace.block.service.rss:
+                contexts: [dashboard]
+
+A block service whose tags name no context and that has no contexts in the
+configuration gets the contexts of ``default_contexts``:
 
 .. code-block:: yaml
 
@@ -72,19 +84,21 @@ A block service whose tags name no context gets the contexts of
     vivace_block:
         default_contexts: [sidebar]
 
-.. caution::
-
-    The configuration also accepts ``contexts`` for each block under
-    ``blocks``, but in this version, it has no effect: the contexts of a block
-    service come only from its tags and from ``default_contexts``.
+The contexts of the tags win: for a block service whose tags name a context,
+the contexts in the configuration have no effect. An empty list of
+``contexts`` counts as none, so the block service gets ``default_contexts``.
+To take a block out of the choices of a form, give it contexts that the form
+does not use.
 
 Default Settings
 ----------------
 
 The settings of a block have defaults, which its block service defines. The
-configuration adds default settings for a block type (``blocks``) or for a
-block class (``blocks_by_class``, the class of the block model such as
-``Vivace\BlockBundle\Model\Block``):
+configuration overrides them for a block type (``blocks``) or for a block
+class (``blocks_by_class``, the class of the block model such as
+``Vivace\BlockBundle\Model\Block``). It can also add settings that the block
+service does not define itself, like ``css_class`` below, which the template
+of the block can use:
 
 .. code-block:: yaml
 
@@ -93,6 +107,7 @@ block class (``blocks_by_class``, the class of the block model such as
         blocks:
             app.block.latest_posts:
                 settings:
+                    limit: 3
                     css_class: 'sidebar-box'
         blocks_by_class:
             App\Entity\Block:
@@ -100,16 +115,9 @@ block class (``blocks_by_class``, the class of the block model such as
                     css_class: 'cms-box'
 
 The values must be scalars. When both apply to a block, the settings of its
-class win over the settings of its type.
-
-.. note::
-
-    In this version, these settings come before the defaults of the block
-    service, which overwrite them. They are useful for settings that the block
-    service does not define itself, like ``css_class`` above, which the
-    template of the block can use. To change a setting that the block service
-    defines, pass it when you render the block: settings passed in Twig and
-    settings stored in a block win over all defaults.
+class win over the settings of its type. Settings passed when you render the
+block and settings stored in a block win over all defaults, see
+:ref:`How Settings Are Resolved <block-settings>`.
 
 Templates of All Blocks
 -----------------------
@@ -181,14 +189,18 @@ Full Configuration
         # configuration per block type
         blocks:
             app.block.latest_posts:
-                # see the caution in "Contexts"
+                # the contexts of a block service whose tags name none, see
+                # "Contexts"
                 contexts: []
                 # templates to offer for the block, as name and template; the
-                # bundle keeps them for applications, it doesn't use them itself
+                # template block (vivace.block.service.template) offers them
+                # in its edit form, the other blocks of the bundle don't use
+                # them
                 templates:
                     - { name: 'Simple', template: 'block/latest_posts_simple.html.twig' }
                     - { name: 'Big', template: 'block/latest_posts_big.html.twig' }
-                # default settings
+                # default settings, which override the defaults of the block
+                # service
                 settings: {}
                 # see the exception strategy page
                 exception:
