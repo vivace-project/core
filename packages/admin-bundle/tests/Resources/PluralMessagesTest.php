@@ -68,7 +68,7 @@ final class PluralMessagesTest extends TestCase
     /**
      * The end of forms that only the plural rule of the language gives, where the messages had them wrong.
      *
-     * @return iterable<string, array{string, string, int, string}>
+     * @return iterable<string, array{string, string, int, non-empty-string}>
      */
     public static function provideTheFormOfACountCases(): iterable
     {
@@ -88,6 +88,9 @@ final class PluralMessagesTest extends TestCase
         yield 'uk, 21 selected' => ['uk', 'message_batch_confirmation', 21, 'для 21 обраного елемента?'];
     }
 
+    /**
+     * @param non-empty-string $form
+     */
     #[DataProvider('provideTheFormOfACountCases')]
     public function testTheFormOfACount(string $locale, string $message, int $count, string $form): void
     {
