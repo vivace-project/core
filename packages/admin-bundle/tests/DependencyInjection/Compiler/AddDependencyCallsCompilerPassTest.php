@@ -326,6 +326,33 @@ final class AddDependencyCallsCompilerPassTest extends AbstractCompilerPassTestC
         static::assertArrayNotHasKey('icon', $items[2]);
     }
 
+    public function testProcessItemIconFromTheTagForAnAdminListedInTheConfiguration(): void
+    {
+        $this->setUpContainer();
+        $this->addAdminTagAttributes('vivace_post_admin', ['item_icon' => 'fas fa-pen']);
+        $this->addAdminTagAttributes('vivace_article_admin', ['item_icon' => 'fas fa-newspaper']);
+
+        $this->extension->load([self::SECURITY_CONFIG, [
+            'dashboard' => [
+                'groups' => [
+                    'vivace_group_one' => [
+                        'items' => [
+                            'vivace_post_admin',
+                            ['admin' => 'vivace_article_admin', 'icon' => 'fas fa-file'],
+                            'vivace_news_admin',
+                        ],
+                    ],
+                ],
+            ],
+        ]], $this->container);
+        $this->compile();
+
+        $items = $this->getAdminGroups()['vivace_group_one']['items'];
+        static::assertSame('fas fa-pen', $items[0]['icon'], 'the item_icon of the tag');
+        static::assertSame('fas fa-file', $items[1]['icon'], 'the icon of the item wins over the tag');
+        static::assertArrayNotHasKey('icon', $items[2], 'no item_icon in the tag');
+    }
+
     public function testProcessGroupNameAsParameter(): void
     {
         $config = [

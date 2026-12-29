@@ -56,6 +56,8 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
 
         $parameterBag = $container->getParameterBag();
         $groupDefaults = $admins = $adminServices = $classes = [];
+        // The item_icon of each admin, also for the items that the configuration of a group lists.
+        $itemIcons = [];
 
         $pool = $container->getDefinition('vivace.admin.pool');
         $defaultController = $container->getParameter('vivace.admin.configuration.default_controller');
@@ -154,6 +156,10 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                     $classes[$modelClass][] = $code;
                 }
 
+                if (isset($attributes['item_icon'])) {
+                    $itemIcons[$code] = $attributes['item_icon'];
+                }
+
                 $showInDashboard = (bool) (isset($attributes['show_in_dashboard']) ? $parameterBag->resolveValue($attributes['show_in_dashboard']) : true);
                 if (!$showInDashboard) {
                     continue;
@@ -245,6 +251,16 @@ final class AddDependencyCallsCompilerPass implements CompilerPassInterface
                     $groups[$resolvedGroupName]['items'] = $groupDefaults[$resolvedGroupName]['items'];
                 } else {
                     $sortAdminsByPriority = false;
+
+                    // An admin that the configuration lists keeps the item_icon of its tag, unless the item names an
+                    // icon of its own.
+                    foreach ($group['items'] as $key => $item) {
+                        $admin = $item['admin'] ?? '';
+                        if ('' !== $admin && !isset($item['icon']) && isset($itemIcons[$admin])) {
+                            // the items are those of the configuration, under the name of the group as it is written there
+                            $groups[$groupName]['items'][$key]['icon'] = $itemIcons[$admin];
+                        }
+                    }
                 }
 
                 if (!isset($group['label']) || '' === $group['label']) {

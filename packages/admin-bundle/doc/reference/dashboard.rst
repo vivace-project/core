@@ -184,7 +184,9 @@ tags of its admins applies:
     The admins of the group, by their code, in this order. Without
     ``items``, the group contains the admins whose tag names it, ordered by
     their ``priority``. With ``items``, it contains only the listed admins,
-    whatever their tag says.
+    whatever their tag says. A listed admin keeps the ``item_icon`` of its
+    tag in the menu; to give it another icon, write the item as
+    ``{ admin: admin.order, icon: 'fas fa-receipt' }``.
 
 ``roles``
     Only users with one of these roles see the group, on the dashboard and in
