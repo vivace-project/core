@@ -20,11 +20,14 @@ use Vivace\AdminORMBundle\Tests\App\Admin\AuthorAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\AuthorWithSimplePagerAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\BookAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\BookWithAuthorAutocompleteAdmin;
+use Vivace\AdminORMBundle\Tests\App\Admin\BookWithDefaultCategoriesAsCheckboxesAdmin;
+use Vivace\AdminORMBundle\Tests\App\Admin\BookWithDefaultCategoriesAsSelectAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\CarAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\CategoryAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\ChildAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\ItemAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\MotherAdmin;
+use Vivace\AdminORMBundle\Tests\App\Admin\MotherWithWidgetsAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\SubAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\UlidChildEntityAdmin;
 use Vivace\AdminORMBundle\Tests\App\Admin\UuidEntityAdmin;
@@ -66,6 +69,20 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'manager_type' => 'orm',
                 'model_class' => Book::class,
                 'label' => 'Book with Author autocomplete',
+            ])
+
+        ->set(BookWithDefaultCategoriesAsSelectAdmin::class)
+            ->tag('vivace.admin', [
+                'manager_type' => 'orm',
+                'model_class' => Book::class,
+                'label' => 'Book with default categories as select',
+            ])
+
+        ->set(BookWithDefaultCategoriesAsCheckboxesAdmin::class)
+            ->tag('vivace.admin', [
+                'manager_type' => 'orm',
+                'model_class' => Book::class,
+                'label' => 'Book with default categories as checkboxes',
             ])
 
         ->set(AuthorAdmin::class)
@@ -112,6 +129,13 @@ return static function (ContainerConfigurator $containerConfigurator): void {
                 'manager_type' => 'orm',
                 'model_class' => Mother::class,
                 'label' => 'Mother',
+            ])
+
+        ->set(MotherWithWidgetsAdmin::class)
+            ->tag('vivace.admin', [
+                'manager_type' => 'orm',
+                'model_class' => Mother::class,
+                'label' => 'Mother with widgets',
             ])
 
         ->set(ChildAdmin::class)

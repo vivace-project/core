@@ -26,10 +26,14 @@ final class MotherFixtures extends Fixture implements FixtureInterface
 {
     public function load(ObjectManager $manager): void
     {
-        $mother = new Mother();
-        $this->addChildren($mother, 2);
+        // The second one is only read: its two children stay for the tests that need both.
+        for ($mothers = 0; $mothers < 2; ++$mothers) {
+            $mother = new Mother();
+            $this->addChildren($mother, 2);
 
-        $manager->persist($mother);
+            $manager->persist($mother);
+        }
+
         $manager->flush();
     }
 

@@ -37,6 +37,16 @@ final class CollectionTypeTest extends BasePantherTestCase
         self::assertSelectorTextContains('.alert-success', 'Item "1" has been successfully updated.');
     }
 
+    public function testMarkingARowForDeletionKeepsTheOtherRowsRequired(): void
+    {
+        $crawler = $this->client->request(Request::METHOD_GET, '/admin/tests/app/mother/2/edit?uniqid=mother');
+        static::assertSame([true, true], $this->requiredNames());
+
+        $crawler->filter('#mother_children_0__delete + ins')->click();
+
+        static::assertSame([false, true], $this->requiredNames());
+    }
+
     public function testTriggerCollectionValidation(): void
     {
         $crawler = $this->client->request(Request::METHOD_GET, '/admin/tests/app/mother/1/edit?uniqid=mother');
@@ -47,5 +57,15 @@ final class CollectionTypeTest extends BasePantherTestCase
         $this->client->submit($form);
 
         self::assertSelectorTextContains('.alert-danger', 'An error has occurred during update of item "1".');
+    }
+
+    /**
+     * Whether the names of the two children are required.
+     *
+     * @return mixed
+     */
+    private function requiredNames()
+    {
+        return $this->client->executeScript('return [0, 1].map((row) => document.getElementById(`mother_children_${row}_name`).required);');
     }
 }
