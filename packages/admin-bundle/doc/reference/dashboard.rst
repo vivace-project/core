@@ -432,7 +432,9 @@ Its settings:
 ``filters``
     The filter values, as for the statistics block. ``_sort_by`` and
     ``_sort_order`` set the sort order; without them, the default sort order
-    of the admin applies.
+    of the admin applies. ``_sort_by`` must be a column of the list of the
+    admin or its default sort field, as in the list (see
+    :doc:`/reference/action_list`); the block ignores any other field.
 
 ``text``
     The title of the block (default ``Preview``), translated in the

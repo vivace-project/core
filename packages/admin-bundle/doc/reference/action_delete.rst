@@ -21,7 +21,8 @@ database refuses it for a foreign key, the admin shows an error message and
 logs the error. In debug mode, it throws the exception instead, so you see
 what went wrong. To show your own message, override
 ``handleModelManagerThrowable()`` in your controller; the string it returns
-replaces the generic message.
+replaces the generic message. It is rendered as HTML, so escape the values it
+contains, for example with ``$this->escapeHtml()``.
 
 Routes
 ------

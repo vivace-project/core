@@ -134,6 +134,9 @@ It supports three options:
     Asks for each admin whether to generate the access control lists of its
     objects and which owner to set.
 
+Running it again for objects that already have an access control list does
+not add the same owner a second time.
+
 Admins whose model manager has no ACL manipulator are skipped;
 ``vivace-project/admin-orm-bundle`` provides one for the Doctrine ORM.
 

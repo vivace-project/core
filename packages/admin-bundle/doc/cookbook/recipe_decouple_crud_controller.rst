@@ -56,6 +56,14 @@ admin, type the argument with ``AdminInterface``::
         }
     }
 
+The admin code comes from the ``_vivace_admin`` attribute of the request: the
+routes of an admin have it as a default, and ``render(controller())`` passes
+it as an attribute (see :doc:`/cookbook/recipe_custom_action`). A
+``_vivace_admin`` in the query string or in the submitted data does not
+count, so on a route without the attribute, such an argument gets no admin.
+A route of your own outside ``configureRoutes()`` needs ``_vivace_admin``
+with the code of the admin in its defaults.
+
 The Admin Fetcher
 -----------------
 

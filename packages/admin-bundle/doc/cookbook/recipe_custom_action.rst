@@ -62,7 +62,10 @@ prefetching. ::
             $clone->setName($car->getName().' (copy)');
             $this->admin->create($clone);
 
-            $this->addFlash('vivace_flash_success', \sprintf('"%s" was cloned.', $car->getName()));
+            $this->addFlash('vivace_flash_success', \sprintf(
+                '"%s" was cloned.',
+                $this->escapeHtml($car->getName()),
+            ));
 
             return new RedirectResponse($this->admin->generateObjectUrl('edit', $clone));
         }
@@ -81,6 +84,15 @@ in the entity::
 
 To go back to the list with the filters the user had set, redirect with
 ``$this->redirectToList()`` instead.
+
+.. caution::
+
+    The layout of the admin renders flash messages as HTML, without escaping
+    them. That applies to the ``vivace_flash_*`` types and also to the
+    ``success``, ``warning`` and ``error`` messages that other parts of your
+    application add. If a message contains data that users entered, like the
+    name of the car, escape it first, as the action above does with
+    ``escapeHtml()`` of the CRUD controller.
 
 The template of the question extends ``base_template``, the layout of the
 admin, which the controller sets as a Twig global together with ``admin``.
