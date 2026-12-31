@@ -222,7 +222,7 @@
       </trans-unit>
       <trans-unit id="message_batch_confirmation">
         <source>message_batch_confirmation</source>
-        <target>Vai tiešām vēlaties apstiprināt šo darbību un izpildīt to atlasītajam elementam?|Vai tiešām vēlaties apstiprināt šo darbību un izpildīt to %count% atlasītajiem elementiem?</target>
+        <target>Vai tiešām vēlaties apstiprināt šo darbību un izpildīt to %count% atlasītajiem elementiem?|Vai tiešām vēlaties apstiprināt šo darbību un izpildīt to %count% atlasītajam elementam?|Vai tiešām vēlaties apstiprināt šo darbību un izpildīt to %count% atlasītajiem elementiem?</target>
       </trans-unit>
       <trans-unit id="message_batch_all_confirmation">
         <source>message_batch_all_confirmation</source>
@@ -354,7 +354,7 @@
       </trans-unit>
       <trans-unit id="list_results_count">
         <source>list_results_count</source>
-        <target>{1} rezultāts|]1,Inf[ Ir %count% rezultāti</target>
+        <target>%count% rezultāti|%count% rezultāts|%count% rezultāti</target>
       </trans-unit>
       <trans-unit id="label_export_download">
         <source>label_export_download</source>

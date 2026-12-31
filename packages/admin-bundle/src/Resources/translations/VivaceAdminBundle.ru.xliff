@@ -220,7 +220,7 @@
       </trans-unit>
       <trans-unit id="message_batch_confirmation">
         <source>message_batch_confirmation</source>
-        <target>Вы действительно хотите произвести выбранное действие для данного элемента?|Вы действительно хотите произвести выбранное действие для данных элементов?|Вы действительно хотите произвести выбранное действие для %count% выбранных элементов?</target>
+        <target>{1}Вы действительно хотите произвести выбранное действие для данного элемента?|Вы действительно хотите произвести выбранное действие для %count% выбранного элемента?|Вы действительно хотите произвести выбранное действие для %count% выбранных элементов?|Вы действительно хотите произвести выбранное действие для %count% выбранных элементов?</target>
       </trans-unit>
       <trans-unit id="message_batch_all_confirmation">
         <source>message_batch_all_confirmation</source>
@@ -352,7 +352,7 @@
       </trans-unit>
       <trans-unit id="list_results_count">
         <source>list_results_count</source>
-        <target>{0} Нет данных |{1} Всего %count% запись |{2,3,4} Всего %count% записи |[5,Inf] Всего %count% записей</target>
+        <target>{0}Нет данных|Всего %count% запись|Всего %count% записи|Всего %count% записей</target>
       </trans-unit>
       <trans-unit id="label_export_download">
         <source>label_export_download</source>
